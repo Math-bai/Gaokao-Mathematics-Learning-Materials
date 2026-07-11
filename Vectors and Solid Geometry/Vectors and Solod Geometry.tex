@@ -1,0 +1,5190 @@
+\documentclass{article}
+\usepackage{indentfirst}
+\usepackage{multirow}\usepackage{makecell}\usepackage{diagbox}
+\setlength{\parindent}{2em}
+\usepackage{xeCJK}\usepackage{float}
+\usepackage{xcolor}\usepackage{tcolorbox}
+\usepackage{colortbl}
+\usepackage{graphicx}
+\usepackage{subfig}\usepackage{tabularx}
+\usepackage{ragged2e}
+\setCJKmainfont{SimSun} 
+\usepackage{tikz}    
+\usetikzlibrary{shapes.geometric,arrows.meta}        % 添加 TikZ 包以支持 tikzpicture 环境
+\usepackage{pgfplots}        % 核心绘图包
+\usepgfplotslibrary{patchplots}
+\pgfplotsset{compat=1.17}
+\usepackage{amsmath}
+\usetikzlibrary{calc}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{geometry}
+\usetikzlibrary{shapes.geometric} % 加载平行四边形形状库
+\usepackage{tocbibind}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\usepackage{ulem} % 提供 \uwave 命令
+\geometry{a4paper,margin=2.5cm}
+\usetikzlibrary{angles, quotes}
+\usetikzlibrary{arrows.meta,calc}
+\setlength{\tabcolsep}{8pt}       % 单元格左右内边距
+\renewcommand{\arraystretch}{1.8} % 行高倍数，控制上下留空
+\tikzset{
+    plane/.style={
+        draw, thick, 
+        shape=parallelogram, aspect=2.5,
+        minimum width=1.8cm, minimum height=0.9cm
+    }
+}
+\renewcommand{\arraystretch}{1.8}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}m{#1}}
+\newcommand{\parallelslant}{\mathbin{/\!/}}
+\newcommand{\parallelsim}{\parallelslant}
+
+
+\title{向量与立体几何复习学案(天津专用)}
+\author{小白高考数学}
+\date{}
+
+\hypersetup{
+    colorlinks=true,    % 链接文字上色（false则加边框）
+    linkcolor=black,     % 目录跳转链接颜色（黑色）
+    urlcolor=blue,      % 网址链接颜色
+    citecolor=green,    % 引用链接颜色
+    bookmarks=true,     % 生成PDF书签（侧边栏）
+    bookmarksnumbered=true, % 书签显示章节号
+    pdfstartview=FitH   % PDF打开时自适应宽度
+}
+
+\renewcommand{\contentsname}{目录}
+\begin{document}
+\maketitle
+
+\vspace{30\baselineskip}
+\begin{center}
+事类相推，各有攸归，故枝条虽分而同本干知，发其一端而已。
+
+又所析理以辞，解体用图，庶亦约而能周，通而不黩，览之者思过半矣
+\end{center}
+\begin{flushright}
+    \rightskip=7em 
+——刘徽
+\end{flushright}    
+\newpage
+\tableofcontents % 核心命令：生成目录
+\newpage 
+
+\section{知识要点}
+
+\subsection{平面向量的概念}
+
+向量由\textcolor{blue}{大小}与\textcolor{blue}{方向}两个要素组成. 向量的大小是代数特征,方向是几何特征.
+
+向量$\overrightarrow{AB}$的大小称为向量$\overrightarrow{AB}$的长度(或称模),记作$|\overrightarrow{AB}|$. 向量$\overrightarrow{AB}$的长度在数值上等于线段$AB$的长度,因此向量的长度是非负实数.向量的一些相关概念如下：
+
+\begin{enumerate}
+    \item 平行向量
+
+    方向相同或相反的非零向量叫做平行向量. 向量$\boldsymbol{a}$与$\boldsymbol{b}$平行,记作$\boldsymbol{a} \parallelslant \boldsymbol{b}$.
+
+    规定:零向量与任意向量平行,即对于任意向量$\boldsymbol{a}$,都有$\boldsymbol{0} \parallelslant \boldsymbol{a}$.
+
+    \item 相等向量
+    \begin{enumerate}[label=(\arabic*)]
+        \item 长度相等且方向相同的向量叫做相等向量. 向量$\boldsymbol{a}$与$\boldsymbol{b}$相等,记作$\boldsymbol{a} = \boldsymbol{b}$.
+        \item 任意两个相等的非零向量,都可用同一条有向线段表示,并且与有向线段的起点无关;同时,两条方向相同且长度相等的有向线段表示同一个向量,因为向量完全由它的模和方向确定.
+    \end{enumerate}
+
+    \item 共线向量
+
+    由于向量与起点无关,因此向量是可以自由平行移动的. 也就是说,任一组平行向量都可以平移到同一条直线上,因此,平行向量也叫做共线向量.
+
+    如图$1.1(1)$,$\boldsymbol{a}$,$\boldsymbol{b}$,$\boldsymbol{c}$是一组平行向量,任作一条与$\boldsymbol{a}$所在直线平行的直线$l$,在$l$上任取一点$O$,则可在$l$上分别作出$\overrightarrow{OA} = \boldsymbol{a}$,$\overrightarrow{OB} = \boldsymbol{b}$,$\overrightarrow{OC} = \boldsymbol{c}$,如图$1.1(2)$.
+
+    % 图占位，如需插入图片，取消注释并替换图片路径即可
+    % \begin{figure}[htbp]
+    %     \centering
+    %     \includegraphics[width=0.7\textwidth]{你的图片路径.png}
+    %     \caption{图 6.1-2}
+    % \end{figure}
+\end{enumerate}
+
+\begin{figure}[htbp]
+    \centering
+    % 图 (1)
+    \begin{minipage}{0.45\textwidth}
+        \centering
+        \begin{tikzpicture}[>=stealth, scale=1]
+            % 绘制向量 a (向右)
+            \draw[->, thick] (0, 0) -- (2, 0) node[above] {$\boldsymbol{a}$};
+            % 绘制向量 b (向右，稍短)
+            \draw[->, thick] (0, -1) -- (1.5, -1) node[above] {$\boldsymbol{b}$};
+            % 绘制向量 c (向左)
+            \draw[->, thick] (2, -2) -- (0, -2) node[above] {$\boldsymbol{c}$};
+            
+            % 标注图号 (1)
+            \node at (1, -2.8) {$(1)$};
+        \end{tikzpicture}
+    \end{minipage}
+    \hfill
+    % 图 (2)
+    \begin{minipage}{0.45\textwidth}
+        \centering
+        \begin{tikzpicture}[>=stealth, scale=1]
+            % 绘制直线 l
+            \draw[thick] (-0.5, 0) -- (4, 0) node[right] {$l$};
+            
+            % 标记点的位置
+            \coordinate (C) at (0, 0);
+            \coordinate (O) at (1, 0);
+            \coordinate (B) at (2, 0);
+            \coordinate (A) at (3, 0);
+            
+            % 绘制点 (实心小圆点)
+            \fill (C) circle (1.5pt);
+            \fill (O) circle (1.5pt);
+            \fill (B) circle (1.5pt);
+            \fill (A) circle (1.5pt);
+            
+            % 标记点的标签 (在下方)
+            \node[below] at (C) {$C$};
+            \node[below] at (O) {$O$};
+            \node[below] at (B) {$B$};
+            \node[below] at (A) {$A$};
+            
+            % 绘制向量 (从O出发，对应图1的a,b,c)
+            \draw[->, thick] (O) -- (A) node[midway, above] {$\boldsymbol{a}$}; % OA = a
+            \draw[->, thick] (O) -- (B) node[midway, above, yshift=-2pt] {$\boldsymbol{b}$}; % OB = b
+            \draw[->, thick] (O) -- (C) node[midway, above] {$\boldsymbol{c}$}; % OC = c
+            
+            % 标注图号 (2)
+            \node at (1.75, -1.2) {$(2)$};
+        \end{tikzpicture}
+    \end{minipage}
+    
+    \caption*{图 1.1}
+\end{figure}
+
+\text{例题: }如图所示，在平行四边形$ABCD$中，$O$是两条对角线$AC,BD$的交点，设点集
+\[
+S=\{A,B,C,D,O\},\quad
+T=\{\overrightarrow{MN}\mid M,N\in S,\;M\neq N\}.
+\]
+
+则集合$T$中元素的个数为\underline{\hspace{3cm}}.
+
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[scale=1.0, >=Stealth, line join=round]
+        % 顶点与交点
+        \coordinate (A) at (0,0);
+        \coordinate (B) at (5,0);
+        \coordinate (D) at (1.2,2.2);
+        \coordinate (C) at ($(B)+(D)-(A)$);
+        \coordinate (O) at ($(A)!0.5!(C)$);
+
+        % 平行四边形边界
+        \draw[thick] (A)--(B)--(C)--(D)--cycle;
+
+        % 对角线
+        \draw[thick] (A)--(C);
+        \draw[thick] (B)--(D);
+
+        % 点标注
+        \node[below left] at (A) {$A$};
+        \node[below right] at (B) {$B$};
+        \node[above right] at (C) {$C$};
+        \node[above left] at (D) {$D$};
+        \node[below] at (O) {$O$};
+    \end{tikzpicture}
+\end{figure}
+
+\newpage
+
+\subsection{平面向量的运算}
+
+\textcolor{blue}{知识点1.}向量的加减法运算
+\vspace{1\baselineskip}
+
+\begin{tabular}{|>{\centering\arraybackslash}m{2.2em}|>{\centering\arraybackslash}m{3.2em}|m{12cm}|}
+    \hline
+    \textbf{定义} & \multicolumn{2}{l|}{求两个向量和的运算,叫做向量的加法.} \\
+    \hline
+    % 三角形法则竖排大标题，跨4行
+    \multirow{4}{=}{\centering\rotatebox{-90}{\textbf{向量加法的三角形法则}}}
+    & 前提 & 已知非零向量$\boldsymbol{a},\boldsymbol{b}$. \\
+    \cline{2-3} % 仅绘制后两列的横线，保留第一列完整单元格
+    & 作法 & 在平面内任取一点$A$,作$\overrightarrow{AB}=\boldsymbol{a}$,$\overrightarrow{BC}=\boldsymbol{b}$,连接$AC$. \\
+    \cline{2-3}
+    & 结论 & 向量$\overrightarrow{AC}$叫做$\boldsymbol{a}$与$\boldsymbol{b}$的和,记作$\boldsymbol{a}+\boldsymbol{b}$,即$\boldsymbol{a}+\boldsymbol{b}=\overrightarrow{AB}+\overrightarrow{BC}=\overrightarrow{AC}$. \\
+    \cline{2-3}
+    & 图形 & 
+    % 三角形法则示意图，基线对齐避免排版错位
+    \begin{tikzpicture}[>=Stealth, baseline=(current bounding box.base), scale=0.9]
+        % 顶点坐标
+        \coordinate (A) at (0, 0);
+        \coordinate (B) at (3, 0);
+        \coordinate (C) at (4, 1.2);
+        % 绘制向量
+        \draw[->, thick] (A) -- (B) node[midway, below] {$\boldsymbol{a}$};
+        \draw[->, thick] (B) -- (C) node[midway, above right] {$\boldsymbol{b}$};
+        \draw[->, thick] (A) -- (C) node[midway, above left] {$\boldsymbol{a}+\boldsymbol{b}$};
+        % 标注顶点
+        \node[left] at (A) {$A$};
+        \node[below right] at (B) {$B$};
+        \node[above] at (C) {$C$};
+    \end{tikzpicture}
+    \\
+    \hline
+    % 平行四边形法则竖排大标题，跨4行
+    \multirow{4}{=}{\centering\rotatebox{90}{\textbf{向量加法的平行四边形法则}}}
+    & 前提 & 已知两个不共线的向量$\boldsymbol{a},\boldsymbol{b}$. \\
+    \cline{2-3}
+    & 作法 & 在平面内任取一点$O$,作$\overrightarrow{OA}=\boldsymbol{a}$,$\overrightarrow{OB}=\boldsymbol{b}$,以$OA$,$OB$为邻边作$\square OACB$. \\
+    \cline{2-3}
+    & 结论 & 以$O$为起点的向量$\overrightarrow{OC}$就是向量$\boldsymbol{a}$与$\boldsymbol{b}$的和,即$\overrightarrow{OC}=\boldsymbol{a}+\boldsymbol{b}$. \\
+    \cline{2-3}
+    & 图形 & 
+    % 平行四边形法则示意图
+    \begin{tikzpicture}[>=Stealth, baseline=(current bounding box.base), scale=0.9]
+        % 顶点坐标
+        \coordinate (O) at (0, 0);
+        \coordinate (A) at (3, 0);
+        \coordinate (B) at (1, 1.5);
+        \coordinate (C) at (4, 1.5);
+        % 绘制平行四边形与向量
+        \draw[->, thick] (O) -- (A) node[midway, below] {$\boldsymbol{a}$};
+        \draw[->, thick] (O) -- (B) node[midway, left] {$\boldsymbol{b}$};
+        \draw[thick] (A) -- (C);
+        \draw[thick] (B) -- (C);
+        \draw[->, thick] (O) -- (C) node[midway, above right] {$\boldsymbol{a}+\boldsymbol{b}$};
+        % 标注顶点
+        \node[below left] at (O) {$O$};
+        \node[below right] at (A) {$A$};
+        \node[above left] at (B) {$B$};
+        \node[above right] at (C) {$C$};
+    \end{tikzpicture}
+    \\
+    \hline
+    \textbf{规定} & \multicolumn{2}{l|}{对于零向量与任意向量$\boldsymbol{a}$,我们规定$\boldsymbol{a}+\boldsymbol{0}=\boldsymbol{0}+\boldsymbol{a}=\boldsymbol{a}$.} \\
+    \hline
+\end{tabular}
+\vspace{2\baselineskip}
+
+向量加法遵从如下的运算法则：
+
+
+\begin{enumerate}[label=\textbf{\arabic*}, itemsep=2.5em, leftmargin=*]
+    \item 交换律: $\boldsymbol{a} + \boldsymbol{b} = \boldsymbol{b} + \boldsymbol{a}$
+
+    在如图 6.2.1-3 所示的平行四边形 $ABCD$ 中，$\overrightarrow{AB} = \overrightarrow{DC} = \boldsymbol{a}$，$\overrightarrow{AD} = \overrightarrow{BC} = \boldsymbol{b}$，则在 $\triangle ABC$ 中，$\overrightarrow{AC} = \overrightarrow{AB} + \overrightarrow{BC} = \boldsymbol{a} + \boldsymbol{b}$，在 $\triangle ADC$ 中，$\overrightarrow{AC} = \overrightarrow{AD} + \overrightarrow{DC} = \boldsymbol{b} + \boldsymbol{a}$，故 $\boldsymbol{a} + \boldsymbol{b} = \boldsymbol{b} + \boldsymbol{a}$，即向量的加法满足交换律.
+
+    % 两个示意图并排排版，留空合理
+    \vspace{1em}
+    \begin{minipage}{0.5\textwidth}
+        \centering
+        % 图6.2.1-3 交换律平行四边形示意图
+        \begin{tikzpicture}[>=Stealth, scale=1.1, thick]
+            % 顶点坐标
+            \coordinate (A) at (0, 0);
+            \coordinate (B) at (3, 0);
+            \coordinate (D) at (0.8, 1.5);
+            \coordinate (C) at (3.8, 1.5);
+            % 绘制向量与边
+            \draw[->] (A) -- (B) node[midway, below] {$\boldsymbol{a}$};
+            \draw[->] (A) -- (D) node[midway, left] {$\boldsymbol{b}$};
+            \draw[->] (D) -- (C) node[midway, above] {$\boldsymbol{a}$};
+            \draw[->] (B) -- (C) node[midway, right] {$\boldsymbol{b}$};
+            \draw[->] (A) -- (C) node[midway, above left] {$\boldsymbol{a}+\boldsymbol{b}$};
+            % 标注顶点
+            \node[below left] at (A) {$A$};
+            \node[below right] at (B) {$B$};
+            \node[above left] at (D) {$D$};
+            \node[above right] at (C) {$C$};
+        \end{tikzpicture}
+    \end{minipage}
+    \hfill
+    \begin{minipage}{0.5\textwidth}
+        \centering
+        % 图6.2.1-4 结合律示意图
+        \begin{tikzpicture}[>=Stealth, scale=1, thick]
+            % 顶点坐标
+            \coordinate (A) at (0, 0);
+            \coordinate (B) at (1.5, -1);
+            \coordinate (C) at (4, -1);
+            \coordinate (D) at (1.5, 2);
+            % 绘制向量
+            \draw[->] (A) -- (B) node[midway, below left] {$\boldsymbol{a}$};
+            \draw[->] (B) -- (C) node[midway, below] {$\boldsymbol{b}$};
+            \draw[->] (C) -- (D) node[midway, above right] {$\boldsymbol{c}$};
+            \draw[->] (A) -- (C) node[midway, below right] {$\boldsymbol{a}+\boldsymbol{b}$};
+            \draw[->] (B) -- (D) node[midway, right] {$\boldsymbol{b}+\boldsymbol{c}$};
+            \draw[->] (A) -- (D) node[midway, above left] {$\boldsymbol{a}+\boldsymbol{b}+\boldsymbol{c}$};
+            % 标注顶点
+            \node[left] at (A) {$A$};
+            \node[below] at (B) {$B$};
+            \node[below right] at (C) {$C$};
+            \node[above] at (D) {$D$};
+        \end{tikzpicture}
+    \end{minipage}
+
+    \item 结合律: $(\boldsymbol{a} + \boldsymbol{b}) + \boldsymbol{c} = \boldsymbol{a} + (\boldsymbol{b} + \boldsymbol{c})$
+
+    如图 6.2.1-4 所示，$\overrightarrow{AC} = \overrightarrow{AB} + \overrightarrow{BC} = \boldsymbol{a} + \boldsymbol{b}$，$\overrightarrow{BD} = \overrightarrow{BC} + \overrightarrow{CD} = \boldsymbol{b} + \boldsymbol{c}$，所以在 $\triangle ADC$ 中，$\overrightarrow{AD} = \overrightarrow{AC} + \overrightarrow{CD} = (\boldsymbol{a} + \boldsymbol{b}) + \boldsymbol{c}$，在 $\triangle ADB$ 中，$\overrightarrow{AD} = \overrightarrow{AB} + \overrightarrow{BD} = \boldsymbol{a} + (\boldsymbol{b} + \boldsymbol{c})$，从而 $(\boldsymbol{a} + \boldsymbol{b}) + \boldsymbol{c} = \boldsymbol{a} + (\boldsymbol{b} + \boldsymbol{c})$，即向量的加法满足结合律.
+\end{enumerate}
+\newpage
+
+向量的减法可由加法定义：
+
+\begin{enumerate}[label=\textbf{\arabic*}, itemsep=2.5em, leftmargin=*]
+    \item 相反向量
+
+    我们规定，与向量$\boldsymbol{a}$长度相等，方向相反的向量，叫做$\boldsymbol{a}$的相反向量，记作$-\boldsymbol{a}$。零向量的相反向量仍是零向量。
+
+    由相反向量的定义，我们有如下结论：
+    \begin{enumerate}[label=(\arabic*), itemsep=0.8em, topsep=0.5em]
+        \item $-(-\boldsymbol{a}) = \boldsymbol{a}$;
+        \item $\boldsymbol{a} + (-\boldsymbol{a}) = (-\boldsymbol{a}) + \boldsymbol{a} = \boldsymbol{0}$;
+        \item 若$\boldsymbol{a},\boldsymbol{b}$互为相反向量，则$\boldsymbol{a} = -\boldsymbol{b}$，$\boldsymbol{b} = -\boldsymbol{a}$，$\boldsymbol{a} + \boldsymbol{b} = \boldsymbol{0}$.
+    \end{enumerate}
+
+    \item 向量减法的定义
+
+    向量$\boldsymbol{a}$加上$\boldsymbol{b}$的相反向量，叫做$\boldsymbol{a}$与$\boldsymbol{b}$的差，即$\boldsymbol{a} - \boldsymbol{b} = \boldsymbol{a} + (-\boldsymbol{b})$。求两个向量差的运算叫做向量的减法。
+
+    \item 向量减法的三角形法则
+
+    如图1.2.1，已知向量$\boldsymbol{a},\boldsymbol{b}$，在平面内任取一点$O$，作$\overrightarrow{OA} = \boldsymbol{a}$，$\overrightarrow{OB} = \boldsymbol{b}$，则$\overrightarrow{BA} = \overrightarrow{OA} - \overrightarrow{OB} = \boldsymbol{a} - \boldsymbol{b}$。即$\boldsymbol{a} - \boldsymbol{b}$可以表示为从向量$\boldsymbol{b}$的终点指向向量$\boldsymbol{a}$的终点的向量，这是向量减法的几何意义。
+
+    \vspace{1em}
+    \begin{minipage}{0.45\textwidth}
+        \centering
+        \begin{tikzpicture}[>=Stealth, scale=1.1, thick]
+            \draw[->] (0, 0) -- (1.2, 1.5) node[above left] {$\boldsymbol{a}$};
+            \draw[->] (0, -1) -- (2, -1) node[right] {$\boldsymbol{b}$};
+        \end{tikzpicture}
+    \end{minipage}
+    \hfill
+    \begin{minipage}{0.45\textwidth}
+        \centering
+        \begin{tikzpicture}[>=Stealth, scale=1.1, thick]
+            \coordinate (O) at (0, 0);
+            \coordinate (B) at (3, 0);
+            \coordinate (A) at (1.2, 1.8);
+            \draw[->] (O) -- (A) node[midway, left] {$\boldsymbol{a}$};
+            \draw[->] (O) -- (B) node[midway, below] {$\boldsymbol{b}$};
+            \draw[->] (B) -- (A) node[midway, above right] {$\boldsymbol{a}-\boldsymbol{b}$};
+            \node[below left] at (O) {$O$};
+            \node[below right] at (B) {$B$};
+            \node[above] at (A) {$A$};
+        \end{tikzpicture}
+    \end{minipage}
+
+    \begin{center}
+        图 1.2.1
+    \end{center}
+\end{enumerate}
+\vspace{1\baselineskip}
+
+\begin{tcolorbox}[colback=blue!10,colframe=blue!70!black,title=向量的三角不等式]
+
+    对于任意两个向量 $\boldsymbol{a}$，$\boldsymbol{b}$，有如下不等式成立：
+    \[
+    |\boldsymbol{a} + \boldsymbol{b}| \leq |\boldsymbol{a}| + |\boldsymbol{b}|
+    \]
+    当且仅当向量 $\boldsymbol{a}$，$\boldsymbol{b}$ 方向相同时，等号成立。
+
+    特别地，我们还有：
+    \[
+    |\boldsymbol{a} - \boldsymbol{b}| \geq \left||\boldsymbol{a}| - |\boldsymbol{b}|\right|
+    \]
+\end{tcolorbox}
+
+\newpage
+\textcolor{blue}{知识点2.}向量的数乘运算
+\vspace{1\baselineskip}
+
+\begin{enumerate}[label=\textbf{\arabic*}, itemsep=2em, leftmargin=*]
+    \item 向量的数乘的定义
+
+    一般地，我们规定实数$\lambda$与向量$\boldsymbol{a}$的积是一个向量，这种运算叫做向量的数乘，记作$\lambda \boldsymbol{a}$，它的长度与方向规定如下：
+    \begin{enumerate}[label=(\arabic*), itemsep=0.8em, topsep=0.5em]
+        \item $|\lambda \boldsymbol{a}| = |\lambda| |\boldsymbol{a}|$;
+        \item 当$\lambda > 0$时，$\lambda \boldsymbol{a}$的方向与$\boldsymbol{a}$的方向相同；当$\lambda < 0$时，$\lambda \boldsymbol{a}$的方向与$\boldsymbol{a}$的方向相反.
+    \end{enumerate}
+
+    \item 向量的数乘的几何意义
+    \begin{enumerate}[label=(\arabic*), itemsep=0.8em, topsep=0.5em]
+        \item 当$|\lambda| > 1$时，有$|\lambda \boldsymbol{a}| > |\boldsymbol{a}|$，这意味着表示向量$\boldsymbol{a}$的有向线段在原方向($\lambda > 1$)或反方向($\lambda < -1$)上伸长到原来的$|\lambda|$倍；
+        \item 当$0 < |\lambda| < 1$时，有$|\lambda \boldsymbol{a}| < |\boldsymbol{a}|$，这意味着表示向量$\boldsymbol{a}$的有向线段在原方向($0 < \lambda < 1$)或反方向($-1 < \lambda < 0$)上缩短到原来的$|\lambda|$倍.
+    \end{enumerate}
+
+    \item 向量的数乘的运算律
+
+    设$\lambda,\mu$为实数，那么
+    \begin{enumerate}[label=(\arabic*), itemsep=0.8em, topsep=0.5em]
+        \item $\lambda (\mu \boldsymbol{a}) = (\lambda \mu) \boldsymbol{a}$;
+        \item $(\lambda + \mu) \boldsymbol{a} = \lambda \boldsymbol{a} + \mu \boldsymbol{a}$;
+        \item $\lambda (\boldsymbol{a} + \boldsymbol{b}) = \lambda \boldsymbol{a} + \lambda \boldsymbol{b}$.
+    \end{enumerate}
+    特别地，我们有$(-\lambda) \boldsymbol{a} = -(\lambda \boldsymbol{a}) = \lambda (-\boldsymbol{a})$，$\lambda (\boldsymbol{a} - \boldsymbol{b}) = \lambda \boldsymbol{a} - \lambda \boldsymbol{b}$.
+
+    \item 向量的线性运算
+
+    向量的加、减、数乘运算统称为向量的线性运算. 对于任意向量$\boldsymbol{a},\boldsymbol{b}$，以及任意实数$\lambda,\mu_1,\mu_2$，恒有$\lambda(\mu_1 \boldsymbol{a} \pm \mu_2 \boldsymbol{b}) = \lambda \mu_1 \boldsymbol{a} \pm \lambda \mu_2 \boldsymbol{b}$.
+\end{enumerate}
+\vspace{1\baselineskip}
+
+
+\vspace{1\baselineskip}
+
+\textcolor{blue}{知识点3.}向量共线定理
+\vspace{1\baselineskip}
+
+\begin{enumerate}[label=\textbf{\arabic*}, itemsep=1.6em, leftmargin=*]
+    \item 向量共线定理
+
+    向量$\boldsymbol{a}\,(\boldsymbol{a}\neq\boldsymbol{0})$与$\boldsymbol{b}$共线的充要条件是：存在唯一一个实数$\lambda$，使得
+    \[
+    \boldsymbol{b}=\lambda\boldsymbol{a}.
+    \]
+    \text{注：条件$\boldsymbol{a}\neq\boldsymbol{0}$不能漏掉。若$\boldsymbol{a}=\boldsymbol{b}=\boldsymbol{0}$，则$\lambda$可以是任意实数；若$\boldsymbol{a}=\boldsymbol{0},\boldsymbol{b}\neq\boldsymbol{0}$，则不存在实数$\lambda$使$\boldsymbol{b}=\lambda\boldsymbol{a}$.}
+
+    \item 向量共线定理的应用——求参
+
+    一般地，解决向量$\boldsymbol{a},\boldsymbol{b}$共线求参问题，可用两个不共线向量（如$\boldsymbol{e}_1,\boldsymbol{e}_2$）表示$\boldsymbol{a},\boldsymbol{b}$。设
+    \[
+    \boldsymbol{b}=\lambda\boldsymbol{a}\,(\boldsymbol{a}\neq\boldsymbol{0}),
+    \]
+    化成关于$\boldsymbol{e}_1,\boldsymbol{e}_2$的方程
+    \[
+    \phi(\lambda)\boldsymbol{e}_1=-\varphi(\lambda)\boldsymbol{e}_2,
+    \]
+    由于$\boldsymbol{e}_1,\boldsymbol{e}_2$不共线，则
+    \[
+    \begin{cases}
+    \phi(\lambda)=0,\\
+    \varphi(\lambda)=0,
+    \end{cases}
+    \]
+    解方程组即可.
+\end{enumerate}
+
+\text{例题： }判断下列各小题中的向量$\boldsymbol{a},\boldsymbol{b}$是否共线（其中$\boldsymbol{e}_1,\boldsymbol{e}_2$是两个不共线向量）.
+\begin{enumerate}[label=(\arabic*), itemsep=0.8em, leftmargin=*]
+    \item $\boldsymbol{a}=5\boldsymbol{e}_1,\;\boldsymbol{b}=-10\boldsymbol{e}_1$;
+    \item $\boldsymbol{a}=\dfrac{1}{2}\boldsymbol{e}_1-\dfrac{1}{3}\boldsymbol{e}_2,\;\boldsymbol{b}=3\boldsymbol{e}_1-2\boldsymbol{e}_2$;
+    \item $\boldsymbol{a}=\boldsymbol{e}_1+\boldsymbol{e}_2,\;\boldsymbol{b}=3\boldsymbol{e}_1-3\boldsymbol{e}_2$.
+\end{enumerate}
+\vspace{1\baselineskip}
+
+\textcolor{blue}{知识点4.}三点共线定理
+\vspace{1\baselineskip}
+
+\begin{enumerate}[label=\textbf{\arabic*}, itemsep=1.6em, leftmargin=*]
+    \item 三点共线的判定定理
+
+    设平面内三点$A,B,C$，$O$为不同于$A,B,C$的任意一点。若存在实数$\lambda,\mu$，使
+    \[
+    \overrightarrow{OC}=\lambda\overrightarrow{OA}+\mu\overrightarrow{OB},\qquad \lambda+\mu=1,
+    \]
+    则三点$A,B,C$共线。
+
+    事实上，由$\lambda+\mu=1$得$\lambda=1-\mu$，代入可得
+    \[
+    \overrightarrow{OC}=(1-\mu)\overrightarrow{OA}+\mu\overrightarrow{OB},
+    \]
+    从而
+    \[
+    \overrightarrow{AC}=\overrightarrow{OC}-\overrightarrow{OA}=\mu(\overrightarrow{OB}-\overrightarrow{OA})=\mu\overrightarrow{AB},
+    \]
+    故$A,B,C$共线。
+
+    \item 三点共线的性质定理
+
+    若平面内三点$A,B,C$共线，$O$为不同于$A,B,C$的任意一点，则存在实数$\lambda,\mu$，使
+    \[
+    \overrightarrow{OC}=\lambda\overrightarrow{OA}+\mu\overrightarrow{OB},\qquad \lambda+\mu=1.
+    \]
+
+    事实上，$A,B,C$共线时，存在实数$m$使$\overrightarrow{AC}=m\overrightarrow{AB}$，即
+    \[
+    \overrightarrow{OC}-\overrightarrow{OA}=m(\overrightarrow{OB}-\overrightarrow{OA}),
+    \]
+    所以
+    \[
+    \overrightarrow{OC}=(1-m)\overrightarrow{OA}+m\overrightarrow{OB}.
+    \]
+    令$\lambda=1-m,\mu=m$，即可得$\lambda+\mu=1$。
+\end{enumerate}
+\vspace{1\baselineskip}
+
+\textbf{例题： } 如图，在$\triangle ABC$中，$BD=2DC$。若$\overrightarrow{AB}=\boldsymbol{a}$，$\overrightarrow{AC}=\boldsymbol{b}$，则$\overrightarrow{AD}=$
+
+\begin{minipage}{0.62\textwidth}
+\begin{enumerate}[label=\Alph*., itemsep=0.6em, leftmargin=2.2em]
+    \item $\dfrac{2}{3}\boldsymbol{a}+\dfrac{1}{3}\boldsymbol{b}$
+    \item $\dfrac{2}{3}\boldsymbol{a}-\dfrac{1}{3}\boldsymbol{b}$
+    \item $\dfrac{1}{3}\boldsymbol{a}+\dfrac{2}{3}\boldsymbol{b}$
+    \item $\dfrac{1}{3}\boldsymbol{a}-\dfrac{2}{3}\boldsymbol{b}$
+\end{enumerate}
+\end{minipage}
+\hfill
+\begin{minipage}{0.35\textwidth}
+\centering
+\begin{tikzpicture}[scale=1.0, >=Stealth]
+    \coordinate (A) at (0,0);
+    \coordinate (B) at (3.6,0);
+    \coordinate (C) at (2.3,2.3);
+    % D 点满足 BD = 2 DC, 即 D 将 BC 按 2:1 分
+    \coordinate (D) at ($(B)!0.6667!(C)$);
+
+    \draw[thick] (A)--(B)--(C)--cycle;
+    \draw[thick] (A)--(D);
+
+    \node[left] at (A) {$A$};
+    \node[right] at (B) {$B$};
+    \node[above] at (C) {$C$};
+    \node[right] at (D) {$D$};
+\end{tikzpicture}
+\end{minipage}
+
+\newpage
+
+\vspace{1\baselineskip}
+\begin{tcolorbox}[colback=blue!10,colframe=blue!70!black,title=定比分点结论与证明]
+\textbf{结论（定比分点公式）}\quad
+已知点$P$分有向线段$AB$的定比为$\lambda\,(\lambda\neq-1)$，即
+\[
+\overrightarrow{AP}=\lambda\overrightarrow{PB},
+\]
+其中$O$为平面内任意一点，则
+\[
+\overrightarrow{OP}=\frac{\overrightarrow{OA}+\lambda\overrightarrow{OB}}{1+\lambda}.
+\]
+
+\textbf{证明}\quad
+由$\overrightarrow{AP}=\lambda\overrightarrow{PB}$，得
+\[
+\overrightarrow{OP}-\overrightarrow{OA}=\lambda(\overrightarrow{OB}-\overrightarrow{OP}).
+\]
+移项整理：
+\[
+(1+\lambda)\overrightarrow{OP}=\overrightarrow{OA}+\lambda\overrightarrow{OB}.
+\]
+又因$\lambda\neq-1$，故可得
+\[
+\overrightarrow{OP}=\frac{\overrightarrow{OA}+\lambda\overrightarrow{OB}}{1+\lambda}.
+\]
+
+进一步写成线性组合形式：
+\[
+\overrightarrow{OP}=\frac{1}{1+\lambda}\overrightarrow{OA}+\frac{\lambda}{1+\lambda}\overrightarrow{OB},
+\]
+且
+\[
+\frac{1}{1+\lambda}+\frac{\lambda}{1+\lambda}=1.
+\]
+这与三点共线线性表示的系数和为$1$一致。
+\end{tcolorbox}
+
+\vspace{1\baselineskip}
+
+\begin{tcolorbox}[colback=blue!10,colframe=blue!70!black,title=三角形的“四心”]
+\begin{enumerate}[label=\textbf{\arabic*}. , itemsep=0.9em, leftmargin=*]
+    \item 三角形的内心：三角形内切圆的圆心，三角形三条角平分线的交点，内心到三角形三边的距离相等。
+    \item 三角形的外心：三角形外接圆的圆心，三角形三条边的中垂线的交点，外心到三角形三个顶点的距离相等。若$M$是$\triangle ABC$内一点，满足$|\overrightarrow{MA}|=|\overrightarrow{MB}|=|\overrightarrow{MC}|$，则$M$为$\triangle ABC$的外心。
+    \item 三角形的垂心：三角形三条高线的交点。
+    \item 三角形的重心：三角形三条中线的交点。若$G$是$\triangle ABC$内一点，且满足$\overrightarrow{GA}+\overrightarrow{GB}+\overrightarrow{GC}=\boldsymbol{0}$，则$G$是$\triangle ABC$的重心。
+\end{enumerate}
+\end{tcolorbox}
+\vspace{1\baselineskip}
+
+\begin{center}
+    \subsection*{微专题：用已知向量表示相关向量}
+\end{center}
+\vspace{1\baselineskip}
+
+\begin{enumerate}[label=\text{例\arabic*：}, itemsep=1.4em, leftmargin=*]
+    \item (2018全国一卷) 在$\triangle ABC$中，$AD$为边$BC$上的中线，$E$为$AD$的中点，求$\overrightarrow{EB}$。
+    \begin{enumerate}[label=\Alph*., itemsep=0.4em, leftmargin=2.2em]
+        \item $\dfrac{3}{4}\overrightarrow{AB}-\dfrac{1}{4}\overrightarrow{AC}$
+        \item $\dfrac{1}{4}\overrightarrow{AB}-\dfrac{3}{4}\overrightarrow{AC}$
+        \item $\dfrac{3}{4}\overrightarrow{AB}+\dfrac{1}{4}\overrightarrow{AC}$
+        \item $\dfrac{1}{4}\overrightarrow{AB}+\dfrac{3}{4}\overrightarrow{AC}$
+    \end{enumerate}
+
+    \item (北京高考题) 在$\triangle ABC$中，点$M,N$满足$\overrightarrow{AM}=2\overrightarrow{MC}$，$\overrightarrow{BN}=\overrightarrow{NC}$。若
+    \[
+        \overrightarrow{MN}=x\overrightarrow{AB}+y\overrightarrow{AC},
+    \]
+    则$x=\underline{\hspace{2cm}}$，$y=\underline{\hspace{2cm}}$。
+
+    \item (2022天津五校联考期中) 在$\triangle ABC$中，点$D$是边$BC$的中点，$E$是线段$AD$的靠近$A$的三等分点，求$\overrightarrow{AC}$。
+    \begin{enumerate}[label=\Alph*., itemsep=0.4em, leftmargin=2.2em]
+        \item $\dfrac{4}{3}\overrightarrow{AD}+\dfrac{1}{2}\overrightarrow{BE}$
+        \item $\dfrac{5}{3}\overrightarrow{AD}+\overrightarrow{BE}$
+        \item $\dfrac{4}{3}\overrightarrow{AD}+\dfrac{1}{2}\overrightarrow{BE}$
+        \item $\dfrac{5}{3}\overrightarrow{AD}+\dfrac{1}{2}\overrightarrow{BE}$
+    \end{enumerate}
+
+    \item (赵爽弦图背景) 我国古代早已发现并应用勾股定理，赵爽在《周髀算经》注中给出著名的“赵爽弦图”。如图$6.2.3$-$12$，大正方形$ABCD$由$4$个全等的直角三角形和中间的小正方形组成。若$\overrightarrow{AB}=\boldsymbol{a}$，$\overrightarrow{AD}=\boldsymbol{b}$，$E$为$BF$的中点，求$\overrightarrow{AE}$。
+    \begin{enumerate}[label=\Alph*., itemsep=0.4em, leftmargin=2.2em]
+        \item $\dfrac{4}{5}\boldsymbol{a}+\dfrac{2}{5}\boldsymbol{b}$
+        \item $\dfrac{2}{5}\boldsymbol{a}+\dfrac{4}{5}\boldsymbol{b}$
+        \item $\dfrac{4}{3}\boldsymbol{a}+\dfrac{2}{3}\boldsymbol{b}$
+        \item $\dfrac{2}{3}\boldsymbol{a}+\dfrac{4}{3}\boldsymbol{b}$
+    \end{enumerate}
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.45\textwidth]{zhaoshuang.png}
+\end{figure}
+
+\end{enumerate}
+
+\newpage
+
+\textcolor{blue}{知识点5.}向量的数量积运算
+\vspace{1\baselineskip}
+
+已知两个非零向量$\boldsymbol{a},\boldsymbol{b}$，如图$6.2.4$-$1$所示，$O$是平面上的任意一点，作$\overrightarrow{OA}=\boldsymbol{a}$、$\overrightarrow{OB}=\boldsymbol{b}$，则$\angle AOB=\theta$叫做向量$\boldsymbol{a}$与$\boldsymbol{b}$的夹角，也常用$\langle \boldsymbol{a},\boldsymbol{b} \rangle$表示。向量夹角的取值范围为$[0,\pi]$。
+
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[scale=1.1, >=Stealth, line join=round]
+        \coordinate (O) at (0,0);
+        \coordinate (A) at (2.2,0);
+        \coordinate (B) at (1.1,1.8);
+        \draw[->, thick] (O)--(A) node[below] {$A$};
+        \draw[->, thick] (O)--(B) node[above] {$B$};
+        \node[below left] at (O) {$O$};
+        \node[below] at ($(O)!0.65!(A)$) {$\boldsymbol{a}$};
+        \node[left]  at ($(O)!0.6!(B)$) {$\boldsymbol{b}$};
+        \draw (0.45,0) arc (0:58:0.45);
+        \node at (0.75,0.35) {$\theta$};
+    \end{tikzpicture}
+    \caption*{图 6.2.4-1}
+\end{figure}
+
+向量夹角的特殊情形如图$6.2.4$-$2(1)(2)(3)$所示：
+
+\begin{figure}[H]
+    \centering
+    \begin{minipage}{0.32\textwidth}
+        \centering
+        \begin{tikzpicture}[scale=1.0, >=Stealth]
+            \coordinate (O) at (0,0);
+            \coordinate (A) at (2,0);
+            \coordinate (B) at (0.8,0);
+            \draw[->, thick] (O)--(A) node[below] {$B$};
+            \draw[->, thick] (O)--(B) node[below] {$A$};
+            \node[below left] at (O) {$O$};
+            \node[below] at (1,0) {$\boldsymbol{a}$};
+            \node[above] at (0.4,0) {$\boldsymbol{b}$};
+        \end{tikzpicture}
+        \caption*{$(1)$ $\theta=0$}
+    \end{minipage}
+    \begin{minipage}{0.32\textwidth}
+        \centering
+        \begin{tikzpicture}[scale=1.0, >=Stealth]
+            \coordinate (O) at (0,0);
+            \coordinate (A) at (0,1.8);
+            \coordinate (B) at (2,0);
+            \draw[->, thick] (O)--(A) node[above] {$A$};
+            \draw[->, thick] (O)--(B) node[right] {$B$};
+            \node[left] at (0,0.9) {$\boldsymbol{a}$};
+            \node[below] at (1,0) {$\boldsymbol{b}$};
+            \node[below left] at (O) {$O$};
+        \end{tikzpicture}
+        \caption*{$(2)$ $\theta=\dfrac{\pi}{2}$}
+    \end{minipage}
+    \begin{minipage}{0.32\textwidth}
+        \centering
+        \begin{tikzpicture}[scale=1.0, >=Stealth]
+            \coordinate (O) at (0,0);
+            \coordinate (A) at (-2,0);
+            \coordinate (B) at (2,0);
+            \draw[->, thick] (O)--(B) node[below] {$B$};
+            \draw[->, thick] (O)--(A) node[below] {$A$};
+            \node[below left] at (O) {$O$};
+            \node[below] at (1,0) {$\boldsymbol{b}$};
+            \node[below] at (-1,0) {$\boldsymbol{a}$};
+        \end{tikzpicture}
+        \caption*{$(3)$ $\theta=\pi$}
+    \end{minipage}
+    \caption*{图 6.2.4-2}
+\end{figure}
+
+当$\theta=0$时，向量$\boldsymbol{a},\boldsymbol{b}$共线且同向；当$\theta=\dfrac{\pi}{2}$时，$\boldsymbol{a}\perp\boldsymbol{b}$；当$\theta=\pi$时，向量$\boldsymbol{a},\boldsymbol{b}$共线且反向.
+
+
+已知两个非零向量$\boldsymbol{a}$与$\boldsymbol{b}$，它们的夹角为$\theta$，我们把数量$|\boldsymbol{a}|\,|\boldsymbol{b}|\cos\theta$叫做向量$\boldsymbol{a}$与$\boldsymbol{b}$的数量积（或内积），记作$\boldsymbol{a}\cdot\boldsymbol{b}$，即
+\[
+\boldsymbol{a}\cdot\boldsymbol{b}=|\boldsymbol{a}|\,|\boldsymbol{b}|\cos\theta.
+\]
+注意数量积不能写成$\boldsymbol{a}\times\boldsymbol{b}$或$ab$；两向量的数量积结果是\textbf{数}，不是向量，其符号由夹角的余弦值决定。我们规定：零向量与任一向量的数量积为零，即
+\[
+\boldsymbol{0}\cdot\boldsymbol{a}=0.
+\]
+\vspace{1\baselineskip}
+
+
+\subsection*{向量数量积的性质:}
+
+设$\boldsymbol{a},\boldsymbol{b}$是非零向量，它们的夹角是$\theta$，$\boldsymbol{e}$是与$\boldsymbol{b}$方向相同的单位向量，则
+
+\begin{enumerate}
+    \item $\underbrace{\boldsymbol{a}\cdot \boldsymbol{e}=\boldsymbol{e}\cdot \boldsymbol{a}=|\boldsymbol{a}|\cos \theta}_{\text{任意向量与单位向量的数量积等于这个向量在单位向量上的投影的数量}}$.
+    \item $\underbrace{\boldsymbol{a}\perp \boldsymbol{b}\Leftrightarrow \boldsymbol{a}\cdot \boldsymbol{b}=0}_{\text{可用于解决与两个非零向量垂直有关的问题}}$.
+    \item 当$\boldsymbol{a}$与$\boldsymbol{b}$同向时，$\boldsymbol{a}\cdot \boldsymbol{b}=|\boldsymbol{a}||\boldsymbol{b}|$；当$\boldsymbol{a}$与$\boldsymbol{b}$反向时，$\boldsymbol{a}\cdot \boldsymbol{b}=-|\boldsymbol{a}||\boldsymbol{b}|$.
+    
+    特别地，$\underbrace{\boldsymbol{a}\cdot \boldsymbol{a}=\boldsymbol{a}^2=|\boldsymbol{a}|^2 \text{ 或 } |\boldsymbol{a}|=\sqrt{\boldsymbol{a}\cdot \boldsymbol{a}}}_{\text{当两个向量相等时，这两个向量的数量积等于向量的模的平方，因此可用于求向量的模}}$.
+    \item $\underbrace{|\boldsymbol{a}\cdot \boldsymbol{b}|\leqslant |\boldsymbol{a}||\boldsymbol{b}|}_{\text{可以解决有关“向量不等式”的问题}}$，当且仅当向量$\boldsymbol{a},\boldsymbol{b}$共线，即$\boldsymbol{a}\parallelslant \boldsymbol{b}$时，等号成立.
+    \item $\underbrace{\cos \theta=\frac{\boldsymbol{a}\cdot \boldsymbol{b}}{|\boldsymbol{a}||\boldsymbol{b}|}}_{\text{夹角公式，实质是平面向量数量积的逆用，可用于求两向量的夹角}}$.
+\end{enumerate}
+
+\subsection*{向量数量积的运算律:}
+
+由向量数量积的定义，可以发现下列运算律成立：
+(对任意向量$\boldsymbol{a},\boldsymbol{b},\boldsymbol{c}$和实数$\lambda$)
+
+\begin{enumerate}
+    \item 交换律：$\boldsymbol{a}\cdot \boldsymbol{b}=\boldsymbol{b}\cdot \boldsymbol{a}$；
+    \item 数乘结合律：$(\lambda \boldsymbol{a})\cdot \boldsymbol{b}=\lambda (\boldsymbol{a}\cdot \boldsymbol{b})=\boldsymbol{a}\cdot (\lambda \boldsymbol{b})$；
+    \item 分配律：$(\boldsymbol{a}+\boldsymbol{b})\cdot \boldsymbol{c}=\boldsymbol{a}\cdot \boldsymbol{c}+\boldsymbol{b}\cdot \boldsymbol{c}$.
+\end{enumerate}
+\vspace{1\baselineskip}
+
+\begin{tcolorbox}[colback=blue!10,colframe=blue!70!black,title=向量的投影]
+如图 1.2.2(1)，设 $a,b$ 是两个非零向量，$\overrightarrow{AB}=a$，$\overrightarrow{CD}=b$，我们考虑如下的变换：过 $\overrightarrow{AB}$ 的起点 $A$ 和终点 $B$，分别作 $CD$ 所在直线的垂线，垂足分别为 $A_1,B_1$，得到 $A_1,B_1$，我们称上述变换为向量 $a$ 向向量 $b$ 投影，$\overrightarrow{A_1B_1}$ 叫做向量 $a$ 在向量 $b$ 上的投影向量。
+
+如图 1.2.2(2)，我们可以在平面内任取一点 $O$，作 $\overrightarrow{OM}=a$，$\overrightarrow{ON}=b$。过点 $M$ 作直线 $ON$ 的垂线，垂足为 $M_1$，则 $\overrightarrow{OM_1}$ 就是向量 $a$ 在向量 $b$ 上的投影向量。显然，$a$ 在 $b$ 上的投影向量（与向量 $b$ 共线）与 $b$ 在 $a$ 上的投影向量（与向量 $a$ 共线）是不同的。
+
+\begin{center}
+    \begin{minipage}{0.48\textwidth}
+        \centering
+        \begin{tikzpicture}[>=Stealth,scale=1.05]
+            \coordinate (A) at (0,0);
+            \coordinate (B) at (2.1,1.5);
+            \coordinate (C) at (-1.1,-1.2);
+            \coordinate (D) at (2.7,-1.2);
+            \coordinate (Aone) at (0,-1.2);
+            \coordinate (Bone) at (2.1,-1.2);
+            \draw[->,thick] (A) -- (B) node[midway,above left] {$a$};
+            \draw[->,thick] (C) -- (D) node[midway,below] {$b$};
+            \draw[dashed] (A) -- (Aone);
+            \draw[dashed] (B) -- (Bone);
+            \draw[thick] (Aone) -- (Bone);
+            \node[left] at (C) {$C$};
+            \node[right] at (D) {$D$};
+            \node[left] at (A) {$A$};
+            \node[right] at (B) {$B$};
+            \node[below] at (Aone) {$A_1$};
+            \node[below] at (Bone) {$B_1$};
+        \end{tikzpicture}
+
+        {\small 图 1.2.2(1)}
+    \end{minipage}
+    \hfill
+    \begin{minipage}{0.48\textwidth}
+        \centering
+        \begin{tikzpicture}[>=Stealth,scale=1.05]
+            \coordinate (O) at (0,0);
+            \coordinate (N) at (3.1,0);
+            \coordinate (M) at (2,1.5);
+            \coordinate (Mone) at (2,0);
+            \draw[->,thick] (O) -- (M) node[midway,above left] {$a$};
+            \draw[->,thick] (O) -- (N) node[midway,below] {$b$};
+            \draw[dashed] (M) -- (Mone);
+            \draw[->,thick] (O) -- (Mone);
+            \node[left] at (O) {$O$};
+            \node[above] at (M) {$M$};
+            \node[below] at (N) {$N$};
+            \node[below] at (Mone) {$M_1$};
+        \end{tikzpicture}
+
+        {\small 图 1.2.2(2)}
+    \end{minipage}
+\end{center}
+
+对任意的向量$\boldsymbol{a},\boldsymbol{b}$ ,$\boldsymbol{a}$ 在向量 $\boldsymbol{b}$ 上的投影向量为：
+$$ \dfrac{\boldsymbol{a}\cdot \boldsymbol{b}}{|\boldsymbol{b}|^2}\;\boldsymbol{b}$$
+\end{tcolorbox}
+\vspace{1\baselineskip}
+
+\begin{tcolorbox}[colback=blue!10,colframe=blue!70!black,title=向量投影的数量与数量积的几何意义]
+如图 1.2.3，$|a|\cos\theta$ 称为向量 $a$ 在向量 $b$ 上的投影的数量，可以表示为 $a\cdot \dfrac{b}{|b|}$。
+
+向量的数量积 $a\cdot b$ 的几何意义：$b$ 的长度 $|b|$ 与 $a$ 在 $b$ 上的投影的数量 $|a|\cos\theta$ 的乘积（如图 1.2.3）；或 $a$ 的长度 $|a|$ 与 $b$ 在 $a$ 上的投影的数量 $|b|\cos\theta$ 的乘积。
+
+\begin{center}
+    \begin{tikzpicture}[>=Stealth,scale=1.05]
+        \coordinate (O) at (0,0);
+        \coordinate (A) at (0.8,2);
+        \coordinate (B) at (3.2,0);
+        \coordinate (Aone) at (0.8,0);
+        \draw[->,thick] (O) -- (A) node[midway,left] {$a$};
+        \draw[->,thick] (O) -- (B) node[midway,below] {$b$};
+        \draw[thick] (A) -- (Aone);
+        \draw[thick] (Aone) -- (B);
+        \draw (0.32,0) arc (0:68:0.32);
+        \node at (0.55,0.28) {$\theta$};
+        \node[below] at (O) {$O$};
+        \node[left] at (A) {$A$};
+        \node[below] at (B) {$B$};
+        \node[below] at (Aone) {$A_1$};
+        \node[above right] at (Aone) {$|a|\cos\theta$};
+    \end{tikzpicture}
+
+    {\small 图 1.2.3}
+\end{center}
+\end{tcolorbox}
+\newpage
+
+\begin{center}
+    \subsection*{小节练习}
+\end{center}
+
+\vspace{1\baselineskip}
+
+\text{例1： }(2020新高考全国一卷) 已知 $P$ 是边长为 $2$ 的正六边形 $ABCDEF$ 内的一点，则 $\overrightarrow{AP}\cdot\overrightarrow{AB}$ 的取值范围是
+\begin{enumerate}[label=\Alph*. ,itemsep=0.5em,leftmargin=2.5em]
+    \item $(-2,6)$
+    \item $(-6,2)$
+    \item $(-2,4)$
+    \item $(-4,6)$
+\end{enumerate}
+
+\vspace{0.6\baselineskip}
+
+\text{例2： }(2020全国二卷) 已知单位向量 $a,b$ 的夹角为 $60^\circ$，则在下列向量中，与 $b$ 垂直的是
+\begin{enumerate}[label=\Alph*. ,itemsep=0.4em,leftmargin=2.5em]
+    \item $a+2b$
+    \item $2a+b$
+    \item $a-2b$
+    \item $2a-b$
+\end{enumerate}
+
+\vspace{0.6\baselineskip}
+
+\text{例3： }(2019全国一卷) 已知非零向量 $a,b$ 满足 $|a|=2|b|$，且 $(a-b)\perp b$，则 $a$ 与 $b$ 的夹角为
+\begin{enumerate}[label=\Alph*. ,itemsep=0.4em,leftmargin=2.5em]
+    \item $\dfrac{\pi}{6}$
+    \item $\dfrac{\pi}{3}$
+    \item $\dfrac{2\pi}{3}$
+    \item $\dfrac{5\pi}{6}$
+\end{enumerate}
+
+\vspace{0.6\baselineskip}
+
+\text{例4： }(2020全国三卷) 已知向量 $a,b$ 满足 $|a|=5,|b|=6,a\cdot b=-6$，则 $\cos\langle a,a+b\rangle=$
+\begin{enumerate}[label=\Alph*. ,itemsep=0.4em,leftmargin=2.5em]
+    \item $-\dfrac{31}{35}$
+    \item $-\dfrac{19}{35}$
+    \item $\dfrac{17}{35}$
+    \item $\dfrac{19}{35}$
+\end{enumerate}
+
+\vspace{0.6\baselineskip}
+
+\text{例5： }已知 $O$ 为平面内的定点，$A,B,C$ 是平面内不共线的三点，若 $(\overrightarrow{OB}-\overrightarrow{OC})\cdot(\overrightarrow{OB}+\overrightarrow{OC}-2\overrightarrow{OA})=0$，则 $\triangle ABC$ 是
+\begin{enumerate}[label=\Alph*. ,itemsep=0.4em,leftmargin=2.5em]
+    \item 以 $AB$ 为底边的等腰三角形
+    \item 以 $BC$ 为底边的等腰三角形
+    \item 以 $AB$ 为斜边的直角三角形
+    \item 以 $BC$ 为斜边的直角三角形
+\end{enumerate}
+
+\newpage
+
+\text{例6： }(2021南开期末) 如图，在边长为 $1$ 的正方形 $ABCD$ 中，$M,N$ 分别是 $BC,CD$ 的中点，则 $\overrightarrow{AM}\cdot\overrightarrow{AC}=\underline{\hspace{2cm}}$；若 $\overrightarrow{AC}=\lambda\overrightarrow{AM}+\mu\overrightarrow{BN}$，则 $\lambda+\mu=\underline{\hspace{2cm}}$。
+
+\begin{center}
+    \begin{tikzpicture}[scale=2.05,>=Stealth]
+        \coordinate (A) at (0,0);
+        \coordinate (B) at (1,0);
+        \coordinate (C) at (1,1);
+        \coordinate (D) at (0,1);
+        \coordinate (M) at (1,0.5);
+        \coordinate (N) at (0.5,1);
+        \draw[thick] (A)--(B)--(C)--(D)--cycle;
+        \draw[thick] (A)--(C);
+        \draw[thick] (A)--(M);
+        \draw[thick] (B)--(N);
+        \node[below left] at (A) {$A$};
+        \node[below right] at (B) {$B$};
+        \node[above right] at (C) {$C$};
+        \node[above left] at (D) {$D$};
+        \node[right] at (M) {$M$};
+        \node[above] at (N) {$N$};
+    \end{tikzpicture}
+\end{center}
+
+\vspace{1\baselineskip}
+
+\text{例7： } 如图所示，在 $\triangle ABC$ 中，点 $D$ 为 $BC$ 边上一点，且 $BD=2\,DC$。过点 $D$ 的直线 $EF$ 与直线 $AB$ 相交于 $E$ 点，与直线 $AC$ 相交于 $F$ 点（$E,F$ 两点不重合）。若 $\overrightarrow{AD}=m\overrightarrow{AB}+n\overrightarrow{AC}$，则 $mn=\underline{\hspace{2cm}}$；若 $\overrightarrow{AE}=\lambda\overrightarrow{AB}$，$\overrightarrow{AF}=\mu\overrightarrow{AC}$，则 $\lambda+\mu$ 的最小值为 $\underline{\hspace{2cm}}$。
+
+\begin{center}
+    \begin{tikzpicture}[scale=2.1,>=Stealth]
+        \coordinate (A) at (0,0);
+        \coordinate (B) at (2,0);
+        \coordinate (C) at (0.5,1.15);
+        \coordinate (D) at ($(B)!0.6667!(C)$);
+        \coordinate (E) at ($(A)!0.55!(B)$);
+        \coordinate (F) at ($(A)!1.63!(C)$);
+        \draw[thick] (A)--(B)--(C)--cycle;
+        \draw[thick] (A)--(D);
+        \draw[thick] (A)--(F);
+        \draw[thick] (D)--(E);
+        \draw[thick] (D)--(F);
+        \node[below left] at (A) {$A$};
+        \node[below right] at (B) {$B$};
+        \node[above left] at (C) {$C$};
+        \node[above right] at (D) {$D$};
+        \node[below] at (E) {$E$};
+        \node[left] at (F) {$F$};
+    \end{tikzpicture}
+\end{center}
+
+
+\subsection{平面向量基本定理及坐标表示}
+\vspace{1\baselineskip}
+
+\textcolor{blue}{知识点1.}平面向量基本定理
+\vspace{1\baselineskip}
+
+如果 $\boldsymbol{e}_1,\boldsymbol{e}_2$ 是同一平面内的两个不共线向量，那么对于这一平面内的任一向量 $\boldsymbol{a}$，有且只有一对实数 $\lambda_1,\lambda_2$，使 $\boldsymbol{a}=\lambda_1\boldsymbol{e}_1+\lambda_2\boldsymbol{e}_2$。
+
+若 $\boldsymbol{e}_1,\boldsymbol{e}_2$ 不共线，我们把 $\{\boldsymbol{e}_1,\boldsymbol{e}_2\}$ 叫做表示这一平面内所有向量的\textcolor{blue}{一个基底}.
+
+
+\vspace{1\baselineskip}
+\textcolor{blue}{知识点2.}平面向量的坐标表示
+\vspace{1\baselineskip}
+
+如图 1.3.1，在平面直角坐标系中，设与 $x$ 轴、$y$ 轴方向相同的两个单位向量分别为 $\boldsymbol{i},\boldsymbol{j}$，取 $\{\boldsymbol{i},\boldsymbol{j}\}$ 作为基底。对于平面内的任意一个向量 $\boldsymbol{a}$，由平面向量基本定理可知，有且只有一对实数 $x,y$，使得
+\[
+\boldsymbol{a}=x\boldsymbol{i}+y\boldsymbol{j}.
+\]
+这样，平面内的任一向量 $\boldsymbol{a}$ 都可由 $x,y$ 唯一确定，我们把有序数对 $(x,y)$ 叫做向量 $\boldsymbol{a}$ 的坐标，记作
+\[
+\boldsymbol{a}=(x,y).
+\]
+其中 $x$ 叫做 $\boldsymbol{a}$ 在 $x$ 轴上的坐标，$y$ 叫做 $\boldsymbol{a}$ 在 $y$ 轴上的坐标，$\boldsymbol{a}=(x,y)$ 叫做向量 $\boldsymbol{a}$ 的坐标表示。
+
+显然，$\boldsymbol{i}=(1,0),\ \boldsymbol{j}=(0,1),\ 0=(0,0)$。
+
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[>=Stealth,scale=1.05]
+        \draw[->,thick] (-0.2,0) -- (4.6,0) node[right] {$x$};
+        \draw[->,thick] (0,-0.2) -- (0,3.8) node[above] {$y$};
+        \draw[->, thick] (0,0) -- (0.75,0);
+        \draw[->, thick] (0,0) -- (0,0.75);
+        \node[below left] at (0,0) {$O$};
+        \node[below] at (0.6,0) {$\boldsymbol{i}$};
+        \node[left] at (0,0.8) {$\boldsymbol{j}$};
+
+        \coordinate (A) at (1.6,1.2);
+        \coordinate (B) at (3.7,2.7);
+        \draw[->,thick] (A) -- (B) node[midway,above] {$\boldsymbol{a}$};
+
+        \draw[dashed] (A) -- (1.6,0);
+        \draw[dashed] (B) -- (3.7,0);
+        \draw[dashed] (A) -- (0,1.2);
+        \draw[dashed] (B) -- (0,2.7);
+    \end{tikzpicture}
+    \caption*{图 1.3.1}
+\end{figure}
+
+如图 1.3.2，在平面直角坐标系中，由于相等向量的存在，平面内所有与 $\boldsymbol{a}$ 相等的向量，都可以用以原点 $O$ 为起点的向量 $\overrightarrow{OP}$ 来表示，其中 $\boldsymbol{a}=\overrightarrow{OP},\ \boldsymbol{a}=(x,y)$，则 $\overrightarrow{OP}=(x,y)$，因此点 $P$ 的位置被向量 $\boldsymbol{a}$ 唯一确定，此时 $(x,y)$ 即点 $P$ 的坐标；反过来，终点 $P$ 的坐标 $(x,y)$ 也就是向量 $\overrightarrow{OP}$ 的坐标。因此，在平面直角坐标系中，每一个平面向量都可以用一个有序数对唯一表示。
+
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[>=Stealth,scale=1.05]
+        \draw[->,thick] (-0.2,0) -- (4.8,0) node[right] {$x$};
+        \draw[->,thick] (0,-0.2) -- (0,3.8) node[above] {$y$};
+        \draw[->, thick] (0,0) -- (0.75,0);
+        \draw[->, thick] (0,0) -- (0,0.75);
+        \node[below left] at (0,0) {$O$};
+        \node[below] at (0.6,0) {$\boldsymbol{i}$};
+        \node[left] at (0,0.8) {$\boldsymbol{j}$};
+
+        \coordinate (P) at (2.2,2.1);
+        \draw[->,thick] (0,0) -- (P) node[midway,above left] {$\boldsymbol{a}$};
+        \node[above right] at (P) {$P(x,y)$};
+
+        \draw[dashed] (P) -- (2.2,0) node[below] {$x$};
+        \draw[dashed] (P) -- (0,2.1) node[left] {$y$};
+
+        \draw[->,thick] (3.2,1.2) -- (4.4,2.4) node[midway,above] {$\boldsymbol{a}$};
+    \end{tikzpicture}
+    \caption*{图 1.3.2}
+\end{figure}
+
+\vspace{1\baselineskip}
+\textcolor{blue}{知识点3.}向量运算的坐标表示
+\vspace{1\baselineskip}
+
+\begin{enumerate}
+    \item 两个向量和(差)的坐标表示
+
+    由于向量 $\boldsymbol{a}=(x_1,y_1),\boldsymbol{b}=(x_2,y_2)$ 等价于 $\boldsymbol{a}=x_1\boldsymbol{i}+y_1\boldsymbol{j},\boldsymbol{b}=x_2\boldsymbol{i}+y_2\boldsymbol{j}$，所以
+    $$\boldsymbol{a}+\boldsymbol{b}=(x_1\boldsymbol{i}+y_1\boldsymbol{j})+(x_2\boldsymbol{i}+y_2\boldsymbol{j})=(x_1+x_2)\boldsymbol{i}+(y_1+y_2)\boldsymbol{j},$$
+    即 $\boldsymbol{a}+\boldsymbol{b}=(x_1+x_2,y_1+y_2)$。同理可得 $\boldsymbol{a}-\boldsymbol{b}=(x_1-x_2,y_1-y_2)$。
+
+    这就是说，两个向量和(差)的坐标分别等于这两个向量相应坐标的和(差)。
+
+    \item 任一向量的坐标
+
+    如图 1.3.2 所示，已知 $A(x_1,y_1),B(x_2,y_2)$，坐标原点为 $O$，则 $\overrightarrow{OA}=(x_1,y_1)$，$\overrightarrow{OB}=(x_2,y_2)$，所以
+    $$\overrightarrow{AB}=\overrightarrow{OB}-\overrightarrow{OA}=(x_2,y_2)-(x_1,y_1)=(x_2-x_1,y_2-y_1).$$
+
+    向量的坐标只与起点、终点的相对位置有关，而与它们的具体位置无关。因此，一个向量的坐标等于表示此向量的有向线段的终点的坐标减去起点的坐标。
+
+    % 还原原图的示意图
+    \begin{figure}[htbp]
+        \centering
+        \begin{tikzpicture}[>=Stealth, scale=1.2, font=\small]
+            % 绘制坐标轴
+            \draw[->] (-3,0) -- (3,0) node[right] {$x$};
+            \draw[->] (0,-0.5) -- (0,3) node[above] {$y$};
+            \fill (0,0) circle (1pt) node[below right] {$O$}; % 坐标原点
+
+            % 定义点坐标（和原图位置完全对应）
+            \coordinate (A) at (-2,2);   % 点A：第二象限
+            \coordinate (B) at (2.5,1);  % 点B：第一象限
+            % 标注点
+            \fill (A) circle (1pt) node[above left] {$A(x_1,y_1)$};
+            \fill (B) circle (1pt) node[above right] {$B(x_2,y_2)$};
+
+            % 绘制向量
+            \draw[->] (O) -- (A);  % 向量OA
+            \draw[->] (O) -- (B);  % 向量OB
+            \draw[->] (B) -- (A);  % 向量BA（和原图箭头方向一致）
+        \end{tikzpicture}
+        \caption*{图 1.3.2}
+    \end{figure}
+
+    \item 向量数乘的坐标表示
+
+    由 $\boldsymbol{a}=(x,y)$，可得 $\boldsymbol{a}=x\boldsymbol{i}+y\boldsymbol{j}$，则
+    $$\lambda \boldsymbol{a}=\lambda(x\boldsymbol{i}+y\boldsymbol{j})=\lambda x\boldsymbol{i}+\lambda y\boldsymbol{j},$$
+    即 $\lambda \boldsymbol{a}=(\lambda x,\lambda y)$。
+
+    这就是说，实数与向量的积的坐标等于用这个实数乘原来向量的相应坐标。
+
+    \item 平面向量数量积的坐标表示
+
+    由于向量 $\boldsymbol{a}=(x_1,y_1),\boldsymbol{b}=(x_2,y_2)$ 分别等价于 $\boldsymbol{a}=x_1\boldsymbol{i}+y_1\boldsymbol{j},\boldsymbol{b}=x_2\boldsymbol{i}+y_2\boldsymbol{j}$，所以
+    $$\boldsymbol{a}\cdot\boldsymbol{b}=(x_1\boldsymbol{i}+y_1\boldsymbol{j})\cdot(x_2\boldsymbol{i}+y_2\boldsymbol{j})=x_1x_2\boldsymbol{i}^2+x_1y_2\boldsymbol{i}\cdot\boldsymbol{j}+y_1x_2\boldsymbol{j}\cdot\boldsymbol{i}+y_1y_2\boldsymbol{j}^2.$$
+    又 $\boldsymbol{i}\cdot\boldsymbol{i}=1,\boldsymbol{j}\cdot\boldsymbol{j}=1,\boldsymbol{i}\cdot\boldsymbol{j}=\boldsymbol{j}\cdot\boldsymbol{i}=0$，所以 $\boldsymbol{a}\cdot\boldsymbol{b}=x_1x_2+y_1y_2$。
+
+    这就是说，两个向量的数量积等于它们对应坐标的乘积的和。
+
+    \item 平面向量长度(模)的坐标表示
+
+    若 $\boldsymbol{a}=(x,y)$，则 $|\boldsymbol{a}|^2=x^2+y^2$ 或 $|\boldsymbol{a}|=\sqrt{x^2+y^2}$。
+
+    其含义是：向量 $\boldsymbol{a}$ 的长度(模)等于向量 $\boldsymbol{a}$ 的横、纵坐标平方和的算术平方根。
+
+    如果表示向量 $\boldsymbol{a}$ 的有向线段的起点和终点的坐标分别为 $(x_1,y_1)$，$(x_2,y_2)$，那么 $\boldsymbol{a}=(x_2-x_1,y_2-y_1)$，
+    $$|\boldsymbol{a}|=\sqrt{(x_2-x_1)^2+(y_2-y_1)^2}.$$
+\end{enumerate}
+
+\vspace{1\baselineskip}
+\textcolor{blue}{知识点3.}向量位置关系的坐标表示
+\vspace{1\baselineskip}
+
+\begin{enumerate}
+    \item 共线的坐标表示
+    \begin{enumerate}
+        \item 两向量共线的坐标表示
+
+        设 $\boldsymbol{a}=(x_1,y_1),\boldsymbol{b}=(x_2,y_2)$，其中 $\boldsymbol{b}\neq\boldsymbol{0}$。我们知道，$\boldsymbol{a},\boldsymbol{b}$ 共线的充要条件是存在实数 $\lambda$，使 $\boldsymbol{a}=\lambda \boldsymbol{b}$。如果用坐标表示，可写为 $(x_1,y_1)=\lambda(x_2,y_2)$，即
+        $$
+        \begin{cases}
+        x_1=\lambda x_2, \\
+        y_1=\lambda y_2.
+        \end{cases}
+        $$
+        消去 $\lambda$，得 $x_1y_2 - x_2y_1 = 0$。这就是说，向量 $\boldsymbol{a},\boldsymbol{b}(\boldsymbol{b}\neq\boldsymbol{0})$ 共线的充要条件是 $x_1y_2 - x_2y_1 = 0$。（可简记为：纵横交错积相等）
+
+        \item 三点共线的坐标表示
+
+        若 $A(x_1,y_1),B(x_2,y_2),C(x_3,y_3)$ 三点共线，则有 $\overrightarrow{AB}=\lambda \overrightarrow{BC}$，从而
+        $$(x_2 - x_1,y_2 - y_1)=\lambda(x_3 - x_2,y_3 - y_2),$$
+        即 $(x_2 - x_1)(y_3 - y_2)=(x_3 - x_2)(y_2 - y_1)$，
+
+        或由 $\overrightarrow{AB}=\mu \overrightarrow{AC}$ 得到 $(x_2 - x_1)(y_3 - y_1)=(x_3 - x_1)(y_2 - y_1)$，
+
+        或由 $\overrightarrow{AC}=\gamma \overrightarrow{BC}$ 得到 $(x_3 - x_1)(y_3 - y_2)=(x_3 - x_2)(y_3 - y_1)$。
+
+        由此可知，当这些条件中有一个成立时，$A,B,C$ 三点共线。
+    \end{enumerate}
+
+    \item 夹角的坐标表示
+
+    设 $\boldsymbol{a},\boldsymbol{b}$ 都是非零向量，$\boldsymbol{a}=(x_1,y_1),\boldsymbol{b}=(x_2,y_2)$，$\theta$ 是 $\boldsymbol{a}$ 与 $\boldsymbol{b}$ 的夹角，根据向量数量积的定义及坐标表示可得
+    $$
+    \cos\theta=\frac{\boldsymbol{a}\cdot\boldsymbol{b}}{|\boldsymbol{a}||\boldsymbol{b}|}=\frac{x_1x_2 + y_1y_2}{\sqrt{x_1^2 + y_1^2}\sqrt{x_2^2 + y_2^2}}.
+    $$
+
+    \item 垂直的坐标表示
+
+    设 $\boldsymbol{a}=(x_1,y_1),\boldsymbol{b}=(x_2,y_2)$，则 $\boldsymbol{a}\perp\boldsymbol{b}\Leftrightarrow x_1x_2 + y_1y_2 = 0$。（可简记为：横横纵纵积相反）可与向量共线的坐标表示对比记忆。
+
+    即两个向量垂直的充要条件是它们相应坐标乘积的和为 0。
+\end{enumerate}
+
+
+\vspace{1\baselineskip}
+\textcolor{blue}{知识点4.}定比分点的坐标表示
+\vspace{1\baselineskip}
+
+\begin{enumerate}
+    \item 线段定比分点的定义
+
+    如图 6.3.3-2，设 $P_1,P_2$ 是直线 $l$ 上两点，点 $P$ 是 $l$ 上不同于 $P_1,P_2$ 的任意一点，则存在一个实数 $\lambda$，使
+    \[
+    \overrightarrow{P_1P}=\lambda\overrightarrow{PP_2},
+    \]
+    $\lambda$ 叫做点 $P$ 分线段 $P_1P_2$ 所成的比，$P$ 点叫做线段 $P_1P_2$ 以定比为 $\lambda$ 的定比分点。
+
+    \begin{figure}[H]
+        \centering
+        \begin{tikzpicture}[>=Stealth,scale=1.05]
+            \draw[->,thick] (-2.2,0) -- (3.2,0) node[right] {$x$};
+            \draw[->,thick] (0,-1.4) -- (0,2.8) node[above] {$y$};
+            \node[below left] at (0,0) {$O$};
+
+            \draw[thick] (-1.9,0.9) -- (2.2,1.8) node[right] {$l$};
+
+            \coordinate (P1) at (-1.2,1.05);
+            \coordinate (P) at (0.25,1.37);
+            \coordinate (P2) at (1.25,1.59);
+
+            \fill (P1) circle (1.2pt);
+            \fill (P) circle (1.2pt);
+            \fill (P2) circle (1.2pt);
+
+            \node[above left] at (P1) {$P_1$};
+            \node[above] at (P) {$P$};
+            \node[below right] at (P2) {$P_2$};
+
+            \draw[thick] (0,0) -- (P1);
+            \draw[thick] (0,0) -- (P);
+            \draw[thick] (0,0) -- (P2);
+        \end{tikzpicture}
+        \caption*{图 6.3.3-2}
+    \end{figure}
+
+    \item 定比分点的坐标表示
+
+    设 $O$ 为坐标原点，若 $P_1(x_1,y_1),P_2(x_2,y_2),P(x,y)$，$\overrightarrow{P_1P}=\lambda\overrightarrow{PP_2}$，则
+    \[
+    \overrightarrow{OP}=\frac{1}{1+\lambda}\overrightarrow{OP_1}+\frac{\lambda}{1+\lambda}\overrightarrow{OP_2},
+    \]
+    \[
+    \therefore\ \begin{cases}
+        x=\dfrac{x_1+\lambda x_2}{1+\lambda},\\
+        y=\dfrac{y_1+\lambda y_2}{1+\lambda},
+    \end{cases}
+    \]
+    故点 $P$ 的坐标为
+    \[
+    \left(\dfrac{x_1+\lambda x_2}{1+\lambda},\dfrac{y_1+\lambda y_2}{1+\lambda}\right).
+    \]
+\end{enumerate}
+
+\begin{tcolorbox}[colback=blue!10,colframe=blue!70!black,title=定比分点的两种特殊情况]
+利用定比分点坐标公式可以得到线段的中点坐标公式及三角形的重心坐标公式。
+
+\textbf{(1) 中点坐标公式：}设 $P_1(x_1,y_1),P_2(x_2,y_2)$ 的中点为 $P(x,y)$，则
+\[
+x=\frac{x_1+x_2}{2},\quad y=\frac{y_1+y_2}{2}.
+\]
+利用中点坐标公式可解决与两点的中点有关的问题。
+
+\textbf{(2) 重心坐标公式：}在 $\triangle ABC$ 中，$A(x_1,y_1),B(x_2,y_2),C(x_3,y_3)$，则
+\[
+\triangle ABC\text{ 的重心的坐标为 }G\left(\frac{x_1+x_2+x_3}{3},\frac{y_1+y_2+y_3}{3}\right).
+\]
+\end{tcolorbox}
+
+
+\vspace{1\baselineskip}
+\textcolor{blue}{知识点5.}柯西不等式
+\vspace{1\baselineskip}
+
+已知向量 $\boldsymbol{a}=(x_1,y_1),\boldsymbol{b}=(x_2,y_2)$，$\theta$ 是 $\boldsymbol{a}$ 与 $\boldsymbol{b}$ 的夹角。
+
+根据平面向量数量积及向量模的坐标表示，我们可以得到
+$|\boldsymbol{a}\cdot\boldsymbol{b}|\leqslant|\boldsymbol{a}|\,|\boldsymbol{b}|$，即
+\[
+|\boldsymbol{a}\cdot\boldsymbol{b}|=|x_1x_2+y_1y_2|\leqslant\sqrt{x_1^2+y_1^2}\cdot\sqrt{x_2^2+y_2^2}
+\Longleftrightarrow (x_1x_2+y_1y_2)^2\leqslant(x_1^2+y_1^2)(x_2^2+y_2^2).
+\]
+
+下面讨论向量共线的条件：
+
+\begin{enumerate}
+    \item 当向量 $\boldsymbol{a}$ 与 $\boldsymbol{b}$ 同向时，$\theta=0^\circ$，
+    \[
+    \boldsymbol{a}\cdot\boldsymbol{b}=|\boldsymbol{a}|\,|\boldsymbol{b}|=\sqrt{x_1^2+y_1^2}\cdot\sqrt{x_2^2+y_2^2};
+    \]
+    当向量 $\boldsymbol{a}$ 与 $\boldsymbol{b}$ 反向时，$\theta=180^\circ$，
+    \[
+    \boldsymbol{a}\cdot\boldsymbol{b}=-|\boldsymbol{a}|\,|\boldsymbol{b}|=-\sqrt{x_1^2+y_1^2}\cdot\sqrt{x_2^2+y_2^2}.
+    \]
+
+    \item 由
+    \[
+    \cos\theta=\frac{x_1x_2+y_1y_2}{\sqrt{x_1^2+y_1^2}\cdot\sqrt{x_2^2+y_2^2}}
+    \]
+        可知，若 $\theta=0^\circ$，则 $\cos\theta=1$；若 $\theta=180^\circ$，则 $\cos\theta=-1$，则有
+    \[
+    x_1x_2+y_1y_2=\pm\sqrt{x_1^2+y_1^2}\cdot\sqrt{x_2^2+y_2^2}.
+    \]
+\end{enumerate}
+
+利用上述结论可以判断两向量 $\boldsymbol{a}=(x_1,y_1),\boldsymbol{b}=(x_2,y_2)$ 是否共线。
+其中，不等式
+\[
+(x_1x_2+y_1y_2)^2\leqslant(x_1^2+y_1^2)(x_2^2+y_2^2)
+\]
+有着非常广泛的应用，由此还可以推广到一般（柯西不等式）：
+\[
+(a_1b_1+a_2b_2+\cdots+a_nb_n)^2\leqslant(a_1^2+a_2^2+\cdots+a_n^2)(b_1^2+b_2^2+\cdots+b_n^2).
+\]
+
+\begin{center}
+    \subsection*{小节练习}
+\end{center}
+
+\vspace{1\baselineskip}
+
+\text{例1： }（全国三卷）已知向量 $\overrightarrow{BA}=\left(\dfrac{1}{2},\dfrac{\sqrt{3}}{2}\right)$，$\overrightarrow{BC}=\left(\dfrac{\sqrt{3}}{2},\dfrac{1}{2}\right)$，则 $\angle ABC=$
+\begin{enumerate}[label=\Alph*. ,itemsep=0.4em,leftmargin=2.5em]
+    \item $30^\circ$
+    \item $45^\circ$
+    \item $60^\circ$
+    \item $120^\circ$
+\end{enumerate}
+
+\vspace{1\baselineskip}
+
+\text{例2： }（2021南开中学一月考）如图，在矩形 $ABCD$ 中，$AB=\sqrt{2},BC=2$，点 $E$ 为 $BC$ 的中点，点 $F$ 在边 $CD$ 上，若 $\overrightarrow{AB}\cdot\overrightarrow{AF}=\sqrt{2}$，则 $\overrightarrow{AE}\cdot\overrightarrow{BF}$ 的值是\hfill（\ \ ）
+\begin{enumerate}[label=\Alph*. ,itemsep=0.4em,leftmargin=2.5em]
+    \item $2-\sqrt{2}$
+    \item $1$
+    \item $\sqrt{2}$
+    \item $2$
+\end{enumerate}
+
+\begin{center}
+    \begin{tikzpicture}[scale=1.0,>=Stealth]
+        \coordinate (A) at (0,0);
+        \coordinate (B) at (2.2,0);
+        \coordinate (C) at (2.2,3.0);
+        \coordinate (D) at (0,3.0);
+        \coordinate (E) at (2.2,1.5);
+        \coordinate (F) at (1.25,3.0);
+        \draw[thick] (A)--(B)--(C)--(D)--cycle;
+        \draw[thick] (A)--(E);
+        \draw[thick] (A)--(F);
+        \draw[thick] (F)--(B);
+        \node[below left] at (A) {$A$};
+        \node[below right] at (B) {$B$};
+        \node[above right] at (C) {$C$};
+        \node[above left] at (D) {$D$};
+        \node[right] at (E) {$E$};
+        \node[above] at (F) {$F$};
+    \end{tikzpicture}
+\end{center}
+
+\vspace{1\baselineskip}
+
+\text{例3： }（2021上海）在 $\triangle ABC$ 中，$D$ 为 $BC$ 的中点，$E$ 为 $AD$ 的中点，有以下结论：
+(1)存在满足条件的 $\triangle ABC$，使得 $\overrightarrow{AB}\cdot\overrightarrow{CE}=0$；
+(2)存在满足条件的 $\triangle ABC$，使得 $\overrightarrow{CE}\parallelslant(\overrightarrow{CB}+\overrightarrow{CA})$。
+下列说法正确的是
+\begin{enumerate}[label=\Alph*. ,itemsep=0.4em,leftmargin=2.5em]
+    \item (1)成立，(2)成立
+    \item (1)成立，(2)不成立
+    \item (1)不成立，(2)成立
+    \item (1)不成立，(2)不成立
+\end{enumerate}
+
+\vspace{1\baselineskip}
+
+\text{例4： }（多选题）（2021新高考全国一卷）已知 $O$ 为坐标原点，点 $P_1(\cos\alpha,\sin\alpha)$，$P_2(\cos\beta,-\sin\beta)$，$P_3(\cos(\alpha+\beta),\sin(\alpha+\beta))$，$A(1,0)$，则
+\begin{enumerate}[label=\Alph*. ,itemsep=0.4em,leftmargin=2.5em]
+    \item $|\overrightarrow{OP_1}|=|\overrightarrow{OP_2}|$
+    \item $|\overrightarrow{AP_1}|=|\overrightarrow{AP_2}|$
+    \item $\overrightarrow{OA}\cdot\overrightarrow{OP_3}=\overrightarrow{OP_1}\cdot\overrightarrow{OP_2}$
+    \item $\overrightarrow{OA}\cdot\overrightarrow{OP_1}=\overrightarrow{OP_2}\cdot\overrightarrow{OP_3}$
+\end{enumerate}
+
+\vspace{1\baselineskip}
+
+\text{例5： }（1）（2021全国甲卷）已知向量 $\boldsymbol{a}=(3,1)$，$\boldsymbol{b}=(1,0)$，$\boldsymbol{c}=\boldsymbol{a}+k\boldsymbol{b}$。若 $\boldsymbol{a}\perp\boldsymbol{c}$，则 $k=\underline{\hspace{2.2cm}}$。
+
+（2）（2020·全国I卷）设向量 $\boldsymbol{a}=(1,-1)$，$\boldsymbol{b}=(m+1,2m-4)$，若 $\boldsymbol{a}\perp\boldsymbol{b}$，则 $m=\underline{\hspace{2.2cm}}$。
+
+\vspace{1\baselineskip}
+
+\text{例6： }（2020北京）已知正方形 $ABCD$ 的边长为 $2$，点 $P$ 满足
+\[
+\overrightarrow{AP}=\frac{1}{2}(\overrightarrow{AB}+\overrightarrow{AC}),
+\]
+则 $|\overrightarrow{PD}|=\underline{\hspace{2.2cm}}$，$\overrightarrow{PB}\cdot\overrightarrow{PD}=\underline{\hspace{2.2cm}}$。
+
+\vspace{1\baselineskip}
+
+\text{例7： }（2021新华中学模拟）已知在等腰梯形 $ABCD$ 中，$AB\parallelslant DC$，$AC$ 与 $BD$ 交于点 $E$，$AB=5$，$CD=3$，$\overrightarrow{AC}\cdot\overrightarrow{BD}=1$，则 $\overrightarrow{AB}\cdot\overrightarrow{AD}=\underline{\hspace{2.2cm}}$，$\cos\angle AED=\underline{\hspace{2.2cm}}$。
+
+\newpage
+\subsection{平面向量的应用}
+
+\textcolor{blue}{知识点1.}余弦定理（向量法）
+\vspace{1\baselineskip}
+
+在$\triangle ABC$中，设
+\[
+a=|\overrightarrow{BC}|,\quad b=|\overrightarrow{CA}|,\quad c=|\overrightarrow{AB}|,
+\]
+且$A,B,C$分别为对应于边$a,b,c$的角，则有
+\[
+\begin{cases}
+a^2=b^2+c^2-2bc\cos A,\\
+b^2=c^2+a^2-2ca\cos B,\\
+c^2=a^2+b^2-2ab\cos C.
+\end{cases}
+\]
+
+\textbf{证明（向量法）}\quad
+取
+\[
+\boldsymbol{u}=\overrightarrow{AB},\qquad \boldsymbol{v}=\overrightarrow{AC},
+\]
+则
+\[
+\overrightarrow{BC}=\overrightarrow{AC}-\overrightarrow{AB}=\boldsymbol{v}-\boldsymbol{u}.
+\]
+于是
+\[
+a^2=|\overrightarrow{BC}|^2=|\boldsymbol{v}-\boldsymbol{u}|^2
+=(\boldsymbol{v}-\boldsymbol{u})\cdot(\boldsymbol{v}-\boldsymbol{u})
+=|\boldsymbol{v}|^2+|\boldsymbol{u}|^2-2\boldsymbol{u}\cdot\boldsymbol{v}.
+\]
+又因为
+\[
+|\boldsymbol{u}|=c,\quad |\boldsymbol{v}|=b,\quad
+\boldsymbol{u}\cdot\boldsymbol{v}=|\boldsymbol{u}|\,|\boldsymbol{v}|\cos A=bc\cos A,
+\]
+故
+\[
+a^2=b^2+c^2-2bc\cos A.
+\]
+其余两式同理可得.
+
+\vspace{1\baselineskip}
+\textcolor{blue}{知识点2.}正弦定理（向量法）
+\vspace{1\baselineskip}
+
+在$\triangle ABC$中，有
+\[
+\frac{a}{\sin A}=\frac{b}{\sin B}=\frac{c}{\sin C}(=2R),
+\]
+其中$R$是$\triangle ABC$外接圆半径.
+
+\textbf{证明（向量法）}\quad
+由向量夹角定义，向量在垂直方向上的分量长度满足
+\[
+|\overrightarrow{AC}|\sin A=b\sin A,
+\]
+它恰是从点$C$到边$AB$的高，记为$h_c$。同理，
+\[
+|\overrightarrow{BC}|\sin B=a\sin B=h_c.
+\]
+故
+\[
+b\sin A=a\sin B\ \Longrightarrow\ \frac{a}{\sin A}=\frac{b}{\sin B}.
+\]
+同理可得
+\[
+\frac{b}{\sin B}=\frac{c}{\sin C}.
+\]
+综上
+\[
+\frac{a}{\sin A}=\frac{b}{\sin B}=\frac{c}{\sin C}.
+\]
+再由圆周角定理（边$a$所对圆心角为$2A$）可得弦长
+\[
+a=2R\sin A,
+\]
+即
+\[
+\frac{a}{\sin A}=2R,
+\]
+其余两边同理，因此
+\[
+\frac{a}{\sin A}=\frac{b}{\sin B}=\frac{c}{\sin C}=2R.
+\]
+
+这两个定理在解三角形中的应用将在“三角函数”篇进行讲解，这里不再赘述.
+\newpage
+\subsection{复数}
+
+\textcolor{blue}{知识点1.}复数的概念
+\vspace{1\baselineskip}
+
+\begin{enumerate}[label=\textbf{\arabic*}. , itemsep=1.0em, leftmargin=*]
+    \item 复数的引入
+
+    为了使方程$x^2+1=0$有解，我们引入虚数单位$i$，规定
+    \[
+    i^2=-1.
+    \]
+    在此基础上，实数与$i$可进行加法、减法和乘法运算，并满足相应运算律。
+
+    \item 复数的定义与表示
+
+    形如
+    \[
+    z=a+bi\quad(a,b\in\mathbb{R})
+    \]
+    的数叫做复数，记复数集合为
+    \[
+    \mathbb{C}=\{a+bi\mid a,b\in\mathbb{R}\}.
+    \]
+    其中，$a$叫做复数$z$的实部，记作$\operatorname{Re}(z)$；$b$叫做复数$z$的虚部，记作$\operatorname{Im}(z)$。
+
+    \item 复数的分类
+
+    设$z=a+bi$：
+    \begin{enumerate}[label=(\arabic*), itemsep=0.6em, topsep=0.4em]
+        \item 当$b=0$时，$z=a$，此时$z$是实数；
+        \item 当$a=0,\ b\neq 0$时，$z=bi$，此时$z$是纯虚数；
+        \item 当$b\neq 0$时，$z$是虚数。
+    \end{enumerate}
+    因而有$\mathbb{R}\subseteq \mathbb{C}$，即实数是复数的特例。
+
+    \begin{center}
+    \begin{tikzpicture}[scale=0.6]
+        % 复数集外边界
+        \draw[thick] (0,0) ellipse (5 and 2.8);
+        % 左侧“虚数集”区域与右侧“实数集”分界
+        \draw[thick] (0,2.8) -- (0,-2.8);
+        % 纯虚数集（虚数集内部）
+        \draw[thick] (-2.4,-1.0) ellipse (1.7 and 0.9);
+
+        % 文字标注
+        \node at (0,1.25) {复数集};
+        \node at (-2.2,1.45) {虚数集};
+        \node at (2.35,-0.3) {实数集};
+        \node at (-2.4,-1.0) {纯虚数集};
+    \end{tikzpicture}
+    {\small 图1.5.1}
+\end{center}
+
+    \item 复数相等
+
+    设$z_1=a+bi,\ z_2=c+di\ (a,b,c,d\in\mathbb{R})$，则
+    \[
+    z_1=z_2\Longleftrightarrow a=c\ \text{且}\ b=d.
+    \]
+    即：两个复数相等，当且仅当实部分别相等且虚部分别相等。
+
+    \item 复数的模
+
+    设$z=a+bi\ (a,b\in\mathbb{R})$，则复数$z$的模记作$|z|$，定义为
+    \[
+    |z|=\sqrt{a^2+b^2}.
+    \]
+    特别地，当$b=0$时，$z=a$为实数，$|z|=|a|$。模表示复数在复平面中对应点到原点的距离，因此$|z|\ge 0$。
+
+    \item 共轭复数
+
+    设$z=a+bi$，则其共轭复数记作$\overline{z}$，有
+    \[
+    \overline{z}=a-bi.
+    \]
+    若$b\neq 0$，则$z$与$\overline{z}$互为共轭虚数；若$b=0$，则$z=\overline{z}$（实数的共轭仍是本身）。
+
+    在复平面中，$z(a,b)$与$\overline{z}(a,-b)$关于实轴对称。
+
+\end{enumerate}
+
+\vspace{1\baselineskip}
+
+\textcolor{blue}{知识点2.}复数的几何意义
+\vspace{1\baselineskip}
+
+\begin{enumerate}[label=\textbf{\arabic*}. , itemsep=1.0em, leftmargin=*]
+    \item 复平面
+
+    对于任意复数
+    \[
+    z=a+bi\quad(a,b\in\mathbb{R}),
+    \]
+    可用有序实数对$(a,b)$唯一表示。于是建立平面直角坐标系后，可将复数$z$与平面上的点$Z(a,b)$对应；
+    其中$x$轴叫做实轴，$y$轴叫做虚轴。
+
+    \begin{center}
+        \begin{tikzpicture}[>=Stealth, scale=1.0]
+            % 坐标轴
+            \draw[->, thick] (-0.4,0) -- (4.8,0) node[right] {$x$};
+            \draw[->, thick] (0,-0.4) -- (0,3.8) node[above] {$y$};
+            \node[below left] at (0,0) {$O$};
+
+            % 点与投影
+            \coordinate (Z) at (3.4,2.5);
+            \draw[dashed] (Z) -- (3.4,0);
+            \draw[dashed] (Z) -- (0,2.5);
+            \fill (Z) circle (1.4pt);
+            \node[right] at (Z) {$Z\!:\!a+bi$};
+            \node[below] at (3.4,0) {$a$};
+            \node[left] at (0,2.5) {$b$};
+
+            % 轴名
+            \node[below] at (2.0,-0.35) {实轴};
+            \node[rotate=90] at (-0.45,2.0) {虚轴};
+        \end{tikzpicture}
+        {\small 图1.5.2}
+    \end{center}
+
+    \item 复数与点的一一对应
+
+    复平面内每一个复数都对应唯一一点，反过来，复平面内每一点也对应唯一复数。
+    即：
+    \[
+    z=a+bi\Longleftrightarrow Z(a,b).
+    \]
+    特别地，除原点外，实轴上的点表示实数，虚轴上的点表示纯虚数。
+
+    \item 复数的几何意义——与向量对应
+
+    设点$Z(a,b)$对应复数$z=a+bi$，连接$OZ$，则向量$\overrightarrow{OZ}$也可唯一对应这个复数，故有
+    \[
+    z=a+bi\Longleftrightarrow \overrightarrow{OZ}.
+    \]
+
+    \begin{center}
+        \begin{tikzpicture}[>=Stealth, scale=1.0]
+            % 坐标轴
+            \draw[->, thick] (-0.3,0) -- (4.6,0) node[right] {$x$};
+            \draw[->, thick] (0,-0.3) -- (0,3.6) node[above] {$y$};
+            \node[below left] at (0,0) {$O$};
+
+            % 点与向量
+            \coordinate (Z) at (3.1,2.3);
+            \draw[dashed] (Z) -- (3.1,0);
+            \draw[dashed] (Z) -- (0,2.3);
+            \draw[->, thick] (0,0) -- (Z) node[midway, above left] {$\overrightarrow{OZ}$};
+            \fill (Z) circle (1.4pt);
+            \node[right] at (Z) {$Z\!:\!a+bi$};
+            \node[below] at (3.1,0) {$a$};
+            \node[left] at (0,2.3) {$b$};
+        \end{tikzpicture}
+        {\small 图1.5.3}
+    \end{center}
+\end{enumerate}
+
+\begin{center}
+    \begin{tikzpicture}[>=Stealth,scale=1.0]
+        % 三个节点
+        \node[draw, circle, minimum width=2.8cm, align=center] (C) at (0,1.6) {复数\\$z=a+bi$};
+        \node[draw, ellipse, minimum width=3.5cm, minimum height=1.5cm, align=center] (P) at (-3.4,-0.6) {复平面\\内的点$Z(a,b)$};
+        \node[draw, ellipse, minimum width=3.5cm, minimum height=1.5cm, align=center] (V) at (3.4,-0.6) {平面向量\\$\overrightarrow{OZ}$};
+
+        % 连线与说明
+        \draw[->, thick] (C) -- (P) node[midway, left] {一一对应};
+        \draw[->, thick] (P) -- (V) node[midway, below] {一一对应};
+        \draw[->, thick] (C) -- (V) node[midway, right] {一一对应};
+    \end{tikzpicture}
+    {\small 图1.5.4}
+\end{center}
+
+\vspace{1\baselineskip}
+
+\textcolor{blue}{知识点3.}复数的四则运算
+\vspace{1\baselineskip}
+
+\begin{enumerate}[label=\textbf{\arabic*}. , itemsep=1.1em, leftmargin=*]
+    \item 复数的加法
+
+    \begin{enumerate}[label=(\arabic*), itemsep=0.7em, topsep=0.4em]
+        \item 加法法则
+        
+        设$z_1=a+bi,\ z_2=c+di\ (a,b,c,d\in\mathbb{R})$，则
+        \[
+        z_1+z_2=(a+c)+(b+d)i.
+        \]
+        即实部与实部相加，虚部与虚部相加。
+
+        \item 运算律
+        
+        对任意$z_1,z_2,z_3\in\mathbb{C}$，有
+        \[
+        z_1+z_2=z_2+z_1,\qquad (z_1+z_2)+z_3=z_1+(z_2+z_3).
+        \]
+
+        \item 几何意义
+
+        在复平面内，若$z_1,z_2$对应向量分别为$\overrightarrow{OZ_1},\overrightarrow{OZ_2}$，
+        则$z_1+z_2$对应向量为
+        \[
+        \overrightarrow{OZ}=\overrightarrow{OZ_1}+\overrightarrow{OZ_2}.
+        \]
+        即可用向量加法（平行四边形法则）表示。
+
+        \begin{center}
+            \begin{tikzpicture}[>=Stealth, scale=0.95]
+                % 坐标轴
+                \draw[->, thick] (-0.2,0) -- (5.2,0) node[right] {$x$};
+                \draw[->, thick] (0,-0.2) -- (0,4.0) node[above] {$y$};
+                \node[below left] at (0,0) {$O$};
+
+                % 点
+                \coordinate (Z1) at (3.0,1.0);
+                \coordinate (Z2) at (1.3,2.2);
+                \coordinate (Z) at (4.3,3.2);
+
+                % 向量与平行四边形
+                \draw[->, thick] (0,0) -- (Z1) node[midway, below] {$\overrightarrow{OZ_1}$};
+                \draw[->, thick] (0,0) -- (Z2) node[midway, left] {$\overrightarrow{OZ_2}$};
+                \draw[thick] (Z1) -- (Z);
+                \draw[thick] (Z2) -- (Z);
+                \draw[->, thick] (0,0) -- (Z) node[midway, above left] {$\overrightarrow{OZ}$};
+
+                % 标注
+                \fill (Z1) circle (1.3pt) node[below right] {$Z_1(a,b)$};
+                \fill (Z2) circle (1.3pt) node[above left] {$Z_2(c,d)$};
+                \fill (Z) circle (1.3pt) node[above right] {$Z$};
+            \end{tikzpicture}
+
+            {\small 图1.5.5}
+        \end{center}
+    \end{enumerate}
+
+    \item 复数的减法
+
+    \begin{enumerate}[label=(\arabic*), itemsep=0.7em, topsep=0.4em]
+        \item 减法法则
+        
+        复数减法是加法的逆运算。设$z_1=a+bi,\ z_2=c+di$，则
+        \[
+        z_1-z_2=(a-c)+(b-d)i.
+        \]
+        即实部与实部相减，虚部与虚部相减。
+
+        \item 几何意义
+
+        在复平面内，$z_1-z_2$对应向量为
+        \[
+        \overrightarrow{OZ}=\overrightarrow{OZ_1}-\overrightarrow{OZ_2}=\overrightarrow{Z_2Z_1}.
+        \]
+
+        \begin{center}
+            \begin{tikzpicture}[>=Stealth, scale=0.95]
+                % 坐标轴
+                \draw[->, thick] (-0.2,0) -- (5.2,0) node[right] {$x$};
+                \draw[->, thick] (0,-0.2) -- (0,3.8) node[above] {$y$};
+                \node[below left] at (0,0) {$O$};
+
+                % 点：Z = Z1 - Z2
+                \coordinate (Z2) at (1.2,1.6);
+                \coordinate (Z1) at (4.0,2.2);
+                \coordinate (Z)  at (2.8,0.6);
+
+                % 向量
+                \draw[->, thick] (0,0) -- (Z1) node[midway, above] {$\overrightarrow{OZ_1}$};
+                \draw[->, thick] (0,0) -- (Z2) node[midway, left] {$\overrightarrow{OZ_2}$};
+                \draw[->, thick] (0,0) -- (Z) node[midway, below] {$\overrightarrow{OZ}$};
+                \draw[->, thick] (Z2) -- (Z1) node[midway, above] {$\overrightarrow{Z_2Z_1}$};
+
+                % 标注
+                \fill (Z1) circle (1.3pt) node[above right] {$Z_1$};
+                \fill (Z2) circle (1.3pt) node[above left] {$Z_2$};
+                \fill (Z) circle (1.3pt) node[below right] {$Z$};
+            \end{tikzpicture}
+
+            {\small 图1.5.6}
+        \end{center}
+    \end{enumerate}
+
+    \item 复数的乘法
+
+    \begin{enumerate}[label=(\arabic*), itemsep=0.7em, topsep=0.4em]
+        \item 乘法法则
+
+        设$z_1=a+bi,\ z_2=c+di\ (a,b,c,d\in\mathbb{R})$，则
+        \[
+        z_1z_2=(a+bi)(c+di)=(ac-bd)+(ad+bc)i.
+        \]
+        计算时可按多项式乘法展开，并用$i^2=-1$化简。
+
+        \item 运算律
+
+        对任意$z_1,z_2,z_3\in\mathbb{C}$，有
+        \[
+        z_1z_2=z_2z_1,\qquad (z_1z_2)z_3=z_1(z_2z_3),\qquad z_1(z_2+z_3)=z_1z_2+z_1z_3.
+        \]
+    \end{enumerate}
+
+    \item 复数的除法
+
+    \begin{enumerate}[label=(\arabic*), itemsep=0.7em, topsep=0.4em]
+        \item 定义
+
+        复数除法是乘法的逆运算。对于$z_2\neq 0$，定义
+        \[
+        \frac{z_1}{z_2}=z\quad\Longleftrightarrow\quad z_2z=z_1.
+        \]
+
+        \item 除法法则
+
+        设$z_1=a+bi,\ z_2=c+di\ (c^2+d^2\neq 0)$，则
+        \[
+        \frac{z_1}{z_2}
+        =\frac{a+bi}{c+di}
+        =\frac{(a+bi)(c-di)}{(c+di)(c-di)}
+        =\frac{ac+bd}{c^2+d^2}+\frac{bc-ad}{c^2+d^2}i.
+        \]
+        即通过乘以分母的共轭复数，把分母实数化。
+    \end{enumerate}
+\end{enumerate}
+
+\vspace{1\baselineskip}
+
+\textcolor{blue}{知识点4.}$|z-z_0|\,(z,z_0\in\mathbb{C})$的几何意义
+\vspace{1\baselineskip}
+
+\begin{enumerate}[label=\textbf{\arabic*}. , itemsep=0.9em, leftmargin=*]
+    \item 基本结论
+
+    设复数$z_1=a+bi,\ z_2=c+di\ (a,b,c,d\in\mathbb{R})$在复平面内对应点分别为
+    $Z_1(a,b),Z_2(c,d)$，则
+    \[
+    |Z_1Z_2|=\sqrt{(a-c)^2+(b-d)^2}.
+    \]
+    又因为
+    \[
+    z_1-z_2=(a-c)+(b-d)i,
+    \]
+    所以
+    \[
+    |z_1-z_2|=\sqrt{(a-c)^2+(b-d)^2}=|Z_1Z_2|.
+    \]
+    即$|z_1-z_2|$表示复平面内两点$Z_1,Z_2$之间的距离。
+
+    \item 常见应用
+
+    \begin{enumerate}[label=(\arabic*), itemsep=0.7em, topsep=0.4em]
+        \item $|z-z_1|=r\ (r>0)$：表示以$Z_1$为圆心、$r$为半径的圆；
+        \item $|z-z_1|=|z-z_2|$：表示线段$Z_1Z_2$的垂直平分线；
+        \item $|z-z_1|+|z-z_2|=2a\ (a>0)$：表示以$Z_1,Z_2$为焦点的椭圆（当$2a>|Z_1Z_2|$）；
+        \item $\big||z-z_1|-|z-z_2|\big|=2a\ (a>0)$：表示以$Z_1,Z_2$为焦点的双曲线（当$0<2a<|Z_1Z_2|$）。
+    \end{enumerate}
+\end{enumerate}
+
+\vspace{1\baselineskip}
+
+\textcolor{blue}{知识点5.}复数范围内实数系一元二次方程的根
+\vspace{1\baselineskip}
+
+设一元二次方程
+\[
+ax^2+bx+c=0\quad(a\neq 0,\ a,b,c\in\mathbb{R}),
+\]
+判别式为
+\[
+\Delta=b^2-4ac.
+\]
+则其根的情况为：
+\begin{enumerate}[label=(\arabic*), itemsep=0.7em, topsep=0.4em]
+    \item 当$\Delta>0$时，方程有两个不相等的实根
+    \[
+    x_1=\frac{-b+\sqrt{b^2-4ac}}{2a},\qquad
+    x_2=\frac{-b-\sqrt{b^2-4ac}}{2a};
+    \]
+    \item 当$\Delta=0$时，方程有两个相等的实根
+    \[
+    x_1=x_2=-\frac{b}{2a};
+    \]
+    \item 当$\Delta<0$时，方程有两个共轭虚根
+    \[
+    x_1=\frac{-b+i\sqrt{4ac-b^2}}{2a},\qquad
+    x_2=\frac{-b-i\sqrt{4ac-b^2}}{2a}.
+    \]
+\end{enumerate}
+
+\vspace{1\baselineskip}
+
+\begin{tcolorbox}[colback=blue!10,colframe=blue!70!black,title=关于共轭复数的几个常用结论]
+    \begin{enumerate}[label=(\arabic*), itemsep=0.6em, topsep=0.3em]
+        \item 若$z=a+bi\ (a,b\in\mathbb{R})$，则
+        \[
+        z\,\overline{z}=|z|^2=|\overline{z}|^2=a^2+b^2,
+        \]
+        因而在复数范围内可写成
+        \[
+        a^2+b^2=(a+bi)(a-bi).
+        \]
+
+        \item $z\in\mathbb{R}\Longleftrightarrow z=\overline{z}$；
+        对于非零复数$z$，$z$是纯虚数$\Longleftrightarrow z+\overline{z}=0$。
+
+        \item 若$z=a+bi\ (a,b\in\mathbb{R})$，则
+        \[
+        z+\overline{z}=2a,\qquad z-\overline{z}=2bi.
+        \]
+
+        \item 对任意$z_1,z_2\in\mathbb{C}$，有
+        \[
+        \overline{z_1+z_2}=\overline{z_1}+\overline{z_2},\qquad
+        \overline{z_1\cdot z_2}=\overline{z_1}\cdot\overline{z_2}.
+        \]
+
+         当$z_2\neq 0$时，
+        \[
+        \overline{\left(\frac{z_1}{z_2}\right)}=\frac{\overline{z_1}}{\overline{z_2}}.
+        \]
+
+        \item 对任意$z_1,z_2\in\mathbb{C}$，有
+        \[
+        |z_1\cdot z_2|=|z_1|\cdot|z_2|.
+        \]
+        
+       
+        当$z_2\neq 0$时，
+        \[
+        \left|\frac{z_1}{z_2}\right|=\frac{|z_1|}{|z_2|}.
+        \]
+        
+    \end{enumerate}
+\end{tcolorbox}
+\vspace{1\baselineskip}
+
+\begin{center}
+    \subsection*{小节练习}
+\end{center}
+\vspace{1\baselineskip}
+
+\text{例1： }（2019全国二卷）设$z=-3+2i$，则在复平面内$z$对应的点位于
+\begin{enumerate}[label=\Alph*. ,itemsep=0.4em,leftmargin=2.5em]
+    \item 第一象限
+    \item 第二象限
+    \item 第三象限
+    \item 第四象限
+\end{enumerate}
+
+\vspace{1\baselineskip}
+
+\text{例2： }复数$z=\dfrac{4i}{1+i}$（$i$为虚数单位）在复平面内对应的点所在象限为
+\begin{enumerate}[label=\Alph*. ,itemsep=0.4em,leftmargin=2.5em]
+    \item 第一象限
+    \item 第二象限
+    \item 第三象限
+    \item 第四象限
+\end{enumerate}
+
+\vspace{1\baselineskip}
+
+\text{例3： }（2021北京市平谷区期中）已知$i$为虚数单位，$a$为实数，复数$z=a+2+(1-2a)i$在复平面内对应的点为$M$，则“$a>\dfrac{1}{2}$”是“点$M$在第四象限”的
+\begin{enumerate}[label=\Alph*. ,itemsep=0.4em,leftmargin=2.5em]
+    \item 充分而不必要条件
+    \item 必要而不充分条件
+    \item 充要条件
+    \item 既不充分也不必要条件
+\end{enumerate}
+
+\vspace{1\baselineskip}
+
+\text{例4： }复数$3-4i$，$2i+i^2$在复平面内对应的点分别是$A,B$，则线段$AB$的中点$C$对应的复数为
+\begin{enumerate}[label=\Alph*. ,itemsep=0.4em,leftmargin=2.5em]
+    \item $-2+2i$
+    \item $2-2i$
+    \item $-1+i$
+    \item $1-i$
+\end{enumerate}
+
+\vspace{1\baselineskip}
+
+\text{例5： }（新高考一卷）设复数$z$满足$\dfrac{1+z}{1-z}=i$，则$|z|=$
+\begin{enumerate}[label=\Alph*. ,itemsep=0.4em,leftmargin=2.5em]
+    \item $1$
+    \item $\sqrt{2}$
+    \item $\sqrt{3}$
+    \item $2$
+\end{enumerate}
+
+\vspace{1\baselineskip}
+
+\text{例6： }（山东高考题）若复数$z$满足$\dfrac{\overline{z}}{1-i}=i$，其中$i$为虚数单位，则$z=$
+\begin{enumerate}[label=\Alph*. ,itemsep=0.4em,leftmargin=2.5em]
+    \item $1-i$
+    \item $1+i$
+    \item $-1-i$
+    \item $-1+i$
+\end{enumerate}
+
+\vspace{1\baselineskip}
+
+\text{例7： }（2020和平二模）设复数$z=a+2i\,(a\in\mathbb{R})$的共轭复数为$\overline{z}$，且$z+\overline{z}=2$，则复数$\dfrac{|z|}{2-ai}$在复平面内对应点位于
+\begin{enumerate}[label=\Alph*. ,itemsep=0.4em,leftmargin=2.5em]
+    \item 第一象限
+    \item 第二象限
+    \item 第三象限
+    \item 第四象限
+\end{enumerate}
+
+\vspace{1\baselineskip}
+
+\text{例8： }（2023和平期末）设$i$为虚数单位，复数$z=(a-2i)(1+3i)(a\in\mathbb{R})$的实部与虚部的和为$16$，则$a=\underline{\hspace{2.2cm}}$。
+
+\vspace{1\baselineskip}
+
+\text{例9： }（2023耀华中学三月考）设$i$是虚数单位，若$z=-1+\sqrt{3}i$，则$\dfrac{z}{z\overline{z}+1}=\underline{\hspace{2.2cm}}$.
+
+\newpage
+
+\subsection{基本立体图形}
+\vspace{1\baselineskip}
+
+\textcolor{blue}{知识点1.}常见几何体的结构特征
+\vspace{1\baselineskip}
+
+\begin{figure}[htbp]
+    \centering % 图片居中
+    \includegraphics[width=0.8\textwidth]{结构1.png} % 图片路径和大小
+\end{figure}
+
+\begin{figure}[H]
+    \centering % 图片居中
+    \includegraphics[width=0.8\textwidth]{结构2.png} % 图片路径和大小
+\end{figure}
+
+\newpage
+
+\textcolor{blue}{知识点2.}常见几何体的表面积、体积
+\vspace{1\baselineskip}
+
+\begin{figure}[htbp]
+    \centering % 图片居中
+    \includegraphics[width=0.8\textwidth]{表面积1.png} % 图片路径和大小
+\end{figure}
+
+\begin{figure}[H]
+    \centering % 图片居中
+    \includegraphics[width=0.8\textwidth]{表面积2.png} % 图片路径和大小
+\end{figure}
+
+\newpage
+
+\begin{enumerate}
+    \item \textbf{球的表面积}
+
+    设球的半径为 \( R \)，它的表面积只与半径 \( R \) 有关，是以 \( R \) 为自变量的函数。
+
+    事实上，如果球的半径为 \( R \)，那么它的表面积
+    \[
+    S = 4\pi R^2.
+    \]
+
+    \item \textbf{球的体积}
+
+    设球的半径为 \( R \)，它的体积只与半径 \( R \) 有关，是以 \( R \) 为自变量的函数。
+
+    事实上，如果球的半径为 \( R \)，那么它的体积
+    \[
+    V = \frac{4}{3}\pi R^3.
+    \]
+\end{enumerate}
+
+\vspace{1\baselineskip}
+\textcolor{blue}{知识点3.}球的截面
+\vspace{1\baselineskip}
+
+\begin{enumerate}
+    \item \textbf{球的截面形状}
+    \begin{enumerate}
+        \item 当截面过球心时，截面的半径即球的半径，此时球的截面就是球的大圆；
+        \item 当截面不过球心时，截面的半径小于球的半径，此时球的截面就是球的小圆。
+    \end{enumerate}
+
+    \item \textbf{球的截面的性质}
+    \begin{enumerate}
+        \item 球心和截面圆心的连线垂直于截面；
+        \item 球心到截面的距离 \(d\) 与球的半径 \(R\) 及截面的半径 \(r\) 之间满足关系式：
+        \[
+        d = \sqrt{R^2 - r^2}.
+        \]
+    \end{enumerate}
+
+    图形解释如下：
+
+    在球的轴截面图中，截面与球的轴截面的关系如图所示。若设球的半径为 \(R\)，以 \(O'\) 为圆心的截面的半径为 \(r\)，\(OO' = d\)。则在 \(\text{Rt}\triangle OO'C\) 中，有 \(OC^2 = O'C^2 + OO'^2\)，即 \(R^2 = r^2 + d^2\)。
+
+    \begin{figure}[htbp]
+        \centering
+        \begin{tikzpicture}[scale=1]
+            % 画球的大圆（轴截面）
+            \draw (0,0) circle (2cm);
+            % 画直径AB
+            \draw (-2,0) -- (2,0) node[right] {$B$};
+            \draw (0,-2) -- (0,2) node[above] {$D$};
+            \node[left] at (-2,0) {$A$};
+            % 球心O
+            \node[below left] at (0,0) {$O$};
+            % 截面圆心O'
+            \fill (0,1) circle (1.5pt) node[above left] {$O'$};
+            % 截面圆的弦CD
+            \draw (-1.732,1) -- (1.732,1) node[above right] {$C$};
+            \node[above left] at (-1.732,1) {$D$};
+            % 画直角标记
+            \draw (0,1) -- (0.2,1) -- (0.2,1.2) -- (0,1.2);
+            % 连线OC
+            \draw (0,0) -- (1.732,1) node[midway, above] {$R$};
+            % 连线O'C
+            \draw (0,1) -- (1.732,1) node[midway, above] {$r$};
+            % 连线OO'
+            \draw (0,0) -- (0,1) node[midway, left] {$d$};
+        \end{tikzpicture}
+    \end{figure}
+\end{enumerate}
+
+\begin{tcolorbox}[colback=blue!10,colframe=blue!70!black,title=斜二测画法与面积关系总结]
+\begin{enumerate}[label=(\arabic*), itemsep=0.6em, topsep=0.3em]
+
+\item \textbf{斜二测画法（常用设置）}
+
+设空间直角坐标系为 $Oxyz$，直观图中取：
+\[
+x'\text{轴水平向右},\quad z'\text{轴竖直向上},\quad y'\text{轴与 }x'\text{轴成 }45^\circ.
+\]
+作图规则：
+\begin{enumerate}[label=\textcircled{\scriptsize\arabic*}, itemsep=0.35em, topsep=0.2em]
+    \item 先画与 $xOz$ 平行（通常作“正面”）的部分，按原长度作图；
+    \item 与 $x$ 轴、$z$ 轴平行的线段在直观图中长度不变；
+    \item 与 $y$ 轴平行的线段在直观图中长度取原来的一半；
+    \item 对应棱保持平行关系，连结成图；被遮挡棱画虚线。
+\end{enumerate}
+
+
+\item \textbf{面积关系（常考结论）}
+
+\begin{enumerate}[label=\textcircled{\scriptsize\arabic*}, itemsep=0.35em, topsep=0.2em]
+    \item 图形所在平面 $\mathrel{//}\,xOz$：面积\textbf{不变}
+    \[
+    S'=S.
+    \]
+    \item 图形所在平面 $\mathrel{//}\,xOy$ 或 $\mathrel{//}\,yOz$：面积变为原来的
+    \[
+    S'=\frac{\sqrt2}{4}\,S.
+    \]
+\end{enumerate}
+\end{enumerate}
+
+% 需要：\usepackage{tikz} \usepackage{float}
+% 若要用坐标计算可加：\usetikzlibrary{calc}
+
+\text{例：}（1）以三角形为例，则有
+\[
+S_{\text{三角形直观图}}=\frac{\sqrt{2}}{4}S_{\text{原三角形}}.
+\]
+如图8.2-1所示，
+\[
+S_{\triangle ABC}=\frac12 AB\cdot CD,\qquad
+S_{\triangle A'B'C'}=\frac12 A'B'\cdot C'E'.
+\]
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=1.0,>=Stealth,line join=round,line cap=round]
+
+%---------------- 左图 (1) ----------------%
+\begin{scope}[xshift=0cm]
+    \coordinate (O) at (0,0);
+    \coordinate (B) at (3.8,0);
+    \coordinate (C) at (2.1,2.6);
+    \coordinate (D) at (2.1,0);
+
+    \coordinate (Ep) at (0.562,0); % 使 C'E' // y' 轴
+    % 坐标轴
+    \draw[->] (-0.2,0) -- (4.2,0) node[right] {$x$};
+    \draw[->] (0,-0.2) -- (0,3.1) node[above] {$y$};
+
+    % 三角形及高
+    \draw (O) -- (B) -- (C) -- cycle;
+    \draw (C) -- (D);
+
+    % 直角符号
+    \draw (D) ++(-0.13,0) -- ++(0,0.13) -- ++(0.13,0);
+
+    % 标注
+    \node[below left] at (O) {$O(A)$};
+    \node[below] at (B) {$B$};
+    \node[below] at (D) {$D$};
+    \node[above] at (C) {$C$};
+
+    \node at (2.0,-0.75) {（1）};
+\end{scope}
+
+%---------------- 右图 (2) ----------------%
+\begin{scope}[xshift=7.0cm]
+    \coordinate (O2) at (0,0);
+    \coordinate (Dp) at (1.35,0);
+    \coordinate (Ep) at (2.05,0);
+    \coordinate (Bp) at (2.85,0);
+    \coordinate (Cp) at (3,0.945);
+
+    % x'轴与 y'轴
+    \draw[->] (-0.2,0) -- (3.3,0) node[right] {$x'$};
+    \draw[->] (0,0) -- (2.5,2.1) node[above right] {$y'$};
+
+    % 三角形及高（C'E' 与 y' 轴平行）
+    \draw (O2) -- (Bp) -- (Cp) -- cycle;
+    \draw (Cp) -- (Ep);
+
+    % 直角符号
+    \draw (Ep) ++(0.14,0) -- ++(0.076,0.064) -- ++(-0.14,0) -- ++(-0.076,-0.064);
+
+    % 标注
+    \node[below left] at (O2) {$O'(A')$};
+    \node[below] at (Dp) {$D'$};
+    \node[below] at (Ep) {$E'$};
+    \node[below] at (Bp) {$B'$};
+    \node[above] at (Cp) {$C'$};
+
+    \node at (1.7,-0.75) {（2）};
+\end{scope}
+
+\end{tikzpicture}
+\end{figure}
+
+\[
+\because\ A'B'=AB,\quad
+C'E'=C'D'\cdot\sin45^\circ=\frac{\sqrt{2}}{2}C'D'=\frac{\sqrt{2}}{4}CD,
+\]
+\[
+\therefore\ S_{\triangle A'B'C'}=\frac{\sqrt{2}}{4}S_{\triangle ABC}.
+\]
+\end{tcolorbox}
+
+\newpage
+
+\begin{center}
+    \subsection*{小节练习}
+\end{center}
+\vspace{1\baselineskip}
+
+\text{例1： }（2020全国一卷）埃及胡夫金字塔是古代世界建筑奇迹之一，它的形状可视为一个正四棱锥。以该四棱锥的高为边长的正方形面积等于该四棱锥一个侧面三角形的面积，则其侧面三角形底边上的高与底面正方形的边长的比值为
+\vspace{0.8\baselineskip}
+
+\begin{enumerate}[label=\Alph*. ,itemsep=0.4em,leftmargin=2.5em]
+    \item $\dfrac{\sqrt{5}-1}{4}$
+    \item $\dfrac{\sqrt{5}-1}{2}$
+    \item $\dfrac{\sqrt{5}+1}{4}$
+    \item $\dfrac{\sqrt{5}+1}{2}$
+\end{enumerate}
+
+\vspace{1\baselineskip}
+
+\text{例2： }（2021山东省青岛市测试）一个圆柱的侧面展开图是一个正方形，则这个圆柱的表面积与侧面积的比值为
+\begin{enumerate}[label=\Alph*. ,itemsep=0.4em,leftmargin=2.5em]
+    \item $\dfrac{1+2\pi}{2\pi}$
+    \item $\dfrac{1+\pi}{4\pi}$
+    \item $\dfrac{1+2\pi}{\pi}$
+    \item $\dfrac{1+\pi}{2\pi}$
+\end{enumerate}
+
+\vspace{1\baselineskip}
+
+\text{例3： }在正三棱柱 $ABC-A_1B_1C_1$ 中，$D$ 为棱 $AA_1$ 的中点，若 $\triangle BC_1D$ 是面积为 $6$ 的直角三角形，则此三棱柱的体积为\underline{\hspace{2.2cm}}。
+
+\vspace{3\baselineskip}
+
+\text{例4： }（2021新高考全国二卷北斗三号全球卫星导航系统是我国航天事业的重要成果。在卫星导航系统中，地球静止同步轨道卫星的轨道位于地球赤道所在平面，轨道高度为 $36\ 000\ \text{km}$（轨道高度是指卫星到地球表面的最短距离），把地球看成一个球心为 $O$、半径 $r$ 为 $6\ 400\ \text{km}$ 的球，其上点 $A$ 的纬度是指 $OA$ 与赤道所在平面所成角的度数，地球表面能直接观测到的一颗地球静止同步轨道卫星的点的纬度的最大值记为 $\alpha$，该卫星信号覆盖的地球表面积 $S=2\pi r^2(1-\cos\alpha)$（单位：$\text{km}^2$），则 $S$ 占地球表面积的百分比约为
+\begin{enumerate}[label=\Alph*. ,itemsep=0.4em,leftmargin=2.5em]
+    \item $26\%$
+    \item $34\%$
+    \item $42\%$
+    \item $50\%$
+\end{enumerate}
+
+\begin{figure}[htbp]
+    \centering
+    \begin{tikzpicture}
+        % 画圆
+        \draw (0,0) circle (1.5);
+        % 圆心O
+        \node at (0,0) [left]{$O$};
+        % 圆上点A
+        \node at (45:1.5) [above]{$A$};
+        % 点P
+        \node at (5,0) [right]{$P$};
+        % 连线OA
+        \draw (0,0) -- (45:1.5);
+        % 连线AP
+        \draw (45:1.5) -- (5,0);
+        % 连线OP
+        \draw (0,0) -- (5,0);
+        % 切线标记（可选，在A点画垂直于OA的短线）
+        \draw[thin] (45:1.5) -- ++(-45:0.2);
+    \end{tikzpicture}
+\end{figure}
+
+\vspace{1\baselineskip}
+
+\text{例5： }（2021全国甲卷）已知一个圆锥的底面半径为 $6$，其体积为 $30\pi$，则该圆锥的侧面积为\underline{\hspace{2.2cm}}。
+
+\vspace{3\baselineskip}
+
+\text{例6： }（2020部分区模拟 $\triangle ABC$ 中，$\angle B=90^\circ$，$AB=3$，$BC=4$，以边 $BC$ 所在的直线为轴，将 $\triangle ABC$ 旋转一周，形成的曲面所围成的几何体的体积为
+\begin{enumerate}[label=\Alph*. ,itemsep=0.4em,leftmargin=2.5em]
+    \item $36\pi$
+    \item $12\pi$
+    \item $36$
+    \item $12$
+\end{enumerate}
+
+\vspace{1\baselineskip}
+
+\text{例7： }（2021南开中学五月考）如图，在三棱柱 $ABC-A_1B_1C_1$ 中，$D$ 是 $CC_1$ 上一点，设四棱锥 $D-A_1ABB_1$ 的体积为 $V_1$，三棱柱 $ABC-A_1B_1C_1$ 的体积为 $V_2$，则 $V_1:V_2=\underline{\hspace{2.2cm}}$。
+
+% 需要：\usetikzlibrary{calc}
+\begin{center}
+\begin{tikzpicture}[scale=1.1, line join=round, line cap=round]
+    % 底面三角形
+    \coordinate (A) at (0.0,0.0);
+    \coordinate (B) at (2.2,-0.7);
+    \coordinate (C) at (4.1,0.1);
+
+    % 三棱柱“侧棱方向向量”（保证 AA1,BB1,CC1 平行）
+    \coordinate (v) at (0.65,2.95);
+
+    % 上底面由平移得到
+    \coordinate (A1) at ($(A)+(v)$);
+    \coordinate (B1) at ($(B)+(v)$);
+    \coordinate (C1) at ($(C)+(v)$);
+
+    % D 在 CC1 上（比例点）
+    \coordinate (D) at ($(C)!0.45!(C1)$); % 0~1 可调
+
+    % 可见棱
+    \draw (A)--(B)--(C);
+    \draw (A)--(A1);
+    \draw (B)--(B1);
+    \draw (C)--(C1);
+    \draw (A1)--(B1)--(C1);
+    \draw (B)--(D);
+    \draw (B1)--(D);
+    \draw (A1)--(C1);
+
+    % 虚线（被遮挡）
+    \draw[dashed] (A)--(C);
+    \draw[dashed] (A)--(D);
+    \draw[dashed] (A1)--(D);
+
+    % 标注
+    \node[left]       at (A)  {$A$};
+    \node[below]      at (B)  {$B$};
+    \node[right]      at (C)  {$C$};
+    \node[above left] at (A1) {$A_1$};
+    \node[above]      at (B1) {$B_1$};
+    \node[above right]at (C1) {$C_1$};
+    \node[right]      at (D)  {$D$};
+\end{tikzpicture}
+\end{center}
+
+\vspace{1\baselineskip}
+
+\text{例8： }（2020和平二模）农历五月初五是端午节，民间有吃粽子的习惯，粽子又称粽粑，俗称“粽子”，古称“角黍”。如图，平行四边形形状的纸片是由六个边长为 $1$ 的正三角形构成的，将它沿虚线折起来，可以得到如图所示粽子形状的六面体，则该六面体的体积为\underline{\hspace{2.2cm}}；若该六面体内有一球，则该球体积的最大值为\underline{\hspace{2.2cm}}。
+
+\begin{figure}[htbp]
+    \centering % 图片居中
+    \includegraphics[width=0.8\textwidth]{粽子.png} % 图片路径和大小
+\end{figure}
+
+\newpage
+\subsection{空间点、直线、面的位置关系}
+
+\textcolor{blue}{知识点0.}点、直线、面及其位置关系的集合语言
+\vspace{1\baselineskip}
+
+\begin{center}
+\begin{table}[htbp]
+    \centering
+    \renewcommand{\arraystretch}{1.4}
+    \begin{tabular}{|c|c|c|c|}
+        \hline
+        位置关系 & 符号表示 & 位置关系 & 符号表示 \\
+        \hline
+        点 $P$ 在直线 $a$ 上 & $P\in a$ & 点 $Q$ 不在直线 $a$ 上 & $Q\notin a$ \\
+        \hline
+        点 $A$ 在平面 $\alpha$ 内 & $A\in \alpha$ & 点 $B$ 不在平面 $\alpha$ 内 & $B\notin \alpha$ \\
+        \hline
+        直线 $a$ 在平面 $\alpha$ 内 & $a\subset \alpha$ & 直线 $l$ 不在平面 $\alpha$ 内 & $l\nsubseteq \alpha$ \\
+        \hline
+        直线 $a$ 与 $b$ 相交于点 $A$ & $a\cap b=A$ & 平面 $\alpha,\beta$ 相交于直线 $l$ & $\alpha\cap\beta=l$ \\
+        \hline
+    \end{tabular}
+\end{table}
+\end{center}
+
+\textcolor{blue}{知识点0.}平面的三个基本事实
+\vspace{1\baselineskip}
+
+\begin{center}
+\begin{table}[htbp]
+  \centering
+  \begin{tabularx}{\textwidth}{|>{\bfseries}l|>{\RaggedRight\arraybackslash}X|>{\RaggedRight\arraybackslash}X|}
+    \hline
+    基本事实 & 自然语言 & 符号语言 \\
+    \hline
+    基本事实 1 & 
+    过不在一条直线上的三个点, 有且只有一个平面. & 
+    \(A,B,C\) 三点不共线\(\Rightarrow\) 存在唯一的平面 \(\alpha\) 使 \(A,B,C \in \alpha\). \\
+    \hline
+    基本事实 2 & 
+    如果一条直线上的两个点在一个平面内, 那么这条直线在这个平面内. & 
+    \(A \in l, B \in l\), 且 \(A \in \alpha\), \(B \in \alpha \Rightarrow l \subset \alpha\). \\
+    \hline
+    基本事实 3 & 
+    如果两个不重合的平面有一个公共点, 那么它们有且只有一条过该点的公共直线. & 
+    \(P \in \alpha\), 且 \(P \in \beta \Rightarrow \alpha \cap \beta = l\), 且 \(P \in l\). \\
+    \hline
+  \end{tabularx}
+\end{table}
+\end{center}
+
+\textcolor{blue}{知识点1.}直线、平面的位置关系
+\vspace{1\baselineskip}
+
+
+$\diamondsuit $直线与直线的位置关系：我们把不同在任何一个平面内的两条直线叫做异面直线。于是，空间两条直线的位置关系有三种：
+
+\begin{enumerate}
+  \item \textbf{共面直线}
+    \begin{enumerate}
+      \item \textbf{相交直线}：在同一平面内，有且只有一个公共点；
+      \item \textbf{平行直线}：在同一平面内，没有公共点；
+    \end{enumerate}
+  \item \textbf{异面直线}：不同在任何一个平面内，没有公共点。
+\end{enumerate}
+\vspace{1\baselineskip}
+
+$\diamondsuit $直线与平面的位置关系：
+
+\begin{center}
+\begin{table}[H]
+  \centering
+  \renewcommand{\arraystretch}{2.5}
+  \begin{tabular}{|c|c|c|c|}
+    \hline
+    位置关系 & 图形表示 & 符号表示 & 公共点 \\
+    \hline
+    直线在平面内 & 
+    \begin{tikzpicture}[scale=1, baseline=(current bounding box.center)]
+      \draw (0,0) -- (2,0) -- (2.3,0.8) -- (0.3,0.8) -- cycle;
+      \draw (0.3,0.3) -- (1.7,0.4);
+      \node at (1, 0.5) {$a$};
+      \node at (-0.1, -0.1) {$\alpha$};
+    \end{tikzpicture}
+    & $a\subset\alpha$ & 有无数个公共点 \\
+    \hline
+    直线与平面相交 & 
+    \begin{tikzpicture}[scale=1, baseline=(current bounding box.center)]
+      \draw (0,0) -- (2,0) -- (2.3,0.8) -- (0.3,0.8) -- cycle;
+      \draw (0.5,1) -- (1,0.4);
+      \draw (1.8,-0.6)-- (1.3,0);
+      \draw[fill=black] (1,0.4) circle (1.5pt);
+      \node at (0.6, 1) {$a$};
+      \node at (1.2, 0.4) {$A$};
+      \node at (-0.1, -0.1) {$\alpha$};
+    \end{tikzpicture}
+    & $a\cap\alpha=A$ & 有且只有一个公共点 \\
+    \hline
+    直线与平面平行 & 
+    \begin{tikzpicture}[scale=1, baseline=(current bounding box.center)]
+      \draw (0,0) -- (2,0) -- (2.3,0.8) -- (0.3,0.8) -- cycle;
+      \draw (0.2,1.2) -- (2.2,1.2);
+      \node at (2.4, 1.2) {$a$};
+      \node at (-0.1, -0.1) {$\alpha$};
+    \end{tikzpicture}
+    & $a\parallelslant\alpha$ & 没有公共点 \\
+    \hline
+  \end{tabular}
+\end{table}
+\end{center}
+
+$\diamondsuit $平面与平面的位置关系：
+\vspace{1\baselineskip}
+
+\begin{tabular}{|>{\centering\arraybackslash}m{3.5cm}
+                |>{\centering\arraybackslash}m{5.0cm}
+                |>{\centering\arraybackslash}m{3cm}
+                |>{\centering\arraybackslash}m{3cm}|}
+\hline
+\textbf{位置关系} & \textbf{图形表示} & \textbf{符号表示} & \textbf{公共点} \\
+\hline
+
+% --- 第一行：平行 ---
+两个平面平行
+&
+\begin{tikzpicture}[baseline=(current bounding box.center), scale=0.8, line cap=round, line join=round]
+  % 1. 核心技巧：手动定义一个比图形稍大的包围框，强制产生上下各 5mm 的留白
+  % 这里的坐标范围覆盖了图形并向上下扩展
+  \path[use as bounding box] (0,-0.5) rectangle (4.2,3.1);
+
+  % 上平面 alpha
+  \draw[thick] (0,1.6) -- (3.2,1.6) -- (4.2,2.6) -- (1.0,2.6) -- cycle;
+  \node at (1.1,2.1) {$\alpha$};
+
+  % 下平面 beta
+  \draw[thick] (0,0.0) -- (3.2,0.0) -- (4.2,1.0) -- (1.0,1.0) -- cycle;
+  \node at (1.1,0.5) {$\beta$};
+\end{tikzpicture}
+&
+$\alpha \ // \ \beta$
+&
+没有公共点
+\\ \hline
+
+% --- 第二行：相交 ---
+两个平面相交
+&
+\begin{tikzpicture}[baseline=(current bounding box.center), scale=0.8, line cap=round, line join=round]
+  % 2. 同样定义包围框，确保两行图的高度感一致
+  \path[use as bounding box] (0.6,-0.6) rectangle (4.4,2.7);
+
+  % 交线 a
+  \draw[thick] (0.7,1.05) -- (3.7,1.05);
+  \node[above] at (2.2,1.05) {$a$};
+
+  % 上平面 alpha
+  \draw[thick] (0.6,1.05) -- (3.6,1.05) -- (4.4,2.25) -- (1.4,2.25) -- cycle;
+  \node at (3.5,2.0) {$\alpha$};
+
+  % 下平面 beta
+  \draw[thick] (0.6,1.05) -- (3.6,1.05) -- (4.4,-0.15) -- (1.4,-0.15) -- cycle;
+  \node at (3.5,0.1) {$\beta$};
+\end{tikzpicture}
+&
+$\alpha \cap \beta = a$
+&
+有一条公共直线
+\\ \hline
+
+\end{tabular}
+
+
+\vspace{1\baselineskip}
+\textcolor{blue}{知识点2.}直线、平面的平行关系
+\vspace{1\baselineskip}
+
+$\diamondsuit $ 直线与平面平行的判定与性质
+
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{2.1}
+\setlength{\tabcolsep}{6pt}
+\begin{tabular}{|C{2.8cm}|C{4.6cm}|C{5.2cm}|C{3.4cm}|}
+\hline
+\textbf{类型} & \textbf{自然语言} & \textbf{图形语言} & \textbf{符号语言} \\
+\hline
+
+\textbf{判定定理} &
+如果平面外一条直线与此平面内的一条直线平行，那么该直线与此平面平行。
+&
+\begin{tikzpicture}[baseline=(current bounding box.center), scale=0.8]
+    \path[use as bounding box] (-0.5,-0.5) rectangle (4.5,2.5);
+    % 平面 alpha
+    \draw[thick] (0,0) -- (3,0) -- (4,1.2) -- (1,1.2) -- cycle;
+    \node at (0.45,0.3) {$\alpha$};
+    % 线 b (面内)
+    \draw[thick] (0.8,0.6) -- (3.2,0.6);
+    \node[above] at (1.5,0.6) {$b$};
+    % 线 a (面外)
+    \draw[thick] (0.8,1.8) -- (3.2,1.8);
+    \node[above] at (2.0,1.8) {$a$};
+\end{tikzpicture}
+&
+$a \not\subset \alpha, b \subset \alpha,$ \par 且 $a // b \Rightarrow a // \alpha$ \\
+\hline
+
+\textbf{性质定理} &
+一条直线与一个平面平行，如果过该直线的平面与此平面相交，那么该直线与交线平行。
+&
+\begin{tikzpicture}[baseline=(current bounding box.center), scale=0.8]
+    \path[use as bounding box] (-0.5,-0.5) rectangle (4.5,2.5);
+    % 下平面 alpha
+    \draw[thick] (0,0) -- (3,0) -- (4,1.2) -- (1,1.2) -- cycle;
+    \node at (0.45,0.3) {$\alpha$};
+    % 交线 b
+    \draw[thick] (1,0.6) -- (3.2,0.6);
+    \node[below] at (2.5,0.6) {$b$};
+    % 上平面 beta (部分遮挡效果)
+    \draw[thick] (1,1.2) -- (0.5,2.2) -- (3,2.2) -- (4,1.2);
+    \node at (0.8,1.9) {$\beta$};
+    % 线 a
+    \draw[thick] (0.8,1.8) -- (3.3,1.8);
+    \node[right] at (1.5,2) {$a$};
+\end{tikzpicture}
+&
+$a // \alpha, a \subset \beta,$ \par $\alpha \cap \beta = b \Rightarrow a // b$ \\
+\hline
+\end{tabular}
+\end{table}
+
+
+$\diamondsuit $ 平面与平面平行的判定与性质
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{2.1}
+\setlength{\tabcolsep}{6pt}
+\begin{tabular}{|C{2.8cm}|C{4.6cm}|C{5.2cm}|C{3.4cm}|}
+\hline
+\textbf{类型} & \textbf{自然语言} & \textbf{图形语言} & \textbf{符号语言} \\
+\hline
+
+\textbf{判定定理} &
+如果一个平面内有两条相交直线分别平行于另一个平面内的两条相交直线，那么这两个平面平行。 &
+\begin{tikzpicture}[scale=0.7,baseline=(current bounding box.center)]
+  \path[use as bounding box] (-0.5,-0.8) rectangle (4.5,3.2);
+  
+  % 下平面 β
+  \draw[thick] (0,0) -- (3.2,0) -- (4.2,1.2) -- (1.0,1.2) -- cycle;
+  \node at (0.5,0.3) {$\beta$};
+  
+  % β 中的两条相交直线 a', b'
+  \draw[thick] (1.2,0.5) -- (3.5,0.7);
+  \draw[thick] (2.8,0.3) -- (1.8,1.1);
+  
+  % 交点 P'
+  \coordinate (P1) at (2.35,0.68);
+  \fill (P1) circle (1.5pt);
+  \node[below right] at (P1) {$P'$};
+  
+  % 标注
+  \node[below] at (2.3,0.5) {$a'$};
+  \node[left] at (2.1,0.9) {$b'$};
+  
+  % 上平面 α
+  \draw[thick] (0,1.8) -- (3.2,1.8) -- (4.2,3.0) -- (1.0,3.0) -- cycle;
+  \node at (0.5,2.1) {$\alpha$};
+  
+  % α 中的两条相交直线 a, b（与 a', b' 平行）
+  \draw[thick] (1.2,2.3) -- (3.5,2.5);
+  \draw[thick] (2.8,2.1) -- (1.8,2.9);
+  
+  % 交点 P
+  \coordinate (P2) at (2.35,2.48);
+  \fill (P2) circle (1.5pt);
+  \node[above right] at (P2) {$P$};
+  
+  % 标注
+  \node[below] at (2.3,2.3) {$a$};
+  \node[left] at (2.1,2.7) {$b$};
+\end{tikzpicture}
+&
+$a\subset\alpha, b\subset\alpha,$ \par $a\cap b=P,$ \par $a'\subset\beta, b'\subset\beta,$ \par $a'\cap b'=P',$ \par $a\mathbin{/\!/}a', b\mathbin{/\!/}b'$ \par $\Rightarrow \alpha\mathbin{/\!/}\beta.$ \\
+\hline
+
+\textbf{性质定理} &
+两个平面平行，如果另一个平面与这两个平面相交，那么两条交线平行。 &
+\begin{tikzpicture}[scale=0.7,baseline=(current bounding box.center)]
+  \path[use as bounding box] (-0.5,-0.8) rectangle (4.5,3.2);
+  
+  % 下平面 β
+  \draw[thick] (0,0) -- (3.2,0) -- (4.2,1.2) -- (1.0,1.2) -- cycle;
+  \node at (0.5,0.3) {$\beta$};
+  
+  % 交线 b（在 β 上）
+  \draw[thick] (1.2,0.6) -- (3.5,0.6);
+  \node[below] at (2.5,0.6) {$b$};
+  
+  % 上平面 α
+  \draw[thick] (0,1.8) -- (3.2,1.8) -- (4.2,3.0) -- (1.0,3.0) -- cycle;
+  \node at (0.5,2.1) {$\alpha$};
+  
+  % 交线 a（在 α 上）
+  \draw[thick] (1.4,2.6) -- (3.7,2.6);
+  \node[above] at (2.5,2.4) {$a$};
+  
+  % 斜平面 γ（与两平面相交，部分虚线）
+  \draw[thick] (1.3,1.8) -- (1.2,0.6);
+  \draw[dashed] (1.4,2.6) -- (1.3,1.8);
+  \draw[thick] (3.5,0.6) -- (3.7,2.6);
+  
+  
+  \node at (3.6,1.0) {$\gamma$};
+\end{tikzpicture}
+&
+$\alpha\mathbin{/\!/}\beta,$ \par $\alpha\cap\gamma=a,$ \par $\beta\cap\gamma=b$ \par $\Rightarrow a\mathbin{/\!/}b.$ \\
+\hline
+\end{tabular}
+\end{table}
+
+\newpage
+\begin{enumerate}[leftmargin=1.5em, label=\arabic*]
+    % 1. 证明线线平行的常用方法
+    \item 证明线线平行的常用方法
+    \begin{enumerate}[label=(\arabic*), leftmargin=2em, topsep=0pt]
+        \item 利用平行线的定义：在同一平面内，不相交的两条直线是平行直线。
+        \item 利用基本事实4：平行于同一条直线的两条直线平行。
+        \item 利用三角形的中位线定理：三角形的中位线平行且等于底边的一半。
+        \item 利用平行线段成比例定理。
+        \item 利用线面平行的性质定理。
+        \item 利用面面平行的性质定理。
+        \item 利用反证法：假设两条直线不平行，然后推出矛盾，进而得出两条直线是平行的。
+    \end{enumerate}
+
+    % 2. 证明线面平行的常用方法
+    \item 证明线面平行的常用方法
+    \begin{enumerate}[label=(\arabic*), leftmargin=2em, topsep=0pt]
+        \item 利用线面平行的定义：直线与平面没有公共点。
+        \item 利用直线与平面平行的判定定理：$a\not\subset\alpha$，$a \parallelslant b$，$b\subset\alpha$，则$a \parallelslant \alpha$。使用定理时，一定要说明“平面外一条直线与此平面内的一条直线平行”，若不注明，则证明过程不完整。
+        \item 利用面面平行的性质：若平面$\alpha \parallelslant $平面$\beta$，直线$a\subset\alpha$，则$a \parallelslant \beta$。
+        \item 利用反证法：这时“平行”的否定有“在平面内”和“与平面相交”两种，只有在排除“直线在平面内”和“直线与平面相交”这两种位置关系后才能得到“直线与平面平行”的结论，解题时往往忽略“直线在平面内”的情形，应引起重视。
+    \end{enumerate}
+
+    % 3. 平面与平面平行的判定方法
+    \item 平面与平面平行的判定方法
+    \begin{enumerate}[label=(\arabic*), leftmargin=2em, topsep=0pt]
+        \item 根据定义：证明两个平面没有公共点，但有时直接证明非常困难。
+        \item 根据判定定理：要证明两个平面平行，只需在其中一个平面内找两条相交直线，分别证明它们平行于另一个平面，则这两个平面平行。
+        \item 根据判定定理的推论：在一个平面内找到两条相交的直线分别与另一个平面内两条相交的直线平行，则这两个平面平行。
+        \item 根据平面平行的传递性：若两个平面都平行于第三个平面，则这两个平面平行。
+        \item 利用反证法。
+    \end{enumerate}
+\end{enumerate}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.8\textwidth]{平行关系.png}
+\end{figure}
+
+
+\newpage
+\textcolor{blue}{知识点3.}直线、平面的垂直关系
+\vspace{1\baselineskip}
+
+$\diamondsuit $ 直线与平面垂直的判定与性质
+\vspace{1\baselineskip}
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{2.1}
+\setlength{\tabcolsep}{6pt}
+\begin{tabular}{|C{2.8cm}|C{4.6cm}|C{5.2cm}|C{3.4cm}|}
+\hline
+\textbf{类型} & \textbf{自然语言} & \textbf{图形语言} & \textbf{符号语言} \\
+\hline
+
+\textbf{判定定理} &
+如果一条直线与一个平面内的两条相交直线都垂直，那么这条直线与此平面垂直。 &
+\begin{tikzpicture}[scale=0.9,baseline=(current bounding box.center)]
+  \path[use as bounding box] (-0.3,-1.0) rectangle (4.1,2.3);
+  % 平面 alpha
+  \draw (0,0) -- (3.0,0) -- (3.8,1.2) -- (0.8,1.2) -- cycle;
+  \node at (0.55,0.25) {$\alpha$};
+
+  % 平面内相交直线 a,b
+  \draw (1.15,0.35) -- (2.85,0.95);
+  \draw (2.55,0.25) -- (1.55,1.05);
+
+  % 交点 P（手动取近似交点）
+  \coordinate (P) at (2.02,0.66);
+  \fill (P) circle (1.2pt);
+  \node[above right=-1pt] at (P) {$P$};
+
+  % 垂线 l
+    \draw[dashed] (2.5,-0.75) -- (2.5,0.66);
+    \draw (2.5,0.66) -- (2.5,2.0);
+    \draw (2.5,-0.75) -- (2.5,0);
+  \node[right] at (2.55,1.65) {$l$};
+
+  % 标签
+  \node[below right] at (2.85,0.95) {$a$};
+  \node[left] at (1.65,0.95) {$b$};
+\end{tikzpicture}
+&
+$a\subset\alpha,\ b\subset\alpha,\ a\cap b=P,l\perp a,\ l\perp b \Rightarrow l\perp\alpha.$ \\
+\hline
+
+\textbf{性质定理} &
+垂直于同一个平面的两条直线平行。 &
+\begin{tikzpicture}[scale=0.9,baseline=(current bounding box.center)]
+  \path[use as bounding box] (-0.3,-1.0) rectangle (4.1,2.3);
+  % 平面 alpha
+  \draw (0,0) -- (3.0,0) -- (3.8,1.2) -- (0.8,1.2) -- cycle;
+  \node at (0.55,0.25) {$\alpha$};
+
+  % 两条垂线 a,b
+    \draw[dashed] (1.45,-0.65) -- (1.45,0.65);
+    \draw (1.45,0.65) -- (1.45,1.95);
+    \draw (1.45,-0.65) -- (1.45,0);
+    \draw[dashed] (2.85,-0.65) -- (2.85,0.65);
+    \draw (2.85,0.65) -- (2.85,1.95);
+    \draw (2.85,-0.65) -- (2.85,0);
+
+  % 标签
+  \node[left]  at (1.45,1.55) {$a$};
+  \node[right] at (2.85,1.55) {$b$};
+\end{tikzpicture}
+&
+$a\perp\alpha,\ b\perp\alpha \Rightarrow a\parallelslant b.$
+% 若不用倾斜平行号，改成：a\parallelslant b
+\\
+\hline
+\end{tabular}
+\end{table}
+
+\vspace{1\baselineskip}
+
+$\diamondsuit $ 平面与平面垂直的判定与性质
+\vspace{1\baselineskip}
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{2.1}
+\setlength{\tabcolsep}{6pt}
+\begin{tabular}{|C{2.8cm}|C{4.6cm}|C{5.2cm}|C{3.4cm}|}
+\hline
+\textbf{类型} & \textbf{自然语言} & \textbf{图形语言} & \textbf{符号语言} \\
+\hline
+
+\textbf{判定定理} &
+如果一个平面过另一个平面的垂线，那么这两个平面垂直。 &
+\begin{tikzpicture}[scale=0.95,baseline=(current bounding box.center)]
+    \path[use as bounding box] (-0.3,-0.8) rectangle (4.3,2.7);
+    % 平面 alpha（底面）
+    \draw (0,0) -- (3.2,0) -- (4.0,1.1) -- (0.8,1.1) -- cycle;
+    \node at (0.55,0.22) {$\alpha$};
+
+    % 平面 beta（竖直面）
+    \draw (1.95,0.15) -- (1.95,2.05) -- (2.95,2.45) -- (2.95,0.55) -- cycle;
+    \node at (2.62,2.12) {$\beta$};
+
+    % beta 中直线 b，过 alpha 的垂线
+    \draw (2.45,0.35) -- (2.45,2);
+    \draw[dashed] (2.45,0.35) -- (2.45,-0.5);
+    \node[right] at (2.48,1.45) {$b$};
+\end{tikzpicture}
+&
+$b\perp\alpha,\ b\subset\beta \Rightarrow \beta\perp\alpha.$ \\
+\hline
+
+\textbf{性质定理} &
+两个平面垂直，如果一个平面内有一直线垂直于这两个平面的交线，那么这条直线与另一个平面垂直。 &
+\begin{tikzpicture}[scale=0.95,baseline=(current bounding box.center)]
+    \path[use as bounding box] (-0.3,-0.3) rectangle (4.3,3.4);
+    % 平面 alpha
+    \draw (0,0) -- (3.2,0) -- (4.0,1.1) -- (0.8,1.1) -- cycle;
+    \node at (0.55,0.22) {$\alpha$};
+
+    % 平面 beta（与 alpha 相交）
+    \draw (1,0) -- (1,2.05) -- (1.95,3.15) -- (1.95,1.1) -- cycle;
+    \node at (2.62,2.08) {$\beta$};
+
+    % 交线 l（下方被遮挡为虚线）
+    \node[left] at (1.4,0.45) {$l$};
+
+    % alpha 内直线 a，且 a \perp l
+    \draw (1.5,0.6) -- (3.45,0.6);
+    \node[below] at (2.8,0.5) {$a$};
+\end{tikzpicture}
+&
+$\alpha\perp\beta,\ \alpha\cap\beta=l,\ a\subset\alpha,\ a\perp l \Rightarrow a\perp\beta.$ \\
+\hline
+\end{tabular}
+\end{table}
+
+\vspace{1\baselineskip}
+\begin{enumerate}[leftmargin=1.5em, label=\arabic*]
+    % 1. 判定直线与直线垂直的方法
+    \item 判定直线与直线垂直的方法
+    \begin{enumerate}[label=(\arabic*), leftmargin=2em, topsep=0pt]
+        \item 定义法：两条直线所成的角为$90^\circ$，则这两条直线互相垂直。
+        \item 利用直线与平面垂直的性质：$l\perp\alpha, a\subset\alpha \Rightarrow l\perp a$。
+        \item 若一条直线垂直于两平行直线中的一条，则该直线也垂直于另一条。
+    \end{enumerate}
+
+    % 2. 判定直线与平面垂直的方法
+    \item 判定直线与平面垂直的方法
+    \begin{enumerate}[label=(\arabic*), leftmargin=2em, topsep=0pt]
+        \item 定义法：一条直线垂直于平面内的任意一条直线，则该直线与这个平面垂直。
+        \item 利用直线与平面垂直的判定定理：$l\perp m, l\perp n, m\subset\alpha, n\subset\alpha, m\cap n = O \Rightarrow l\perp\alpha$。
+        \item 利用平面与平面垂直的性质定理：$\alpha\perp\beta, \alpha\cap\beta = l, a\subset\alpha, a\perp l \Rightarrow a\perp\beta$。
+        \item 如果两平行直线中的一条垂直于一个平面，那么另一条也垂直于这个平面，即$a\parallelslant b, a\perp\alpha \Rightarrow b\perp\alpha$。
+        \item 如果一条直线垂直于两个平行平面中的一个平面，那么该直线也垂直于另一个平面，即$\alpha\parallelslant\beta, a\perp\alpha \Rightarrow a\perp\beta$。
+    \end{enumerate}
+
+    % 3. 平面与平面垂直的其他性质与结论
+    \item 平面与平面垂直的其他性质与结论
+    \begin{enumerate}[label=(\arabic*), leftmargin=2em, topsep=0pt]
+        \item 如果两个平面互相垂直，那么经过第一个平面内一点垂直于第二个平面的直线在第一个平面内。即$\alpha\perp\beta, A\in\alpha, A\in b, b\perp\beta \Rightarrow b\subset\alpha$。
+        \item 如果两个平面互相垂直，那么与其中一个平面平行的平面垂直于另一个平面。即$\alpha\perp\beta, \beta\parallelslant\gamma \Rightarrow \gamma\perp\alpha$。
+        \item 如果两个平面互相垂直，那么其中一个平面的垂线平行于另一个平面或在另一个平面内。即$\alpha\perp\beta, b\perp\beta \Rightarrow b\parallelslant\alpha$ 或 $b\subset\alpha$。
+        \item 如果两个相交平面都垂直于第三个平面，那么它们的交线垂直于第三个平面。即$\alpha\cap\beta = l, \alpha\perp\gamma, \beta\perp\gamma \Rightarrow l\perp\gamma$。
+        \item 三个两两垂直的平面的交线也两两垂直。即$\alpha\perp\beta, \alpha\cap\beta = l, \beta\perp\gamma, \beta\cap\gamma = m, \gamma\perp\alpha, \gamma\cap\alpha = n \Rightarrow l\perp m, m\perp n, l\perp n$。
+    \end{enumerate}
+\end{enumerate}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.6\textwidth]{垂直关系.png}
+\end{figure}
+
+\vspace{1\baselineskip}
+\textcolor{blue}{知识点3.}空间角
+\vspace{1\baselineskip}
+
+\newpage
+
+\begin{center}
+    \subsection*{小节练习}
+\end{center}
+
+\vspace{1\baselineskip}
+
+\text{例1： }（2020耀华中学模拟）已知 $a,b$ 是两条不同的直线，$\alpha,\beta$ 是两个不同的平面，则 $a\perp b$ 的一个充分条件是\hfill（\ \ ）
+\begin{enumerate}[label=\Alph*. ,itemsep=0.4em,leftmargin=2.5em]
+    \item $a\perp\alpha,\ b\parallelslant\beta,\ \alpha\perp\beta$
+    \item $a\perp\alpha,\ b\perp\beta,\ \alpha\parallelslant\beta$
+    \item $a\subset\alpha,\ b\perp\beta,\ \alpha\parallelslant\beta$
+    \item $a\subset\alpha,\ b\parallelslant\beta,\ \alpha\perp\beta$
+\end{enumerate}
+
+
+
+\text{例2： }（2024天津一中三月考）设 $l,m,n$ 是三条不同的直线，$\alpha,\beta$ 是两个不同的平面，则下列命题正确的是\hfill（\ \ ）
+\begin{enumerate}[label=\Alph*. ,itemsep=0.4em,leftmargin=2.5em]
+    \item 若 $l\parallelslant m,\ m\parallelslant n$，则 $l\parallelslant n$
+    \item 若 $l\parallelslant m,\ m\parallelslant\alpha$，则 $l\parallelslant\alpha$
+    \item 若 $l\perp m,\ l\parallelslant\alpha$，则 $m\parallelslant\alpha$
+    \item 若 $m\perp n,\ m\parallelslant\alpha,\ n\parallelslant\beta$，则 $\alpha\parallelslant\beta$
+\end{enumerate}
+
+\text{例3： }（2023耀华中学模拟）设 $\alpha,\beta$ 是两个不同的平面，则“$\alpha$ 内有无数条直线与 $\beta$ 平行”是“$\alpha\parallelslant\beta$”的\hfill（\ \ ）
+\begin{enumerate}[label=\Alph*. ,itemsep=0.4em,leftmargin=2.5em]
+    \item 充分不必要条件
+    \item 必要不充分条件
+    \item 充要条件
+    \item 既不充分也不必要条件
+\end{enumerate}
+
+\text{例4： }如图，在三棱锥 $P-ABC$ 中，$AB\perp BC$，$AB=2$，$BC=2\sqrt{2}$，$PB=PC=\sqrt{6}$，$BP,AP,BC$ 的中点分别为 $D,E,O$，$AD=\sqrt{5}DO$，点 $F$ 在 $AC$ 上，$BF\perp AO$.
+
+\begin{center}
+\begin{minipage}[t]{0.54\textwidth}
+\vspace{0pt}
+\begin{enumerate}[label=（\arabic*）, itemsep=0.8em, leftmargin=2.5em]
+    \item 证明：$EF\parallelslant$ 平面 $ADO$；
+    \item 证明：平面 $ADO\perp$ 平面 $BEF$；
+    \item 求二面角 $D-AO-C$ 的正弦值。
+\end{enumerate}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.43\textwidth}
+\vspace{0pt}
+\centering
+\begin{tikzpicture}[scale=0.9,>=Stealth,line join=round,line cap=round]
+    % 点
+    \coordinate (A) at (-0.8,-1.55);
+    \coordinate (B) at (-2.75,-0.15);
+    \coordinate (C) at (2.95,0.0);
+    \coordinate (P) at (-0.15,2.85);
+
+    \coordinate (D) at ($(B)!0.48!(P)$);
+    \coordinate (E) at ($(A)!0.54!(P)$);
+    \coordinate (O) at ($(B)!0.5!(C)$);
+    \coordinate (F) at ($(A)!0.5!(C)$);
+
+    % 外轮廓（可见）
+    \draw[thick] (B)--(P)--(C)--(A)--(B);
+    \draw[thick] (A)--(P);
+
+    % 内部与辅助线
+    \draw[thick] (B)--(E);
+    \draw[thick] (A)--(D);
+    \draw[thick] (E)--(F);
+
+    % 虚线（遮挡）
+    \draw[dashed] (B)--(C);
+    \draw[dashed] (D)--(O);
+    \draw[dashed] (A)--(O);
+    \draw[dashed] (B)--(F);
+
+    % 标注
+    \node[below] at (A) {$A$};
+    \node[left] at (B) {$B$};
+    \node[right] at (C) {$C$};
+    \node[above] at (P) {$P$};
+    \node[left] at (D) {$D$};
+    \node[right] at (E) {$E$};
+    \node[below] at (O) {$O$};
+    \node[below right] at (F) {$F$};
+\end{tikzpicture}
+\end{minipage}
+\end{center}
+
+
+
+
+
+
+
+
+
+
+
+\newpage
+\subsection{空间向量的应用}
+
+利用向量方法解决立体几何中的平行、垂直、夹角与距离问题，核心是利用直线的方向向量和平面的法向量来刻画空间直线、平面间的位置关系。设两条直线 \(l,m\) 的方向向量分别为 \(\boldsymbol{a},\boldsymbol{b}\)，两个平面 \(\alpha,\beta\) 的法向量分别为 \(\boldsymbol{u},\boldsymbol{v}\)，则有如下结论：
+
+\begin{enumerate}
+\item \textbf{平行关系}
+  \begin{enumerate}
+  \item 线线平行：
+    \[
+    l \parallelslant m \iff \boldsymbol{a} \parallelslant \boldsymbol{b} \iff \exists \lambda \in \mathbb{R},\ \boldsymbol{a} = \lambda \boldsymbol{b}
+    \]
+  \item 线面平行（\(l \not\subset \alpha\)）：
+    \[
+    l \parallelslant \alpha \iff \boldsymbol{a} \perp \boldsymbol{u} \iff \boldsymbol{a} \cdot \boldsymbol{u} = 0
+    \]
+  \item 面面平行：
+    \[
+    \alpha \parallelslant \beta \iff \boldsymbol{u} \parallelslant \boldsymbol{v} \iff \exists \lambda \in \mathbb{R},\ \boldsymbol{u} = \lambda \boldsymbol{v}
+    \]
+  \end{enumerate}
+
+\item \textbf{垂直关系}
+  \begin{enumerate}
+  \item 线线垂直：
+    \[
+    l \perp m \iff \boldsymbol{a} \perp \boldsymbol{b} \iff \boldsymbol{a} \cdot \boldsymbol{b} = 0
+    \]
+  \item 线面垂直：
+    \[
+    l \perp \alpha \iff \boldsymbol{a} \parallelslant \boldsymbol{u} \iff \exists \lambda \in \mathbb{R},\ \boldsymbol{a} = \lambda \boldsymbol{u}
+    \]
+  \item 面面垂直：
+    \[
+    \alpha \perp \beta \iff \boldsymbol{u} \perp \boldsymbol{v} \iff \boldsymbol{u} \cdot \boldsymbol{v} = 0
+    \]
+  \end{enumerate}
+
+\item \textbf{夹角问题}
+  \begin{enumerate}
+  \item 线线夹角：设 \(l,m\) 的夹角为 \(\theta\)（\(0 \le \theta \le \frac{\pi}{2}\)），则
+    \[
+    \cos \theta = \frac{|\boldsymbol{a} \cdot \boldsymbol{b}|}{|\boldsymbol{a}||\boldsymbol{b}|}
+    \]
+  \item 线面夹角：设 \(l\) 与 \(\alpha\) 的夹角为 \(\theta\)（\(0 \le \theta \le \frac{\pi}{2}\)），则
+    \[
+    \sin \theta = \frac{|\boldsymbol{a} \cdot \boldsymbol{u}|}{|\boldsymbol{a}||\boldsymbol{u}|}
+    \]
+  \item 面面夹角：设 \(\alpha,\beta\) 的夹角为 \(\theta\)（\(0 \le \theta \le \frac{\pi}{2}\)），则
+    \[
+    \cos \theta = \frac{|\boldsymbol{u} \cdot \boldsymbol{v}|}{|\boldsymbol{u}||\boldsymbol{v}|}
+    \]
+  \end{enumerate}
+
+\item \textbf{距离问题}
+  \begin{enumerate}
+  \item 点到直线的距离：设 \(A\) 是直线 \(l\) 上定点，\(P\) 是 \(l\) 外一点，\(\boldsymbol{a}\) 为 \(l\) 的方向向量，则点 \(P\) 到 \(l\) 的距离为
+    \[
+    d = \sqrt{|\overrightarrow{AP}|^2 - \left(\frac{\boldsymbol{a} \cdot \overrightarrow{AP}}{|\boldsymbol{a}|}\right)^2}
+    \]
+  \item 点到平面的距离：设 \(A\) 在平面 \(\alpha\) 内，\(\boldsymbol{n}\) 为 \(\alpha\) 的法向量，则点 \(P\) 到 \(\alpha\) 的距离为
+    \[
+    d = \frac{|\overrightarrow{AP} \cdot \boldsymbol{n}|}{|\boldsymbol{n}|}
+    \]
+    空间中其他距离问题一般可转化为点到平面的距离。
+  \end{enumerate}
+\end{enumerate}
+\newpage
+
+法向量的求解方式如下：
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.6\textwidth]{法向量.png}
+\end{figure}
+
+\begin{center}
+    \subsection*{小节练习}
+\end{center}
+
+\vspace{1\baselineskip}
+
+\text{例1： }（2023天津）如图，在三棱台 $ABC-A_1B_1C_1$ 中，$A_1A\perp$ 平面 $ABC$，$AB\perp AC$，$AB=AC=AA_1=2$，$A_1C_1=1$，$M$ 为 $BC$ 的中点，$N$ 为 $AB$ 的中点.
+
+\begin{enumerate}[label=（\Roman*）, itemsep=0.5em, leftmargin=2.5em]
+    \item 求证：$A_1N\parallelslant$ 平面 $AMC_1$；
+    \item 求平面 $AMC_1$ 与平面 $ACC_1A_1$ 夹角的余弦值；
+    \item 求点 $C$ 到平面 $AMC_1$ 的距离.
+\end{enumerate}
+
+\begin{center}
+\begin{tikzpicture}[scale=1.05,>=Stealth,line join=round,line cap=round]
+    % 底面
+    \coordinate (A) at (0,0);
+    \coordinate (B) at (-1.0,-1.5);
+    \coordinate (C) at (2.5,-0.8);
+    \coordinate (M) at ($(B)!0.5!(C)$);
+    \coordinate (N) at ($(A)!0.5!(B)$);
+
+    % 上底与侧棱
+    \coordinate (A1) at (0,2.2);
+    \coordinate (B1) at (-0.7,1.1);
+    \coordinate (C1) at (1.5,1.6);
+
+    % 可见棱
+    \draw[thick] (B)--(C);
+    \draw[thick] (A1)--(B1)--(C1)--(A1);
+    \draw[thick] (B)--(B1);
+    \draw[thick] (C)--(C1);
+    \draw[dashed] (A)--(M);
+    \draw[thick] (M)--(C1);
+
+    % 虚线
+    \draw[dashed] (A)--(A1);
+    \draw[dashed] (A)--(B);
+    \draw[dashed] (A)--(C);
+    \draw[dashed] (A)--(C1);
+    \draw[dashed] (A1)--(N);
+
+    % 标注
+    \node[left] at (A) {$A$};
+    \node[below left] at (B) {$B$};
+    \node[right] at (C) {$C$};
+    \node[above] at (A1) {$A_1$};
+    \node[left] at (B1) {$B_1$};
+    \node[right] at (C1) {$C_1$};
+    \node[below] at (M) {$M$};
+    \node[left] at (N) {$N$};
+\end{tikzpicture}
+\end{center}
+
+\newpage
+
+\text{例2： }（2024河东一模）在棱长为 $2$ 的正方体 $ABCD-A_1B_1C_1D_1$ 中（如图所示），连接 $A_1D,A_1B,BD$.
+
+    \begin{enumerate}[label=（\Roman*）, itemsep=0.5em, leftmargin=2.5em]
+        \item 证明：$AC_1\perp$ 平面 $A_1BD$；
+        \item 求平面 $ACD_1$ 与平面 $A_1BD$ 夹角的余弦值；
+        \item 底面正方形 $ABCD$ 的内切圆上是否存在点 $P$，使得 $PB$ 与平面 $A_1BD$ 所成角的正弦值为 $\dfrac{\sqrt{3}}{3}$？若存在，求 $PD_1$ 长度；若不存在，说明理由.
+    \end{enumerate}
+
+\begin{center}
+\begin{tikzpicture}[scale=1.0,>=Stealth,line join=round,line cap=round]
+    % 底面
+    \coordinate (A) at (0,0);
+    \coordinate (B) at (2.8,0);
+    \coordinate (C) at (3.8,1.0);
+    \coordinate (D) at (1.0,1.0);
+
+    % 上面
+    \coordinate (A1) at (0,2.5);
+    \coordinate (B1) at (2.8,2.5);
+    \coordinate (C1) at (3.8,3.5);
+    \coordinate (D1) at (1.0,3.5);
+
+    % 可见棱
+    \draw[thick] (A)--(B)--(C);
+    \draw[thick] (A)--(A1)--(B1)--(C1)--(D1)--(A1);
+    \draw[thick] (B)--(B1);
+    \draw[thick] (C)--(C1);
+    \draw[thick] (A1)--(B);
+
+    % 隐藏棱与内部线
+    \draw[dashed] (D)--(A);
+    \draw[dashed] (D)--(C);
+    \draw[dashed] (D)--(D1);
+    \draw[dashed] (B)--(D);
+    \draw[dashed] (A1)--(D);
+
+    % 标注
+    \node[below left] at (A) {$A$};
+    \node[below right] at (B) {$B$};
+    \node[right] at (C) {$C$};
+    \node[left] at (D) {$D$};
+    \node[left] at (A1) {$A_1$};
+    \node[right] at (B1) {$B_1$};
+    \node[right] at (C1) {$C_1$};
+    \node[left] at (D1) {$D_1$};
+\end{tikzpicture}
+\end{center}
+\newpage
+
+\text{例3： }（2020新高考一卷）如图，四棱锥 \(P-ABCD\) 的底面为正方形，\(PD \perp\) 底面 \(ABCD\)。设平面 \(PAD\) 与平面 \(PBC\) 的交线为 \(l\)。
+
+    \begin{enumerate}[label=（\arabic*）, itemsep=0.5em, leftmargin=2.5em]
+        \item 证明：$l\perp$ 平面 $PDC$.
+        \item 已知 $PD=AD=1$，$Q$ 为 $l$ 上的点，求 $PB$ 与平面 $QCD$ 所成角的正弦值的最大值.
+    \end{enumerate}
+
+\begin{center}
+\begin{tikzpicture}[scale=1.05,>=Stealth,line join=round,line cap=round]
+    % 底面正方形（透视）
+    \coordinate (A) at (0,0);
+    \coordinate (B) at (3.0,0);
+    \coordinate (C) at (4.4,1.2);
+    \coordinate (D) at (1.4,1.2);
+
+    % 顶点
+    \coordinate (P) at (1.4,4.0);
+
+    % 可见棱
+    \draw[thick] (A)--(B)--(C);
+    \draw[thick] (A)--(P)--(B);
+    \draw[thick] (P)--(C);
+
+    % 隐线
+    \draw[dashed] (A)--(D)--(C);
+    \draw[dashed] (P)--(D);
+
+    % 标注
+    \node[below left] at (A) {$A$};
+    \node[below] at (B) {$B$};
+    \node[right] at (C) {$C$};
+    \node[below] at (D) {$D$};
+    \node[above] at (P) {$P$};
+\end{tikzpicture}
+\end{center}
+
+\newpage
+
+\section{题型专练}
+\subsection{平面向量的四大核心方法}
+
+平面向量的四大核心方法分别为：(1)建系坐标法；(2)基底向量法；(3)极化恒等式；(4)几何意义法.
+
+\subsection*{(1)建系坐标法:}
+
+常用于核心图形为矩形、平行四边形等有较好对称特征的情形，一般来说只含
+$30^\circ,60^\circ,90^\circ$ 等特殊角度.
+
+\vspace{1\baselineskip}
+
+例1：（2021南开中学一月考）在矩形 $ABCD$ 中，$AB=\sqrt2$，$BC=2$，
+点 $E$ 为 $BC$ 的中点，点 $F$ 在边 $CD$ 上，若
+$\overrightarrow{AB}\cdot\overrightarrow{AF}=\sqrt2$，
+则 $\overrightarrow{AE}\cdot\overrightarrow{BF}=\underline{\hspace{2.5cm}}$。
+
+\vspace{1\baselineskip}
+
+例2：（2021南开期末）在边长为 $1$ 的正方形 $ABCD$ 中，
+$M,N$ 分别是 $BC,CD$ 的中点，则
+$\overrightarrow{AM}\cdot\overrightarrow{AC}=\underline{\hspace{1.5cm}}$；
+若 $\overrightarrow{AC}=\lambda\overrightarrow{AM}+\mu\overrightarrow{BN}$，
+则 $\lambda+\mu=\underline{\hspace{1.5cm}}$。
+
+\begin{figure}[htbp]
+    \centering
+    \begin{minipage}{0.47\textwidth}
+        \centering
+        \begin{tikzpicture}[scale=1.0, line join=round, line cap=round, >=stealth]
+            % 矩形 ABCD
+            \coordinate (A) at (0,0);
+            \coordinate (B) at (2.2,0);
+            \coordinate (C) at (2.2,3.0);
+            \coordinate (D) at (0,3.0);
+
+            % E 是 BC 中点，F 在 CD 上
+            \coordinate (E) at ($(B)!0.5!(C)$);
+            \coordinate (F) at ($(D)!0.72!(C)$);
+
+            \draw[thick] (A)--(B)--(C)--(D)--cycle;
+            \draw[thick] (A)--(E);
+            \draw[thick] (A)--(F);
+
+            \node[below left]  at (A) {$A$};
+            \node[below right] at (B) {$B$};
+            \node[above right] at (C) {$C$};
+            \node[above left]  at (D) {$D$};
+            \node[right]       at (E) {$E$};
+            \node[above]       at (F) {$F$};
+
+            \node at (1.1,-0.8) {例1图};
+        \end{tikzpicture}
+    \end{minipage}
+    \hfill
+    \begin{minipage}{0.47\textwidth}
+        \centering
+        \begin{tikzpicture}[scale=1.0, line join=round, line cap=round, >=stealth]
+            % 正方形 ABCD
+            \coordinate (A) at (0,0);
+            \coordinate (B) at (3,0);
+            \coordinate (C) at (3,3);
+            \coordinate (D) at (0,3);
+
+            % 中点
+            \coordinate (M) at ($(B)!0.5!(C)$);
+            \coordinate (N) at ($(D)!0.5!(C)$);
+
+            \draw[thick] (A)--(B)--(C)--(D)--cycle;
+            \draw[thick] (A)--(C);
+            \draw[thick] (D)--(B);
+            \draw[thick] (A)--(M);
+            \draw[thick] (B)--(N);
+
+            \node[below left]  at (A) {$A$};
+            \node[below right] at (B) {$B$};
+            \node[above right] at (C) {$C$};
+            \node[above left]  at (D) {$D$};
+            \node[right]       at (M) {$M$};
+            \node[above]       at (N) {$N$};
+
+            \node at (1.5,-0.8) {例2图};
+        \end{tikzpicture}
+    \end{minipage}
+\end{figure}
+
+\vspace{2\baselineskip}
+
+\subsection*{(2)基底向量法:}
+
+常用于核心图形含特定角度（但已知，例如：$\cos\angle AOB=-\dfrac{1}{17}$），
+并且含有好用的基底. 一般来说，这类题目中第一小问常会先问一个复杂向量的线性表示.
+
+\vspace{1\baselineskip}
+
+例1：（2019河北一模）在平行四边形 $ABCD$ 中，$AB=2$，$AD=1$，
+$\angle BAD=60^\circ$，点 $E$ 在 $CD$ 上，满足
+$\overrightarrow{DC}=2\overrightarrow{DE}$，
+则 $\overrightarrow{AC}\cdot\overrightarrow{BE}=\underline{\hspace{2.2cm}}$.
+
+\vspace{1\baselineskip}
+
+例2：（2020和平线上）如图，在 $\triangle ABC$ 中，$AB=AC=3$，
+$D,E$ 与 $M,N$ 分别为 $AB,AC$ 的三等分点，且
+$\overrightarrow{DN}\cdot\overrightarrow{ME}=-1$，
+则 $\tan A=\underline{\hspace{1.6cm}}$；
+$\overrightarrow{AB}\cdot\overrightarrow{BC}=\underline{\hspace{2cm}}$.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.0,>=Stealth,line join=round,line cap=round]
+    \coordinate (A) at (0,3.2);
+    \coordinate (B) at (-1.4,0);
+    \coordinate (C) at (1.4,0);
+
+    % 三等分点
+    \coordinate (D) at ($(A)!1/3!(B)$);
+    \coordinate (E) at ($(A)!2/3!(B)$);
+    \coordinate (M) at ($(A)!1/3!(C)$);
+    \coordinate (N) at ($(A)!2/3!(C)$);
+
+    \draw[thick] (A)--(B)--(C)--cycle;
+    \draw[thick] (D)--(N);
+    \draw[thick] (E)--(M);
+
+    \node[above] at (A) {$A$};
+    \node[below left] at (B) {$B$};
+    \node[below right] at (C) {$C$};
+    \node[left] at (D) {$D$};
+    \node[left] at (E) {$E$};
+    \node[right] at (M) {$M$};
+    \node[right] at (N) {$N$};
+\end{tikzpicture}
+
+例2图
+\end{center}
+
+\newpage
+
+\subsection*{(3)极化恒等式法:}
+
+公式：
+\[
+\boldsymbol{a}\cdot\boldsymbol{b}=\frac14\Bigl(\lvert\boldsymbol{a}+\boldsymbol{b}\rvert^2-\lvert\boldsymbol{a}-\boldsymbol{b}\rvert^2\Bigr).
+\]
+
+或写作（其中$C$为$AB$的中点）：
+\[
+\overrightarrow{OA}\cdot\overrightarrow{OB}=|OC|^2-\frac14|AB|^2.
+\]
+
+常用于动点最值问题的求解. 一般来说，在题目中
+$|\boldsymbol{a}+\boldsymbol{b}|$ 与 $|\boldsymbol{a}-\boldsymbol{b}|$ 中至少一个为定值.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.0,>=Stealth,line join=round,line cap=round]
+    \coordinate (O) at (0,0);
+    \coordinate (A) at (1.4,2.0);
+    \coordinate (B) at (2.6,0.1);
+    \coordinate (C) at ($(A)!0.5!(B)$);
+
+    \draw[thick] (O)--(A)--(B)--cycle;
+    \draw[thick] (O)--(C);
+
+    \node[left] at (O) {$O$};
+    \node[above] at (A) {$A$};
+    \node[right] at (B) {$B$};
+    \node[right] at (C) {$C$};
+\end{tikzpicture}
+\end{center}
+
+例1：（2020河西线上）在四边形 $ABCD$ 中，$AB\parallel CD$，$AB=6$，
+$AD=2$，$CD=3$，$E$ 为 $AD$ 的中点，$\overrightarrow{BE}\cdot\overrightarrow{AC}=-19$，
+则 $\cos\angle BAD=\underline{\hspace{1.8cm}}$；
+设点 $P$ 为线段 $CD$ 上的动点，则
+$\overrightarrow{AP}\cdot\overrightarrow{BP}$ 的最小值为 $\underline{\hspace{2cm}}$.
+
+\vspace{1\baselineskip}
+
+例2：（2021杨村一中热身）如图，在矩形 $ABCD$ 中，$AB=3$，$AD=2$，
+$DE=2EC$，$M$ 为 $BC$ 的中点，则
+$\overrightarrow{AM}\cdot\overrightarrow{BD}=\underline{\hspace{1.8cm}}$；
+若点 $P$ 在线段 $BD$ 上运动，则
+$\overrightarrow{PE}\cdot\overrightarrow{PM}$ 的最小值为 $\underline{\hspace{2cm}}$.
+
+\vspace{2\baselineskip}
+
+\subsection*{(4)几何意义法:}
+
+向量内积的几何意义：$\boldsymbol{a}\cdot\boldsymbol{b}$ 表示
+$\boldsymbol{a}$ 在 $\boldsymbol{b}$ 上的投影长度与 $\boldsymbol{b}$ 的模长的乘积
+（同向为正，反向为负）.
+
+若记 $\boldsymbol{a}$ 在 $\boldsymbol{b}$ 方向上的投影向量为 $\boldsymbol{a'}$，则
+\[
+\boldsymbol{a'}=\frac{\boldsymbol{b}}{|\boldsymbol{b}|}\cdot\frac{\boldsymbol{a}\cdot\boldsymbol{b}}{|\boldsymbol{b}|}.
+\]
+
+注：我们称 $\dfrac{\boldsymbol{b}}{|\boldsymbol{b}|}$ 为 $\boldsymbol{b}$ 方向上的单位向量.
+
+\vspace{1\baselineskip}
+
+例1：六边形 $ABCDEF$ 是边长为 $2$ 的正六边形，$P$ 为其上的动点，
+则 $\overrightarrow{AB}\cdot\overrightarrow{AP}$ 的最值范围是 $\underline{\hspace{3cm}}$.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.0,>=Stealth,line join=round,line cap=round]
+    % 正六边形（顶边水平）
+    \coordinate (A) at (0,0);
+    \coordinate (B) at (2,0);
+    \coordinate (C) at (3,1.732);
+    \coordinate (D) at (2,3.464);
+    \coordinate (E) at (0,3.464);
+    \coordinate (F) at (-1,1.732);
+    \coordinate (P) at (1.2,3.464);
+
+    \draw[thick] (A)--(B)--(C)--(D)--(E)--(F)--cycle;
+    \draw[->,thick] (A)--(B);
+    \draw[->,thick] (A)--(P);
+
+    \node[below left] at (A) {$A$};
+    \node[below right] at (B) {$B$};
+    \node[right] at (C) {$C$};
+    \node[above right] at (D) {$D$};
+    \node[above left] at (E) {$E$};
+    \node[left] at (F) {$F$};
+    \node[above] at (P) {$P$};
+\end{tikzpicture}
+
+例1图
+\end{center}
+\newpage
+\subsection*{一题多解：}
+
+\begin{figure}[htbp]
+    \centering
+    \begin{minipage}[t]{0.68\textwidth}
+        \vspace{0pt}
+        如图，在平面四边形 $ABCD$ 中，$AB\perp BC$，$AD\perp CD$，
+        $\angle BAD=120^\circ$，$AB=AD=1$。若点 $E$ 为边 $CD$ 上的动点，
+        则 $\overrightarrow{AE}\cdot\overrightarrow{BE}$ 的最小值为
+
+        \vspace{0.8\baselineskip}
+        \begin{tabular}{p{0.45\linewidth}p{0.45\linewidth}}
+            (A)\ $\dfrac{21}{16}$ & (B)\ $\dfrac{3}{2}$ \\
+            (C)\ $\dfrac{25}{16}$ & (D)\ $3$
+        \end{tabular}
+    \end{minipage}
+    \hfill
+    \begin{minipage}[t]{0.28\textwidth}
+        \vspace{0pt}
+        \centering
+        \begin{tikzpicture}[scale=1.0, line join=round, line cap=round, >=Stealth]
+            \coordinate (A) at (0,0);
+            \coordinate (B) at (2.2,0.8);
+            \coordinate (C) at (1.1,3.1);
+            \coordinate (D) at (-1.0,1.0);
+            \coordinate (E) at ($(D)!0.38!(C)$);
+
+            % 边界
+            \draw[thick] (A)--(B)--(C)--(D)--cycle;
+            % 题中辅助线
+            \draw[thick] (E)--(A);
+            \draw[thick] (E)--(B);
+
+            % 标注
+            \node[below] at (A) {$A$};
+            \node[right] at (B) {$B$};
+            \node[above] at (C) {$C$};
+            \node[left] at (D) {$D$};
+            \node[left] at (E) {$E$};
+        \end{tikzpicture}
+    \end{minipage}
+\end{figure}
+
+\subsection*{跟踪练习：}
+
+\text{例1：}如图所示，在梯形 $ABCD$ 中，$AD\parallel BC$，点 $E$ 为 $AB$ 的中点，
+$\overrightarrow{BA}\cdot\overrightarrow{BC}=0$，
+$\overrightarrow{BD}\cdot\overrightarrow{BA}=\overrightarrow{BD}\cdot\overrightarrow{AD}=4$，
+若向量 $\overrightarrow{CE}$ 在向量 $\overrightarrow{CB}$ 上的投影向量的模为 $4$，
+设 $M,N$ 分别为线段 $CD,AD$ 上的动点，且
+$\overrightarrow{CM}=\lambda\overrightarrow{CD}$，
+$\overrightarrow{AN}=\dfrac{1}{9}\lambda\overrightarrow{AD}$，则
+$\overrightarrow{EM}\cdot\overrightarrow{EN}$ 的取值范围是
+
+\begin{center}
+\begin{minipage}[t]{0.63\textwidth}
+\vspace{0pt}
+\begin{enumerate}[label=\Alph*.,itemsep=0.3em,leftmargin=2.2em]
+    \item $\left[\dfrac{11}{9},+\infty\right)$
+    \item $\left[\dfrac{11}{9},\dfrac{13}{9}\right]$
+    \item $\left[-\dfrac{13}{9},\dfrac{61}{9}\right]$
+    \item $\left[\dfrac{11}{9},\dfrac{61}{9}\right]$
+\end{enumerate}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.33\textwidth}
+\vspace{0pt}
+\centering
+\begin{tikzpicture}[scale=0.95,>=Stealth,line join=round,line cap=round]
+    \coordinate (B) at (0,0);
+    \coordinate (C) at (4,0);
+    \coordinate (A) at (0,2.1);
+    \coordinate (D) at (2.2,2.1);
+    \coordinate (E) at ($(A)!0.5!(B)$);
+
+    \draw[thick] (A)--(D)--(C)--(B)--cycle;
+    \draw[thick] (B)--(D);
+    \draw[dashed] (E)--(C);
+
+    \node[left] at (A) {$A$};
+    \node[left] at (B) {$B$};
+    \node[right] at (C) {$C$};
+    \node[above] at (D) {$D$};
+    \node[left] at (E) {$E$};
+\end{tikzpicture}
+\end{minipage}
+\end{center}
+
+\vspace{2\baselineskip}
+
+\text{例2：}窗花是贴在窗子或窗户上的剪纸，是中国古老的传统民间艺术之一.
+下图是从窗花图中抽象出的几何图形示意图.
+如图，正八边形 $ABCDEFGH$ 的边长为 $2$，若
+$\overrightarrow{AE}=\lambda\overrightarrow{AC}+\mu\overrightarrow{AF}\ (\lambda,\mu\in\mathbb{R})$，
+则 $\lambda+\mu$ 的值为\underline{\hspace{2cm}}；
+若 $P$ 是正八边形 $ABCDEFGH$ 八条边上的动点，则
+$\overrightarrow{AP}\cdot\overrightarrow{BC}$ 的取值范围是\underline{\hspace{2.4cm}}.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9,>=Stealth,line join=round,line cap=round]
+    \coordinate (A) at (0,-2.2);
+    \coordinate (B) at (1.55,-1.55);
+    \coordinate (C) at (2.2,0);
+    \coordinate (D) at (1.55,1.55);
+    \coordinate (E) at (0,2.2);
+    \coordinate (F) at (-1.55,1.55);
+    \coordinate (G) at (-2.2,0);
+    \coordinate (H) at (-1.55,-1.55);
+    \coordinate (P) at ($ (G)!0.55!(F) $);
+
+    \draw[thick] (A)--(B)--(C)--(D)--(E)--(F)--(G)--(H)--cycle;
+
+    \node[below] at (A) {$A$};
+    \node[below right] at (B) {$B$};
+    \node[right] at (C) {$C$};
+    \node[right] at (D) {$D$};
+    \node[above] at (E) {$E$};
+    \node[above left] at (F) {$F$};
+    \node[left] at (G) {$G$};
+    \node[left] at (H) {$H$};
+    \node[above left] at (P) {$P$};
+\end{tikzpicture}
+\end{center}
+
+\vspace{2\baselineskip}
+
+\text{例3：}青花瓷常简称青花，代表了我国古代劳动人民智慧的结晶.
+图2中正六边形的边长为 $4$，圆 $O$ 的圆心为正六边形中心，半径为 $2$.
+若点 $M$ 在正六边形的边上运动，动点 $A,B$ 在圆 $O$ 上运动且关于圆心 $O$ 对称.
+
+（1）请用 $\overrightarrow{MA},\overrightarrow{MB}$ 表示
+$\overrightarrow{MO}=\underline{\hspace{2.2cm}}$；
+
+（2）写出 $\overrightarrow{MA}\cdot\overrightarrow{MB}$ 的取值范围为
+\underline{\hspace{3cm}}.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9,>=Stealth,line join=round,line cap=round]
+    % 正六边形
+    \coordinate (H1) at (-2,0);
+    \coordinate (H2) at (-1,1.732);
+    \coordinate (H3) at (1,1.732);
+    \coordinate (H4) at (2,0);
+    \coordinate (H5) at (1,-1.732);
+    \coordinate (H6) at (-1,-1.732);
+    \coordinate (O) at (0,0);
+    \coordinate (A) at (-0.8,0.6);
+    \coordinate (B) at (0.8,-0.6);
+    \coordinate (M) at (0,-1.732);
+
+    \draw[thick] (H1)--(H2)--(H3)--(H4)--(H5)--(H6)--cycle;
+    \draw[thick] (O) circle (1.0);
+    \draw[thick] (A)--(B);
+    \draw[thick] (M)--(B);
+    \draw[thick] (A)--(M);
+
+    \fill (O) circle (1.4pt);
+    \node[right] at (O) {$O$};
+    \node[left] at (A) {$A$};
+    \node[right] at (B) {$B$};
+    \node[below] at (M) {$M$};
+\end{tikzpicture}
+\end{center}
+
+\vspace{2\baselineskip}
+
+\text{例4：}如图，在 $\triangle ABC$ 中，$\angle B=\dfrac{\pi}{3}$，$AB=2$，
+点 $M$ 满足 $\overrightarrow{AM}=\dfrac13\overrightarrow{AC}$，
+$\overrightarrow{BM}\cdot\overrightarrow{AC}=\dfrac43$，
+$O$ 为 $BM$ 中点，点 $N$ 在线段 $BC$ 上移动（包括端点），则
+$\overrightarrow{OA}\cdot\overrightarrow{ON}$ 的最小值是
+\underline{\hspace{2.2cm}}.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.95,>=Stealth,line join=round,line cap=round]
+    \coordinate (B) at (0,0);
+    \coordinate (C) at (4,0);
+    \coordinate (A) at (1.2,2.6);
+    \coordinate (M) at ($(A)!0.33!(C)$);
+    \coordinate (O) at ($(B)!0.5!(M)$);
+
+    \draw[thick] (A)--(B)--(C)--cycle;
+    \draw[thick] (B)--(M);
+
+    \node[left] at (B) {$B$};
+    \node[right] at (C) {$C$};
+    \node[above] at (A) {$A$};
+    \node[right] at (M) {$M$};
+    \node[left] at (O) {$O$};
+
+    \fill (O) circle (1.5pt);
+\end{tikzpicture}
+\end{center}
+
+\vspace{2\baselineskip}
+
+\text{例5：}如图，古代中国太极八卦图可抽象为图乙中的正八边形 $ABCDEFGH$，
+其中 $OA=2$，则以下结论错误的是
+
+\begin{center}
+\begin{minipage}[t]{0.62\textwidth}
+\vspace{0pt}
+\begin{enumerate}[label=\Alph*.,itemsep=0.35em,leftmargin=2.2em]
+    \item $\sqrt2\,\overrightarrow{OB}+\overrightarrow{OE}+\overrightarrow{OG}=\overrightarrow{0}$
+    \item $\overrightarrow{OA}\cdot\overrightarrow{OD}=-2\sqrt2$
+    \item $\left|\overrightarrow{AG}+\overrightarrow{EH}\right|=4$
+    \item $\overrightarrow{AO}$ 在 $\overrightarrow{OH}$ 方向上的投影向量为 $-\dfrac{\sqrt2}{2}\overrightarrow{OH}$
+\end{enumerate}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.33\textwidth}
+\vspace{0pt}
+\centering
+\begin{tikzpicture}[scale=0.9,>=Stealth,line join=round,line cap=round]
+    \coordinate (A) at (0,-2.1);
+    \coordinate (B) at (1.5,-1.5);
+    \coordinate (C) at (2.1,0);
+    \coordinate (D) at (1.5,1.5);
+    \coordinate (E) at (0,2.1);
+    \coordinate (F) at (-1.5,1.5);
+    \coordinate (G) at (-2.1,0);
+    \coordinate (H) at (-1.5,-1.5);
+    \coordinate (O) at (0,0);
+
+    \draw[thick] (A)--(B)--(C)--(D)--(E)--(F)--(G)--(H)--cycle;
+    \draw[thick] (O)--(A) (O)--(B) (O)--(C) (O)--(D) (O)--(E) (O)--(F) (O)--(G) (O)--(H);
+
+    \node[below] at (A) {$A$};
+    \node[below right] at (B) {$B$};
+    \node[right] at (C) {$C$};
+    \node[right] at (D) {$D$};
+    \node[above] at (E) {$E$};
+    \node[above left] at (F) {$F$};
+    \node[left] at (G) {$G$};
+    \node[left] at (H) {$H$};
+    \node[below right] at (O) {$O$};
+\end{tikzpicture}
+\end{minipage}
+\end{center}
+
+\vspace{2\baselineskip}
+
+\text{例6：}在平面四边形 $ABCD$ 中，$AB=2$，$\angle ABC=\dfrac{\pi}{3}$，
+$AC\perp AB$，$E$ 为线段 $BC$ 的中点.
+用 $\overrightarrow{AB}$ 和 $\overrightarrow{AE}$ 表示
+$\overrightarrow{AC}=\underline{\hspace{2.2cm}}$；
+若 $ED=2$，则 $\overrightarrow{AD}\cdot\overrightarrow{AB}$ 的最小值为
+\underline{\hspace{2.2cm}}.
+
+\vspace{2\baselineskip}
+
+\text{例7：}在平行四边形 $ABCD$ 中，$E$ 是线段 $CD$ 的中点，
+点 $F$ 满足 $\overrightarrow{AE}=3\overrightarrow{EF}$.
+若设 $\overrightarrow{BA}=\boldsymbol{a}$，$\overrightarrow{BC}=\boldsymbol{b}$，
+则 $\overrightarrow{BF}$ 可用 $\boldsymbol{a},\boldsymbol{b}$ 表示为
+\underline{\hspace{2.4cm}}；
+$M$ 是线段 $AD$ 上一点，且 $DM=2AM$，若 $BM\perp BF$，
+则 $\cos\angle ABC$ 的最大值为\underline{\hspace{2.2cm}}.
+
+\vspace{2\baselineskip}
+
+\text{例8：}在四边形 $ABCD$ 中，$AB\perp AD$，$CB\perp CD$，
+$\angle ABC=60^\circ$，$AB=2$，$AD=\sqrt3$，
+$E,F$ 分别为线段 $AB,CD$ 的中点.
+若设 $\overrightarrow{AD}=\boldsymbol{a}$，$\overrightarrow{BC}=\boldsymbol{b}$，
+则 $\overrightarrow{EF}$ 可用 $\boldsymbol{a},\boldsymbol{b}$ 表示为
+\underline{\hspace{2.4cm}}；
+$\overrightarrow{EF}\cdot\overrightarrow{CD}=\underline{\hspace{2.2cm}}$.
+
+\vspace{2\baselineskip}
+
+\text{例9：}如图所示，在 $\triangle ABC$ 中，点 $D$ 为 $BC$ 边上一点，且
+$\overrightarrow{BD}=2\overrightarrow{DC}$.
+过点 $D$ 的直线 $EF$ 与直线 $AB$ 相交于点 $E$，与直线 $AC$ 相交于点 $F$（$E,F$ 两点不重合）.
+若 $\overrightarrow{AD}=m\overrightarrow{AB}+n\overrightarrow{AC}$，则 $mn=\underline{\hspace{1.8cm}}$；
+若 $\overrightarrow{AE}=\lambda\overrightarrow{AB}$，$\overrightarrow{AF}=\mu\overrightarrow{AC}$，
+则 $\lambda+\mu$ 的最小值为\underline{\hspace{2.2cm}}.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.65,>=Stealth,line join=round,line cap=round]
+    \coordinate (A) at (0,0);
+    \coordinate (B) at (5.8,0);
+    \coordinate (F) at (2.4,4.6);
+    \coordinate (D) at (3.0,1.7);
+    \coordinate (E) at (3.32,0);
+    \coordinate (C) at ($(A)!0.572!(F)$);
+
+    % 主体边与内部线
+    \draw[thick] (A)--(B);
+    \draw[thick] (A)--(F);
+    \draw[thick] (C)--(D)--(B);
+    \draw[thick] (F)--(D)--(E);
+    \draw[thick] (A)--(D);
+
+    \node[below left] at (A) {$A$};
+    \node[below right] at (B) {$B$};
+    \node[left] at (C) {$C$};
+    \node[above right] at (D) {$D$};
+    \node[below] at (E) {$E$};
+    \node[above] at (F) {$F$};
+\end{tikzpicture}
+\end{center}
+
+\vspace{2\baselineskip}
+
+\text{例10：}在平面四边形 $ABCD$ 中，$AB\perp AD$，$\angle ABC=60^\circ$，
+$\angle BCD=150^\circ$，$\overrightarrow{AB}=4\overrightarrow{EB}$，
+$BC=\dfrac{4\sqrt3}{3}$，$AE=2\sqrt3$.
+若点 $M$ 为边 $CD$ 上的动点，则
+$\overrightarrow{AM}\cdot\overrightarrow{EM}$ 的最小值为\underline{\hspace{2.4cm}}.
+
+\vspace{2\baselineskip}
+
+\newpage
+\subsection{平面向量的两类进阶结论}
+
+\vspace{1\baselineskip}
+\textcolor{blue}{知识点1.}奔驰定理
+\vspace{1\baselineskip}
+
+奔驰定理: 设 $O$ 是 $\triangle ABC$ 内一点，
+\[
+\lambda_1 = \dfrac{S_{\triangle BOC}}{S_{\triangle ABC}},\ \lambda_2 = \dfrac{S_{\triangle COA}}{S_{\triangle ABC}},\ \lambda_3 = \dfrac{S_{\triangle AOB}}{S_{\triangle ABC}},
+\]
+则
+\[
+\lambda_1 \overrightarrow{OA} + \lambda_2 \overrightarrow{OB} + \lambda_3 \overrightarrow{OC} = \boldsymbol{0},
+\]
+其中 $\lambda_1 + \lambda_2 + \lambda_3 = 1$。
+
+\begin{center}
+\begin{tikzpicture}[scale=1.0,>=Stealth,line join=round,line cap=round]
+    \coordinate (A) at (0,0);
+    \coordinate (B) at (5.4,0);
+    \coordinate (C) at (1.8,3.6);
+    \coordinate (O) at (2.2,1.3);
+
+    % 三角形与分割线
+    \draw[thick] (A)--(B)--(C)--cycle;
+    \draw[thick] (O)--(A);
+    \draw[thick] (O)--(B);
+    \draw[thick] (O)--(C);
+
+    % 从 O 出发的向量
+    \draw[->,thick] (O)--(A);
+    \draw[->,thick] (O)--(B);
+    \draw[->,thick] (O)--(C);
+
+    % 点与区域标注
+    \fill (O) circle (1.4pt);
+    \node[below left] at (A) {$A$};
+    \node[below right] at (B) {$B$};
+    \node[above] at (C) {$C$};
+    \node[above right] at (O) {$O$};
+
+    \node at (1.3,1.7) {$\lambda_2$};
+    \node at (3.3,1.6) {$\lambda_1$};
+    \node at (2.6,0.45) {$\lambda_3$};
+\end{tikzpicture}
+
+\end{center}
+
+\text{例1：}（湖南高考题）设 $P$ 是 $\triangle ABC$ 内任意一点，$S_{\triangle ABC}$ 表示
+$\triangle ABC$ 的面积，
+\[
+\lambda_1=\frac{S_{\triangle PBC}}{S_{\triangle ABC}},\quad
+\lambda_2=\frac{S_{\triangle PCA}}{S_{\triangle ABC}},\quad
+\lambda_3=\frac{S_{\triangle PAB}}{S_{\triangle ABC}},
+\]
+定义 $f(P)=(\lambda_1,\lambda_2,\lambda_3)$，若 $G$ 是 $\triangle ABC$ 的重心，
+$f(Q)=\left(\dfrac12,\dfrac13,\dfrac16\right)$，则
+
+\begin{enumerate}[label=\Alph*. ,itemsep=0.3em,leftmargin=2.5em]
+    \item 点 $Q$ 在 $\triangle GAB$ 内
+    \item 点 $Q$ 在 $\triangle GBC$ 内
+    \item 点 $Q$ 在 $\triangle GCA$ 内
+    \item 点 $Q$ 与点 $G$ 重合
+\end{enumerate}
+
+\vspace{1\baselineskip}
+
+\text{例2：}设 $O$ 点在 $\triangle ABC$ 内部，且有
+$\overrightarrow{OA}+2\overrightarrow{OB}+3\overrightarrow{OC}=\overrightarrow{0}$，
+则 $\triangle ABC$ 的面积与 $\triangle AOC$ 的面积之比为
+
+\begin{enumerate}[label=\Alph*. ,itemsep=0.3em,leftmargin=2.5em]
+    \item $2:1$
+    \item $3:2$
+    \item $3:1$
+    \item $5:3$
+\end{enumerate}
+
+\vspace{1\baselineskip}
+
+\text{例3：}（2020全国高中生数学竞赛一试）在凸四边形 $ABCD$ 中，$\overrightarrow{BC}=2\overrightarrow{AD}$，
+点 $P$ 是四边形 $ABCD$ 所在平面上一点，满足
+\[
+\overrightarrow{PA}+2020\overrightarrow{PB}+\overrightarrow{PC}+2020\overrightarrow{PD}=\overrightarrow{0}.
+\]
+设 $s,t$ 分别为四边形 $ABCD$ 与 $\triangle PAB$ 的面积，则
+$\dfrac{t}{s}=\underline{\hspace{2.6cm}}$.
+
+
+\begin{tcolorbox}[colback=blue!10,colframe=blue!70!black,title=三角形“四心”结论]
+\begin{enumerate}
+    \item 重心
+    \begin{enumerate}
+        \item 重心$G$满足$\overrightarrow{GA} + \overrightarrow{GB} + \overrightarrow{GC} = \boldsymbol{0}$；
+        \item 对平面内任意一点$P$，有$3\overrightarrow{PG} = \overrightarrow{PA} + \overrightarrow{PB} + \overrightarrow{PC}$（$G$为$\triangle ABC$的重心）。
+    \end{enumerate}
+    \item 外心
+    \begin{enumerate}
+        \item 外心$O$满足$\sin 2A \cdot \overrightarrow{OA} + \sin 2B \cdot \overrightarrow{OB} + \sin 2C \cdot \overrightarrow{OC} = \boldsymbol{0}$；
+        \item $O$为$\triangle ABC$外心的充要条件是$|\overrightarrow{OA}| = |\overrightarrow{OB}| = |\overrightarrow{OC}|$（点$O$到三个顶点的距离相等）；
+        \item $O$为$\triangle ABC$外心的充要条件是$(\overrightarrow{OA} + \overrightarrow{OB}) \cdot \overrightarrow{AB} = (\overrightarrow{OB} + \overrightarrow{OC}) \cdot \overrightarrow{BC} = (\overrightarrow{OC} + \overrightarrow{OA}) \cdot \overrightarrow{CA} = 0$。
+    \end{enumerate}
+    \item 内心
+    \begin{enumerate}
+        \item 内心$I$满足$\sin A \cdot \overrightarrow{IA} + \sin B \cdot \overrightarrow{IB} + \sin C \cdot \overrightarrow{IC} = \boldsymbol{0}$；
+        \item 向量$\lambda \left( \frac{\overrightarrow{AB}}{|\overrightarrow{AB}|} + \frac{\overrightarrow{AC}}{|\overrightarrow{AC}|} \right) (\lambda \neq 0)$所在直线过$\triangle ABC$的内心（在$\angle BAC$的平分线所在的直线上）；
+        \item 对平面内任意一点$P$，$I$为$\triangle ABC$内心的充要条件是$\overrightarrow{PI} = \frac{a\overrightarrow{PA} + b\overrightarrow{PB} + c\overrightarrow{PC}}{a + b + c}$，其中$a,b,c$是$\triangle ABC$的三内角$A,B,C$所对边的边长。
+    \end{enumerate}
+    \item 垂心
+    \begin{enumerate}
+        \item 垂心$H$满足$\tan A \cdot \overrightarrow{HA} + \tan B \cdot \overrightarrow{HB} + \tan C \cdot \overrightarrow{HC} = \boldsymbol{0}$；
+        \item 向量$\lambda \left( \frac{\overrightarrow{AB}}{|\overrightarrow{AB}| \cos B} + \frac{\overrightarrow{AC}}{|\overrightarrow{AC}| \cos C} \right) (\lambda \neq 0)$所在的直线过$\triangle ABC$的垂心（在$BC$边上的高$AD$所在的直线上）；
+        \item $H$为$\triangle ABC$垂心的充要条件是$\overrightarrow{HA} \cdot \overrightarrow{HB} = \overrightarrow{HB} \cdot \overrightarrow{HC} = \overrightarrow{HC} \cdot \overrightarrow{HA}$。
+    \end{enumerate}
+\end{enumerate}
+\end{tcolorbox}
+
+\vspace{1\baselineskip}
+\textcolor{blue}{知识点2.}等和线
+\vspace{1\baselineskip}
+
+如图，$\overrightarrow{OA},\overrightarrow{OB}$ 不共线，则直线 $AB$ 和
+$A_1B_1$（且 $A_1B_1\parallel AB$）都称为基向量
+$\overrightarrow{OA},\overrightarrow{OB}$ 的等和线.
+
+“等和”的含义如下：
+
+\begin{enumerate}[label=\arabic*.]
+    \item $P$ 在直线 $AB$ 上任意位置时，若
+    \[
+    \overrightarrow{OP}=\lambda_1\overrightarrow{OA}+\mu_1\overrightarrow{OB},
+    \]
+    则基向量 $\overrightarrow{OA},\overrightarrow{OB}$ 的系数和恒为
+    \[
+    \lambda_1+\mu_1=1.
+    \]
+
+    \item $Q$ 在直线 $A_1B_1$ 上任意位置时，若
+    \[
+    \overrightarrow{OQ}=\lambda_2\overrightarrow{OA}+\mu_2\overrightarrow{OB},
+    \]
+    则基向量 $\overrightarrow{OA},\overrightarrow{OB}$ 的系数和恒为
+    \[
+    \lambda_2+\mu_2=k.
+    \]
+\end{enumerate}
+
+\begin{center}
+\begin{tikzpicture}[scale=1.0,>=Stealth,line join=round,line cap=round]
+    \coordinate (O) at (0,0);
+    \coordinate (A) at (3.2,0);
+    \coordinate (B) at (1.52,1.83);
+    \coordinate (A1) at (5.0,0);
+    \coordinate (B1) at (2.6,3.1);
+    \coordinate (P) at (2.45,0.822);
+    \coordinate (Q) at (3.95,1.35);
+
+    % 外轮廓与等和线
+    \draw[thick] (O)--(A1);
+    \draw[thick] (O)--(B1);
+    \draw[thick] (B1)--(A1);
+    \draw[thick] (B)--(A);
+
+    % 向量与辅助线
+    \draw[->,thick] (O)--(P);
+    \draw[->,thick] (P)--(Q);
+
+    % 点标记
+    \node[below left] at (O) {$O$};
+    \node[below] at (A) {$A$};
+    \node[left] at (B) {$B$};
+    \node[below right] at (A1) {$A_1$};
+    \node[above] at (B1) {$B_1$};
+    \node[above] at (P) {$P$};
+    \node[right] at (Q) {$Q$};
+\end{tikzpicture}
+\end{center}
+
+\textbf{结论：}
+\begin{enumerate}[label=(\arabic*)]
+    \item 当等和线 $A_1B_1$ 恰为直线 $AB$ 时，$k=1$；
+    \item 当等和线 $A_1B_1$ 在点 $O$ 和直线 $AB$ 之间时，$k\in(0,1)$；
+    \item 当直线 $AB$ 在点 $O$ 和等和线 $A_1B_1$ 之间时，$k\in(1,+\infty)$；
+    \item 当等和线 $A_1B_1$ 过点 $O$ 时，$k=0$；
+    \item 若直线 $AB$ 与等和线 $A_1B_1$ 关于点 $O$ 对称，则 $k=-1$.
+\end{enumerate}
+
+\vspace{2\baselineskip}
+
+\text{例11：}（2021安徽省安庆市模拟）在扇形 $AOB$ 中，$C$ 为弧 $AB$ 上的一个动点，
+$\angle AOB=60^\circ$。若
+$\overrightarrow{OC}=x\overrightarrow{OA}+y\overrightarrow{OB}$，
+则 $x+3y$ 的取值范围是\underline{\hspace{3.2cm}}。
+
+\vspace{2\baselineskip}
+
+\text{例12：}在 $\mathrm{Rt}\triangle ABC$ 中，已知 $|AB|=3,|AC|=4$，
+$P$ 是斜边 $BC$ 上一动点，点 $Q$ 满足 $|PQ|=2$。
+若 $\overrightarrow{AQ}=m\overrightarrow{AB}+n\overrightarrow{AC}$，且点 $Q$ 在边 $BC$ 所在的直线上，
+则 $m+n$ 的值为\underline{\hspace{2.2cm}}；
+$m+n$ 的最大值为\underline{\hspace{2.2cm}}。
+
+\vspace{2\baselineskip}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\newpage
+\subsection{复数的几何意义}
+
+\textcolor{blue}{知识点1.}复数的三角表示式
+\vspace{1\baselineskip}
+
+如图所示，我们可以用刻画向量大小的模 $r$ 和刻画向量方向的角 $\theta$ 来表示复数 $z$.
+一般地，任意一个复数 $z=a+bi$ 都可以表示成
+\[
+z=r(\cos\theta+i\sin\theta),\quad r>0.
+\]
+
+\begin{center}
+\begin{minipage}[t]{0.5\textwidth}
+\vspace{0pt}
+\renewcommand{\arraystretch}{1.8}
+\setlength{\tabcolsep}{8pt}
+\begin{tabular}{|C{2.8cm}|C{8.0cm}|}
+\hline
+\textbf{概念名称} & \textbf{概念说明} \\
+\hline
+模 $r$ & $r$ 是复数 $z$ 的模，$r=\sqrt{a^2+b^2}$ \\
+\hline
+辐角 $\theta$ & $\theta$ 是以 $x$ 轴非负半轴为始边、向量 $\overrightarrow{OZ}$ 所在射线为终边的角，且
+$\cos\theta=\dfrac{a}{r},\ \sin\theta=\dfrac{b}{r}$ \\
+\hline
+三角形式 & $r(\cos\theta+i\sin\theta)$ 叫做复数 $z=a+bi$ 的三角表示式 \\
+\hline
+\end{tabular}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.23\textwidth}
+\vspace{0pt}
+\centering
+\begin{tikzpicture}[scale=0.9,>=Stealth,line join=round,line cap=round]
+    \coordinate (O) at (0,0);
+    \coordinate (X) at (3.2,0);
+    \coordinate (Y) at (0,3.2);
+    \coordinate (Z) at (2.3,2.0);
+
+    \draw[->,thick] (O)--(X) node[right] {$x$};
+    \draw[->,thick] (O)--(Y) node[above] {$y$};
+    \draw[->,thick] (O)--(Z) node[above right] {$Z:a+bi$};
+    \draw[dashed] (Z)--(2.3,0);
+    \draw[dashed] (Z)--(0,2.0);
+
+    \node[below] at (2.3,0) {$a$};
+    \node[left] at (0,2.0) {$b$};
+    \node[below left] at (O) {$O$};
+    \node at (1.1,1.35) {$r$};
+    \node at (0.6,0.28) {$\theta$};
+
+    \draw (0.75,0) arc[start angle=0,end angle=41,radius=0.75];
+\end{tikzpicture}
+
+
+\end{minipage}
+\end{center}
+
+\vspace{0.5\baselineskip}
+
+\begin{enumerate}[label=\arabic*.]
+    \item \textbf{辐角的主值}
+
+    显然，任意一个不为零的复数的辐角有无穷多个值，且这些值相差 $2k\pi$（$k\in\mathbb{Z}$）.
+    我们规定在 $0\le\theta<2\pi$ 范围内的辐角值为辐角的主值，通常记作 $\arg z$.
+
+    例如：
+    \[
+    \arg 1=0,\quad \arg i=\frac{\pi}{2},\quad
+    \arg(-1)=\pi,\quad \arg(-i)=\frac{3\pi}{2}.
+    \]
+
+    \item \textbf{三角形式下的复数相等}
+
+    每个非零复数有唯一的模与辐角主值，因此两个非零复数相等，当且仅当它们的模相等且辐角主值相等.
+\end{enumerate}
+
+\vspace{1\baselineskip}
+\textcolor{blue}{知识点2.}复数乘法运算的三角表示及其几何意义
+\vspace{1\baselineskip}
+
+\begin{enumerate}[label=\arabic*.]
+    \item \textbf{复数乘法运算的三角表示}
+
+    设
+    \[
+    z_1=r_1(\cos\theta_1+i\sin\theta_1),\quad
+    z_2=r_2(\cos\theta_2+i\sin\theta_2),
+    \]
+    则
+    \[
+    z_1z_2=r_1r_2\bigl[\cos(\theta_1+\theta_2)+i\sin(\theta_1+\theta_2)\bigr].
+    \]
+    即：积的模等于模的积，积的辐角等于辐角的和.
+
+    \item \textbf{几何意义}
+
+    两个复数 $z_1,z_2$ 相乘时，可看作把向量 $\overrightarrow{OZ_1}$ 绕点 $O$ 旋转
+    $\theta_2$，再把模变为原来的 $r_2$ 倍，得到向量 $\overrightarrow{OZ}$.
+
+    \begin{center}
+    \begin{tikzpicture}[scale=1.0,>=Stealth,line join=round,line cap=round]
+        \coordinate (O) at (0,0);
+        \coordinate (X) at (3.7,0);
+        \coordinate (Y) at (0,3.6);
+        \coordinate (Z1) at (2.2,0.8);
+        \coordinate (Z2) at (1.5,1.8);
+        \coordinate (Z) at (1.5,4.05);
+
+        \draw[->,thick] (O)--(X) node[right] {$x$};
+        \draw[->,thick] (O)--(Y) node[above] {$y$};
+        \draw[->,thick] (O)--(Z1) node[right] {$Z_1$};
+        \draw[->,thick] (O)--(Z2) node[right] {$Z_2$};
+        \draw[->,thick] (O)--(Z) node[above right] {$Z$};
+
+        \draw (0.75,0) arc[start angle=0,end angle=20,radius=0.75];
+        \draw (1.05,0) arc[start angle=0,end angle=50,radius=1.05];
+        \draw (1.35,0) arc[start angle=0,end angle=70,radius=1.35];
+
+        \node at (0.92,0.2) {$\theta_1$};
+        \node at (1,0.58) {$\theta_2$};
+        \node at (1.6,0.98) {$\theta_1+\theta_2$};
+        \node[below left] at (O) {$O$};
+    \end{tikzpicture}
+
+    \end{center}
+
+    \item \textbf{推广}
+
+    若 $z_k=r_k(\cos\theta_k+i\sin\theta_k)$（$k=1,2,\dots,n$），则
+    \[
+    z_1z_2\cdots z_n=r_1r_2\cdots r_n\left[\cos\left(\sum_{k=1}^{n}\theta_k\right)+i\sin\left(\sum_{k=1}^{n}\theta_k\right)\right].
+    \]
+
+    特别地，当 $z=r(\cos\theta+i\sin\theta)$ 时，
+    \[
+    z^n=r^n(\cos n\theta+i\sin n\theta).
+    \]
+\end{enumerate}
+
+\vspace{1\baselineskip}
+\textcolor{blue}{知识点3.}复数除法运算的三角表示及其几何意义
+\vspace{1\baselineskip}
+
+\begin{enumerate}[label=\arabic*.]
+    \item \textbf{复数除法运算的三角表示}
+
+    设
+    \[
+    z_1=r_1(\cos\theta_1+i\sin\theta_1),\quad
+    z_2=r_2(\cos\theta_2+i\sin\theta_2),\quad z_2\ne0,
+    \]
+    则
+    \[
+    \frac{z_1}{z_2}=\frac{r_1}{r_2}\bigl[\cos(\theta_1-\theta_2)+i\sin(\theta_1-\theta_2)\bigr].
+    \]
+    即：商的模等于模的商，商的辐角等于辐角的差.
+
+    \item \textbf{几何意义}
+
+    两个复数 $z_1,z_2$ 相除时，可看作把向量 $\overrightarrow{OZ_1}$ 绕点 $O$ 旋转
+    $-\theta_2$，再把模变为原来的 $\dfrac{1}{r_2}$ 倍，得到向量 $\overrightarrow{OZ'}$.
+
+    \begin{center}
+    \begin{tikzpicture}[scale=1.0,>=Stealth,line join=round,line cap=round]
+        \coordinate (O) at (0,0);
+        \coordinate (X) at (3.8,0);
+        \coordinate (Y) at (0,3.5);
+        \coordinate (Z2) at (1.3,2.0);
+        \coordinate (Z1) at (2.2,1.0);
+        \coordinate (Zp) at (2.3,-0.6);
+
+        \draw[->,thick] (O)--(X) node[right] {$x$};
+        \draw[->,thick] (O)--(Y) node[above] {$y$};
+        \draw[->,thick] (O)--(Z2) node[above right] {$Z_2$};
+        \draw[->,thick] (O)--(Z1) node[right] {$Z_1$};
+        \draw[->,thick] (O)--(Zp) node[below right] {$Z'$};
+
+        \draw (0.8,0) arc[start angle=0,end angle=25,radius=0.8];
+        \draw (1.1,0) arc[start angle=0,end angle=57,radius=1.1];
+        \draw (1.35,0) arc[start angle=0,end angle=-15,radius=1.35];
+
+        \node at (0.95,0.22) {$\theta_1$};
+        \node at (1.25,0.58) {$\theta_2$};
+        \node at (1.65,-0.15) {$\theta_1-\theta_2$};
+        \node[below left] at (O) {$O$};
+    \end{tikzpicture}
+
+
+    \end{center}
+\end{enumerate}
+
+\vspace{2\baselineskip}
+
+
+
+\newpage
+\subsection{立体几何小题：球的切接问题}
+
+\vspace{1\baselineskip}
+
+\subsection*{常见外接球情形：}
+
+\begin{enumerate}[label=（\arabic*）, itemsep=0.7em, leftmargin=2.2em]
+    \item \textbf{圆柱的外接球}：如图1所示，在圆柱 $OO_1$ 中，$AB$ 为圆柱底面的一条直径，$AC$ 是一条母线，则外接球的球心是线段 $BC$ 的中点。设圆柱的底面半径为 $r$，圆柱的高为 $h$，球的半径为 $R$，则
+    \[
+    (2r)^2+h^2=(2R)^2.
+    \]
+
+    \item \textbf{直棱柱的外接球}：如图2所示，可以先作出直棱柱的外接圆柱 $OO_1$，直棱柱的外接球即该外接圆柱的外接球。设外接圆柱 $OO_1$ 的底面半径为 $r$，直棱柱的高为 $h$，外接球的半径为 $R$，则
+    \[
+    (2r)^2+h^2=(2R)^2.
+    \]
+
+    \item \textbf{直棱锥的外接球}：如图3所示，可先将直棱锥 $A-BCD$ 补成直棱柱，再将其外接圆柱 $OO_1$ 作出。设外接圆柱 $OO_1$ 的底面半径为 $r$，直棱柱的高为 $h$，外接球的半径为 $R$，则
+    \[
+    (2r)^2+h^2=(2R)^2.
+    \]
+
+\begin{figure}[htbp] % [htbp] 是图片浮动位置优先级，优先此处、顶部、底部、单独一页
+    \centering % 图片居中
+    \includegraphics[width=0.7\textwidth]{几何1.png}
+    \caption*{图1\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;图2\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;图3}
+\end{figure}
+
+    \item \textbf{有一个侧面垂直于底面的棱锥外接球}：如图4所示，在三棱锥 $P-ABC$ 中，侧面 $PAC\perp$ 底面 $ABC$，可在平面 $PAC$ 内作 $AS\perp AC$，且交 $\triangle PAC$ 的外接圆于点 $S$，则三棱锥 $P-ABC$ 的外接球与三棱锥 $S-ABC$ 的外接球为同一个球。设 $\triangle PAC$ 的外接圆半径为 $r'$，则
+    \[
+    SA=\sqrt{(2r')^2-AC^2}.
+    \]
+    设 $\triangle ABC$ 的外接圆半径为 $r$，三棱锥外接球半径为 $R$，则
+    \[
+    (2r)^2+SA^2=(2R)^2.
+    \]
+
+    \begin{figure}[htbp] % [htbp] 是图片浮动位置优先级，优先此处、顶部、底部、单独一页
+    \centering % 图片居中
+    \includegraphics[width=0.7\textwidth]{几何2.png}
+    \caption*{图4\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;图5}
+\end{figure}
+
+    \item \textbf{长方体的外接球}：如图5所示，长方体的体对角线为其外接球的直径。设长方体的长、宽、高分别为 $x,y,z$，外接球半径为 $R$，则
+    \[
+    (2R)^2=x^2+y^2+z^2.
+    \]
+
+    \item \textbf{对棱相等的三棱锥外接球}：如图6所示，在三棱锥 $A-BCD$ 中，$AB=CD,\ AC=BD,\ AD=BC$。可作三棱锥 $A-BCD$ 的外接长方体，设长方体的长、宽、高分别为 $x,y,z$，外接球半径为 $R$，则
+    \[
+    AB^2=y^2+z^2,\quad AC^2=x^2+y^2,\quad AD^2=x^2+z^2,
+    \]
+    从而
+    \[
+    (2R)^2=x^2+y^2+z^2=\frac{AB^2+AC^2+AD^2}{2}.
+    \]
+    也就是说，对棱相等的三棱锥外接球直径的平方，等于该三棱锥任意一个顶点出发三条棱平方和的一半。特别地，棱长为 $a$ 的正四面体外接球半径为
+    \[
+    R=\frac{\sqrt6}{4}a.
+    \]
+\begin{figure}[htbp] % [htbp] 是图片浮动位置优先级，优先此处、顶部、底部、单独一页
+    \centering % 图片居中
+    \includegraphics[width=0.7\textwidth]{几何3.png}
+    \caption*{图6\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;图7} 
+\end{figure}
+    \item \textbf{特殊三棱锥的外接球}：如图7所示，在三棱锥 $A-BCD$ 中，$\angle BAC=\angle BDC=90^\circ$，$O$ 为 $BC$ 的中点，则
+    \[
+    OA=OB=OC=OD,
+    \]
+    棱 $BC$ 即为三棱锥外接球的直径，棱 $BC$ 的中点 $O$ 为外接球球心。
+    \item \textbf{一般四面体的外接球}：两步走：(1)先选定一个面，找出这个面的外心，并做经过这个外心且垂直与这个面的直线，整个四面体的外接球球心一定位于此直线上；(2)
+    通过设未知数设出球心在上述直线上的位置，并通过设出的球心到第四个点和到上述平面三点任意一点的距离相等列出等式，求解出四面体球心的具体位置.
+\end{enumerate}
+
+\subsection*{内切球半径：}
+
+对于多面体的内切球，设其球心为 \(O\)，连接多面体各顶点与球心，将多面体分割为若干个棱锥。
+
+设多面体的体积为 \(V\)，多面体的表面积为 \(S\)，多面体各个面的面积分别为
+\(S_1, S_2, S_3, \cdots, S_n\)，内切球的半径为 \(r\)，即球心 \(O\) 到各个面的距离为 \(r\)，则
+\[
+V=\frac{1}{3}rS_1+\frac{1}{3}rS_2+\frac{1}{3}rS_3+\cdots+\frac{1}{3}rS_n
+=\frac{1}{3}r(S_1+S_2+S_3+\cdots+S_n)
+=\frac{1}{3}rS,
+\]
+于是可得
+\[
+r=\frac{3V}{S}.
+\]
+
+\newpage
+
+\begin{center}
+    \subsection*{小节练习}
+\end{center}
+
+\vspace{1\baselineskip}
+
+\text{例1： }（2020\textperiodcentered 和平三模）三棱锥的棱长均为 $4\sqrt{6}$，顶点在同一球面上，则该球的表面积为
+\begin{enumerate}[label=\Alph*. ,itemsep=0.4em,leftmargin=2.5em]
+    \item $36\pi$
+    \item $72\pi$
+    \item $144\pi$
+    \item $288\pi$
+\end{enumerate}
+
+\vspace{2\baselineskip}
+
+\text{例2： }（2021\textperiodcentered 天津一中四月考）球与棱长为 $3\sqrt{2}$ 的正四面体各条棱都相切，则该球的表面积为
+\begin{enumerate}[label=\Alph*. ,itemsep=0.4em,leftmargin=2.5em]
+    \item $6\pi$
+    \item $18\pi$
+    \item $9\pi$
+    \item $10\pi$
+\end{enumerate}
+
+\vspace{2\baselineskip}
+
+\text{例3： }（2019\textperiodcentered 河东二模）三棱锥 $S-ABC$ 中，$SA\perp$ 底面 $ABC$，若 $SA=AB=BC=AC=3$，则该三棱锥外接球的表面积为
+\begin{enumerate}[label=\Alph*. ,itemsep=0.4em,leftmargin=2.5em]
+    \item $18\pi$
+    \item $\dfrac{21\pi}{2}$
+    \item $21\pi$
+    \item $42\pi$
+\end{enumerate}
+
+\vspace{2\baselineskip}
+
+\text{例4： }（2021\textperiodcentered 杨村一中热身）《九章算术》中将四个面都为直角三角形的三棱锥称之为鳖臑。若三棱锥 $P-ABC$ 为鳖臑，$PA\perp$ 平面 $ABC$，$PA=AB=2$，$AC=4$，三棱锥 $P-ABC$ 的四个顶点都在球 $O$ 的球面上，则球 $O$ 的表面积为
+\begin{enumerate}[label=\Alph*. ,itemsep=0.4em,leftmargin=2.5em]
+    \item $12\pi$
+    \item $20\pi$
+    \item $24\pi$
+    \item $32\pi$
+\end{enumerate}
+
+\vspace{2\baselineskip}
+
+\text{例5： }（2021\textperiodcentered 耀华中学模拟）在三棱锥 $A-BCD$ 中，$AB\perp$ 平面 $BCD$，$\triangle BCD$ 是边长为 $3$ 的正三角形，$AB=\sqrt{3}$，则该三棱锥的外接球的表面积为
+\begin{enumerate}[label=\Alph*. ,itemsep=0.4em,leftmargin=2.5em]
+    \item $24\pi$
+    \item $21\pi$
+    \item $15\pi$
+    \item $6\pi$
+\end{enumerate}
+
+\newpage
+\subsection{立体几何小题：难题拔高}
+
+\vspace{1\baselineskip}
+
+\text{例1： }在中国古代数学经典著作《九章算术》中，将图中的多面体 $ABCDEF$ 称为“乌蔑”，其体积计算公式为
+$V=\frac16(2AB+EF)\cdot AD\cdot h,$
+其中 $h$ 是点 $F$ 到平面 $ABCD$ 的距离。若底面 $ABCD$ 是边长为 $4$ 的正方形，$EF=2$ 且 $EF\parallel$ 平面 $ABCD$，$\triangle ADE$ 和 $\triangle BCF$ 是等腰三角形，且 $\angle AED=\angle BFC=90^\circ$，则该乌蔑的体积为
+
+\begin{center}
+\begin{minipage}[t]{0.62\textwidth}
+\vspace{0pt}
+\begin{enumerate}[label=\Alph*. ,itemsep=0.4em,leftmargin=2.5em]
+    \item $\dfrac{20\sqrt2}{3}$
+    \item $\dfrac{20\sqrt3}{3}$
+    \item $10\sqrt3$
+    \item $\dfrac{40}{3}$
+\end{enumerate}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.34\textwidth}
+\vspace{0pt}
+\centering
+\begin{tikzpicture}[scale=0.72,>=Stealth,line join=round,line cap=round]
+    \coordinate (A) at (0,0);
+    \coordinate (B) at (3.6,0);
+    \coordinate (C) at (4.8,1.0);
+    \coordinate (D) at (1.2,1.0);
+    \coordinate (E) at (1.6,2.5);
+    \coordinate (F) at (3.4,2.5);
+
+    \draw[thick] (A)--(B)--(C);
+    \draw[dashed] (C)--(D);
+    \draw[dashed] (D)--(A);
+    \draw[dashed] (D)--(E);
+    \draw[thick] (E)--(F)--(C);
+    \draw[thick] (A)--(E);
+    \draw[thick] (B)--(F);
+
+    \node[below] at (A) {$A$};
+    \node[below] at (B) {$B$};
+    \node[right] at (C) {$C$};
+    \node[below right] at (D) {$D$};
+    \node[above left] at (E) {$E$};
+    \node[above] at (F) {$F$};
+\end{tikzpicture}
+
+例1图
+\end{minipage}
+\end{center}
+
+\vspace{2\baselineskip}
+
+\text{例2： }一个五面体 $ABC-DEF$ 中，已知 $AD\parallel BD\parallel CF$，且两两之间的距离均为 $1$，并且 $AD=1$，$BE=2$，$CF=3$，则该五面体的体积为
+
+\begin{center}
+\begin{minipage}[t]{0.62\textwidth}
+\vspace{0pt}
+\begin{enumerate}[label=\Alph*. ,itemsep=0.4em,leftmargin=2.5em]
+    \item $\dfrac{\sqrt3}{6}$
+    \item $\dfrac{3\sqrt3}{4}+\dfrac12$
+    \item $\dfrac{\sqrt3}{2}$
+    \item $\dfrac{3\sqrt3}{4}-\dfrac12$
+\end{enumerate}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.34\textwidth}
+\vspace{0pt}
+\centering
+\begin{tikzpicture}[scale=0.82,>=Stealth,line join=round,line cap=round]
+    \coordinate (A) at (0,0.6);
+    \coordinate (B) at (1.8,-0.6);
+    \coordinate (C) at (3.2,0.4);
+    \coordinate (D) at (0.2,1.6);
+    \coordinate (E) at (2.2,1.4);
+    \coordinate (F) at (3.8,3.4);
+
+    \draw[thick] (A)--(B);
+    \draw[thick] (C)--(B);
+    \draw[thick] (D)--(E);
+    \draw[thick] (A)--(D);
+    \draw[thick] (B)--(E);
+    \draw[thick] (C)--(F);
+    \draw[thick] (D)--(F);
+    \draw[thick] (E)--(F);
+    \draw[dashed] (A)--(C);
+
+    \node[left] at (A) {$A$};
+    \node[below] at (B) {$B$};
+    \node[right] at (C) {$C$};
+    \node[left] at (D) {$D$};
+    \node[right] at (E) {$E$};
+    \node[above] at (F) {$F$};
+\end{tikzpicture}
+
+例2图
+\end{minipage}
+\end{center}
+
+\vspace{2\baselineskip}
+
+\text{例3： }南水北调工程缓解了北方一些地区水资源短缺问题，其中一部分水蓄入某水库。已知该水库水位为海拔 $148.5\,\text{m}$ 时，对应水面的面积约为 $140.0\,\text{km}^2$；水位为海拔 $157.5\,\text{m}$ 时，对应水面的面积约为 $180\,\text{km}^2$。将该水库在两个水位间的形状看作一个棱台，则该水库水位从海拔 $148.5\,\text{m}$ 上升到 $157.5\,\text{m}$ 时，增加的水量约为（$\sqrt7\approx 2.65$）
+\begin{enumerate}[label=\Alph*. ,itemsep=0.4em,leftmargin=2.5em]
+    \item $1.0\times 10^9\,\text{m}^3$
+    \item $1.2\times 10^9\,\text{m}^3$
+    \item $1.4\times 10^9\,\text{m}^3$
+    \item $1.6\times 10^9\,\text{m}^3$
+\end{enumerate}
+
+\vspace{2\baselineskip}
+
+\text{例4： }甲、乙两个圆锥的母线长相等，侧面展开图的圆心角之和为 $2\pi$，侧面积分别为 $S_1,S_2$，体积分别为 $V_1,V_2$。若 $\dfrac{S_1}{S_2}=2$，则 $\dfrac{V_1}{V_2}=$
+\begin{enumerate}[label=\Alph*. ,itemsep=0.4em,leftmargin=2.5em]
+    \item $\sqrt5$
+    \item $2\sqrt2$
+    \item $\sqrt{10}$
+    \item $\dfrac{5\sqrt{10}}{4}$
+\end{enumerate}
+
+\vspace{2\baselineskip}
+
+\text{例5： }已知圆锥 $PO$ 的底面半径为 $\sqrt3$，$O$ 为底面圆心，$PA,PB$ 为圆锥的母线，$\angle AOB=120^\circ$。若 $\triangle PAB$ 的面积等于 $\dfrac{9\sqrt3}{4}$，则该圆锥的体积为
+\begin{enumerate}[label=\Alph*. ,itemsep=0.4em,leftmargin=2.5em]
+    \item $\pi$
+    \item $\sqrt6\pi$
+    \item $3\pi$
+    \item $3\sqrt6\pi$
+\end{enumerate}
+
+\vspace{2\baselineskip}
+
+\text{例6： }如图，已知长方体 $ABCD-A_1B_1C_1D_1$ 的体积为 $V$，$E$ 是棱 $C_1D_1$ 的中点，平面 $AB_1E$ 将长方体分割成两部分，则体积较小的一部分体积为
+
+\begin{center}
+\begin{minipage}[t]{0.62\textwidth}
+\vspace{0pt}
+\begin{enumerate}[label=\Alph*. ,itemsep=0.4em,leftmargin=2.5em]
+    \item $\dfrac{7}{15}V$
+    \item $\dfrac{7}{17}V$
+    \item $\dfrac{7}{24}V$
+    \item $\dfrac12 V$
+\end{enumerate}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.34\textwidth}
+\vspace{0pt}
+\centering
+\begin{tikzpicture}[scale=0.66,>=Stealth,line join=round,line cap=round]
+    \coordinate (A) at (0,0);
+    \coordinate (B) at (3.4,0);
+    \coordinate (C) at (4.8,1.2);
+    \coordinate (D) at (1.4,1.2);
+    \coordinate (A1) at (0,2.0);
+    \coordinate (B1) at (3.4,2.0);
+    \coordinate (C1) at (4.8,3.2);
+    \coordinate (D1) at (1.4,3.2);
+    \coordinate (E) at ($(C1)!0.5!(D1)$);
+
+    \draw[thick] (A)--(B);
+    \draw[thick] (C)--(B);
+    \draw[dashed] (D)--(A);
+    \draw[dashed] (D)--(C);
+    \draw[thick] (A1)--(B1)--(C1)--(D1)--cycle;
+    \draw[thick] (A)--(A1);
+    \draw[thick] (B)--(B1);
+    \draw[thick] (C)--(C1);
+    \draw[dashed] (D)--(D1);
+    \draw[thick] (A)--(B1)--(E)--cycle;
+
+    \node[below left] at (A) {$A$};
+    \node[below] at (B) {$B$};
+    \node[right] at (C) {$C$};
+    \node[left] at (D) {$D$};
+    \node[left] at (A1) {$A_1$};
+    \node[right] at (B1) {$B_1$};
+    \node[right] at (C1) {$C_1$};
+    \node[left] at (D1) {$D_1$};
+    \node[above] at (E) {$E$};
+\end{tikzpicture}
+
+例6图
+\end{minipage}
+\end{center}
+
+\vspace{2\baselineskip}
+
+\text{例7： }已知球 $O$ 的半径为 $1$，四棱锥的顶点为 $O$，底面的四个顶点均在球 $O$ 的球面上，则当该四棱锥的体积最大时，其高为
+\begin{enumerate}[label=\Alph*. ,itemsep=0.4em,leftmargin=2.5em]
+    \item $\dfrac13$
+    \item $\dfrac12$
+    \item $\dfrac{\sqrt3}{3}$
+    \item $\dfrac{\sqrt2}{2}$
+\end{enumerate}
+
+\vspace{2\baselineskip}
+
+\text{例8： }已知正四棱锥的侧棱长为 $l$，其各顶点都在同一球面上。若该球的体积为 $36\pi$，且 $3\le l\le 3\sqrt3$，则该正四棱锥体积的取值范围是
+\begin{enumerate}[label=\Alph*. ,itemsep=0.4em,leftmargin=2.5em]
+    \item $\left[18,\dfrac{81}{4}\right]$
+    \item $\left[\dfrac{27}{4},\dfrac{81}{4}\right]$
+    \item $\left[\dfrac{27}{4},\dfrac{64}{3}\right]$
+    \item $\left[18,27\right]$
+\end{enumerate}
+
+\vspace{2\baselineskip}
+
+\text{例9： }将两个正四面体进行拼接，得到如图所示的粽子形状六面体，其中点 $G$ 在线段 $CD$（含端点）上运动。若此六面体的体积为 $\dfrac{16}{3}$，则下列说法正确的是
+
+\begin{center}
+\begin{minipage}[t]{0.62\textwidth}
+\vspace{0pt}
+\begin{enumerate}[label=\Alph*. ,itemsep=0.4em,leftmargin=2.5em]
+    \item $EF=2$
+    \item $EF=4$
+    \item $EG+FG$ 的最小值为 $3\sqrt2$
+    \item $EG+FG$ 的最小值为 $2\sqrt6$
+\end{enumerate}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.34\textwidth}
+\vspace{0pt}
+\centering
+\begin{tikzpicture}[scale=0.72,>=Stealth,line join=round,line cap=round]
+    \coordinate (E) at (-2.1,0);
+    \coordinate (F) at (2.1,0);
+    \coordinate (T) at (0,1.95);
+    \coordinate (D) at (0,-2.35);
+    \coordinate (C) at (0.55,-0.6);
+    \coordinate (G) at ($(C)!0.4!(D)$);
+
+    % Outer edges
+    \draw[thick] (E)--(T)--(F);
+    \draw[thick] (E)--(D)--(F);
+
+    % Hidden top connection
+    \draw[dashed] (E)--(F);
+
+    % Inner edges
+    \draw[thick] (T)--(C);
+    \draw[thick] (E)--(C);
+    \draw[thick] (F)--(C);
+    \draw[thick] (C)--(G)--(D);
+    \draw[thick] (E)--(G);
+    \draw[thick] (F)--(G);
+
+    \node[left] at (E) {$E$};
+    \node[right] at (F) {$F$};
+    \node[above right] at (C) {$C$};
+    \node[below left] at (G) {$G$};
+    \node[below] at (D) {$D$};
+\end{tikzpicture}
+
+例9图
+\end{minipage}
+\end{center}
+
+\vspace{2\baselineskip}
+
+\text{例10： }如图，在正方体 $ABCD-A_1B_1C_1D_1$ 中，$AB=2$，$M,N$ 分别为 $A_1D_1,B_1C_1$ 的中点，$E,F$ 分别为棱 $AB,CD$ 上的动点，则三棱锥 $M-NEF$ 的体积
+
+\begin{center}
+\begin{minipage}[t]{0.62\textwidth}
+\vspace{0pt}
+\begin{enumerate}[label=\Alph*. ,itemsep=0.4em,leftmargin=2.5em]
+    \item 不确定，与 $E,F$ 的位置有关
+    \item 为定值 $\dfrac{4}{3}$
+    \item 存在最小值，最小值为 $\dfrac{2}{3}$
+    \item 存在最大值，最大值为 $\dfrac{8}{3}$
+\end{enumerate}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.34\textwidth}
+\vspace{0pt}
+\centering
+\begin{tikzpicture}[scale=0.62,>=Stealth,line join=round,line cap=round]
+    \coordinate (A) at (0,0);
+    \coordinate (B) at (3.2,0);
+    \coordinate (C) at (4.4,1.2);
+    \coordinate (D) at (1.2,1.2);
+    \coordinate (A1) at (0,3.0);
+    \coordinate (B1) at (3.2,3.0);
+    \coordinate (C1) at (4.4,4.2);
+    \coordinate (D1) at (1.2,4.2);
+    \coordinate (M) at ($(A1)!0.5!(D1)$);
+    \coordinate (N) at ($(B1)!0.5!(C1)$);
+    \coordinate (E) at ($(A)!0.5!(B)$);
+    \coordinate (F) at ($(C)!0.2!(D)$);
+
+    \draw[thick] (A)--(B)--(C)--(D)--cycle;
+    \draw[thick] (A1)--(B1)--(C1)--(D1)--cycle;
+    \draw[thick] (A)--(A1);
+    \draw[thick] (B)--(B1);
+    \draw[thick] (C)--(C1);
+    \draw[dashed] (D)--(D1);
+    \draw[thick] (M)--(N);
+    \draw[dashed] (N)--(F);
+    \draw[dashed] (M)--(F);
+    \draw[dashed] (E)--(F);
+    \draw[dashed] (E)--(M);
+    \draw[dashed] (E)--(N);
+
+    \node[below left] at (A) {$A$};
+    \node[below] at (B) {$B$};
+    \node[right] at (C) {$C$};
+    \node[left] at (D) {$D$};
+    \node[left] at (A1) {$A_1$};
+    \node[right] at (B1) {$B_1$};
+    \node[right] at (C1) {$C_1$};
+    \node[left] at (D1) {$D_1$};
+    \node[left] at (M) {$M$};
+    \node[right] at (N) {$N$};
+    \node[below] at (E) {$E$};
+    \node[right] at (F) {$F$};
+\end{tikzpicture}
+
+例10图
+\end{minipage}
+\end{center}
+
+
+
+
+
+
+
+
+
+\newpage
+\subsection{立体几何大题专练}
+
+\vspace{1\baselineskip}
+
+\text{例1： }（2019和平一模）如图，四棱锥 $P-ABCD$ 的底面 $ABCD$ 是菱形，$PO\perp$ 底面 $ABCD$，$O,E$ 分别是 $AD,AB$ 的中点，$AB=6$，$AP=5$，$\angle BAD=60^\circ$.
+
+\begin{enumerate}[label=（\Roman*）, itemsep=0.5em, leftmargin=2.5em]
+    \item 证明：$AC\perp PE$；
+    \item 求直线 $PB$ 与平面 $POE$ 所成角的正弦值；
+    \item 在 $DC$ 边上是否存在点 $F$，使 $BF$ 与 $PA$ 所成角的余弦值为 $\dfrac{3\sqrt3}{10}$？若存在，确定点 $F$ 的位置；若不存在，说明理由.
+\end{enumerate}
+
+\begin{center}
+\begin{tikzpicture}[scale=1.0,>=Stealth,line join=round,line cap=round]
+    \coordinate (A) at (-0.6,0);
+    \coordinate (B) at (2.4,0);
+    \coordinate (D) at (1.2,1.2);
+    \coordinate (C) at (4.2,1.2);
+    \coordinate (O) at ($(A)!0.5!(D)$);
+    \coordinate (E) at ($(A)!0.5!(B)$);
+    \coordinate (P) at (0.3,3.0);
+
+    \draw[thick] (A)--(B);
+    \draw[thick] (C)--(B);
+    \draw[dashed] (A)--(D);
+    \draw[dashed] (C)--(D);
+    \draw[thick] (A)--(P)--(B);
+    \draw[thick] (P)--(C);
+    \draw[dashed] (P)--(D);
+    \draw[dashed] (A)--(C);
+    \draw[dashed] (O)--(P);
+    \draw[thick] (P)--(E);
+    \draw[dashed] (O)--(E);
+
+    \node[left] at (A) {$A$};
+    \node[below] at (B) {$B$};
+    \node[right] at (C) {$C$};
+    \node[below] at (D) {$D$};
+    \node[left] at (O) {$O$};
+    \node[below] at (E) {$E$};
+    \node[above] at (P) {$P$};
+\end{tikzpicture}
+\end{center}
+
+\newpage
+
+\text{例2： }如图，在四棱锥 $P-ABCD$ 中，$CD\perp$ 平面 $PAD$，$AB\parallel CD$，$CD=2AB=2PD=2AD=4$，$AP=2\sqrt2$，点 $E$ 是棱 $PC$ 上靠近 $P$ 端的三等分点，点 $F$ 是棱 $PA$ 上一点.
+
+\begin{enumerate}[label=（\Roman*）, itemsep=0.5em, leftmargin=2.5em]
+    \item 证明：$PA\parallel$ 平面 $BDE$；
+    \item 求点 $F$ 到平面 $BDE$ 的距离；
+    \item 求平面 $BDE$ 与平面 $PBC$ 夹角的余弦值.
+\end{enumerate}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.95,>=Stealth,line join=round,line cap=round]
+    \coordinate (A) at (0,0);
+    \coordinate (B) at (2.4,0);
+    \coordinate (D) at (1.0,1.2);
+    \coordinate (C) at (4.1,1.2);
+    \coordinate (P) at (1.0,3.2);
+    \coordinate (E) at ($(P)!0.33!(C)$);
+    \coordinate (F) at ($(P)!0.38!(A)$);
+
+    \draw[thick] (A)--(B);
+    \draw[thick] (C)--(B);
+    \draw[dashed] (A)--(D);
+    \draw[dashed] (C)--(D);
+    \draw[thick] (A)--(P)--(C);
+    \draw[thick] (P)--(B);
+    \draw[dashed] (P)--(D);
+    \draw[dashed] (D)--(B);
+    \draw[thick] (B)--(E);
+    \draw[dashed] (D)--(E);
+    \draw[thick] (F) circle (0.5pt);
+
+    \node[left] at (A) {$A$};
+    \node[below] at (B) {$B$};
+    \node[right] at (C) {$C$};
+    \node[left] at (D) {$D$};
+    \node[above] at (P) {$P$};
+    \node[right] at (E) {$E$};
+    \node[left] at (F) {$F$};
+\end{tikzpicture}
+\end{center}
+
+\newpage
+
+\text{例3： }（2017全国三卷）如图，四面体 $ABCD$ 中，$\triangle ABC$ 是正三角形，$AD=CD$.
+
+\begin{enumerate}[label=（\arabic*）, itemsep=0.5em, leftmargin=2.5em]
+    \item 证明：$AC\perp BD$；
+    \item 已知 $\triangle ACD$ 是直角三角形，$AB=BD$，若 $E$ 为棱 $BD$ 上与 $D$ 不重合的点，且 $AE\perp EC$，求四面体 $ABCE$ 与四面体 $ACDE$ 的体积比.
+\end{enumerate}
+
+\begin{center}
+\begin{tikzpicture}[scale=1.0,>=Stealth,line join=round,line cap=round]
+    \coordinate (A) at (0,0);
+    \coordinate (B) at (4.2,0);
+    \coordinate (D) at (0.8,2.4);
+    \coordinate (E) at ($(D)!0.5!(B)$);
+    \coordinate (C) at (1.5,1.1);
+
+    \draw[thick] (A)--(D)--(B)--cycle;
+    \draw[thick] (A)--(E);
+    \draw[thick] (E)--(B);
+    \draw[dashed] (A)--(C);
+    \draw[dashed] (D)--(C);
+    \draw[dashed] (C)--(E);
+    \draw[dashed] (C)--(B);
+
+    \node[below left] at (A) {$A$};
+    \node[below right] at (B) {$B$};
+    \node[above] at (D) {$D$};
+    \node[above right] at (E) {$E$};
+    \node[above right] at (C) {$C$};
+\end{tikzpicture}
+\end{center}
+
+\newpage
+
+\text{例4： }如图，四棱锥 $P-ABCD$ 中，$PA\perp$ 底面 $ABCD$，$AD\parallel BC$，$AB=AD=AC=3$，$PA=BC=4$，$M$ 为线段 $AD$ 上一点，且 $AM=2MD$，$N$ 为 $PC$ 的中点.
+
+\begin{enumerate}[label=（\arabic*）, itemsep=0.5em, leftmargin=2.5em]
+    \item 证明：$MN\parallel$ 平面 $PAB$；
+    \item 求直线 $AN$ 与平面 $PMN$ 所成角的正弦值.
+\end{enumerate}
+
+\begin{center}
+\begin{tikzpicture}[scale=1.0,>=Stealth,line join=round,line cap=round]
+    \coordinate (B) at (0,0);
+    \coordinate (C) at (2.6,-0.2);
+    \coordinate (D) at (3.8,0.5);
+    \coordinate (A) at (1.6,0.6);
+    \coordinate (P) at (1.6,3.2);
+    \coordinate (M) at ($(A)!0.67!(D)$);
+    \coordinate (N) at ($(P)!0.5!(C)$);
+
+    \draw[thick] (B)--(C);
+    \draw[thick] (C)--(D);
+    \draw[dashed] (B)--(A);
+    \draw[dashed] (D)--(A);
+
+    \draw[thick] (P)--(B);
+    \draw[thick] (P)--(D);
+    \draw[thick] (P)--(C);
+    \draw[dashed] (P)--(A);
+    \draw[dashed] (A)--(C);
+    \draw[dashed] (P)--(M);
+    \draw[dashed] (N)--(M);
+    \draw[dashed] (A)--(N);
+
+    \node[left] at (B) {$B$};
+    \node[below] at (C) {$C$};
+    \node[right] at (D) {$D$};
+    \node[right] at (M) {$M$};
+    \node[right] at (N) {$N$};
+    \node[below] at (A) {$A$};
+    \node[above] at (P) {$P$};
+\end{tikzpicture}
+\end{center}
+
+\newpage
+
+
+
+
+
+
+
+
+
+\newpage
+
+\section{综合训练}
+
+\vspace{1\baselineskip}
+
+\text{1. }（2021北京市平谷区期中）已知 $i$ 为虚数单位，$a$ 为实数，复数
+$z=a+2+(1-2a)i$
+在复平面内对应的点为 $M$，则“$a>\dfrac12$”是“点 $M$ 在第四象限”的
+\begin{enumerate}[label=\Alph*. ,itemsep=0.4em,leftmargin=2.5em]
+    \item 充分而不必要条件
+    \item 必要而不充分条件
+    \item 充要条件
+    \item 既不充分也不必要条件
+\end{enumerate}
+
+\vspace{1\baselineskip}
+
+\text{2. }已知向量 $\boldsymbol{a}=(1,2)$，$\boldsymbol{b}=(-2,3)$，$\boldsymbol{c}=(4,5)$，若 $(\boldsymbol{a}+\lambda\boldsymbol{b})\perp \boldsymbol{c}$，则 $\lambda=$
+\begin{enumerate}[label=\Alph*. ,itemsep=0.4em,leftmargin=2.5em]
+    \item $-\dfrac{1}{2}$
+    \item $\dfrac{1}{2}$
+    \item $-2$
+    \item $2$
+\end{enumerate}
+
+\vspace{1\baselineskip}
+
+\text{3. }已知 $O$ 为坐标原点，向量
+$\overrightarrow{OA}=(3\sin\alpha,\cos\alpha),\quad
+\overrightarrow{OB}=(2\sin\alpha,5\sin\alpha-4\cos\alpha),\quad
+\alpha\in\left(\frac{3\pi}{2},2\pi\right)$
+且 $\overrightarrow{OA}\perp\overrightarrow{OB}$，则 $\tan\alpha$ 的值为
+\begin{enumerate}[label=\Alph*. ,itemsep=0.4em,leftmargin=2.5em]
+    \item $-\dfrac{4}{3}$
+    \item $-\dfrac{4}{5}$
+    \item $\dfrac{4}{5}$
+    \item $\dfrac{3}{4}$
+\end{enumerate}
+
+\vspace{1\baselineskip}
+
+\text{4. }已知 $\triangle ABC$ 是边长为 $2$ 的等边三角形，$P$ 为平面 $ABC$ 内一点，则
+$\overrightarrow{PA}\cdot\left(\overrightarrow{PB}+\overrightarrow{PC}\right)$
+的最小值是
+\begin{enumerate}[label=\Alph*. ,itemsep=0.4em,leftmargin=2.5em]
+    \item $-2$
+    \item $-\dfrac{3}{2}$
+    \item $-\dfrac{4}{3}$
+    \item $-1$
+\end{enumerate}
+
+\vspace{1\baselineskip}
+
+\text{5. }（2021天津）两个圆锥的底面是一个球的同一截面，顶点均在球面上，若球的体积为 $\dfrac{32\pi}{3}$，两个圆锥的高之比为 $1:3$，则这两个圆锥的体积之和为
+\begin{enumerate}[label=\Alph*. ,itemsep=0.4em,leftmargin=2.5em]
+    \item $3\pi$
+    \item $4\pi$
+    \item $9\pi$
+    \item $12\pi$
+\end{enumerate}
+
+\vspace{1\baselineskip}
+
+\text{6. }（浙江高考题）设 $\triangle ABC$ 中，$P_0$ 是边 $AB$ 上一定点，满足
+$P_0B=\frac14 AB,$
+且对于边 $AB$ 上任一点 $P$，恒有
+$\overrightarrow{PB}\cdot\overrightarrow{PC}\ge \overrightarrow{P_0B}\cdot\overrightarrow{P_0C},$
+则
+\begin{enumerate}[label=\Alph*. ,itemsep=0.4em,leftmargin=2.5em]
+    \item $\angle ABC=90^\circ$
+    \item $\angle BAC=90^\circ$
+    \item $AB=AC$
+    \item $AC=BC$
+\end{enumerate}
+
+\vspace{1\baselineskip}
+
+\text{7. }（2018全国三卷）设 $A,B,C,D$ 是同一个半径为 $4$ 的球的球面上四点，$\triangle ABC$ 为等边三角形且面积为 $9\sqrt3$，则三棱锥 $D-ABC$ 体积的最大值为
+\begin{enumerate}[label=\Alph*. ,itemsep=0.4em,leftmargin=2.5em]
+    \item $12\sqrt3$
+    \item $18\sqrt3$
+    \item $24\sqrt3$
+    \item $54\sqrt3$
+\end{enumerate}
+
+\vspace{1\baselineskip}
+
+\text{8. }在 $\triangle ABC$ 中，若
+$\left(\overrightarrow{BC}+\overrightarrow{BA}\right)\cdot\overrightarrow{AC}=\left|\overrightarrow{AC}\right|^2,$
+则 $\triangle ABC$ 的形状一定是
+\begin{enumerate}[label=\Alph*. ,itemsep=0.4em,leftmargin=2.5em]
+    \item 等边三角形
+    \item 等腰三角形
+    \item 直角三角形
+    \item 等腰直角三角形
+\end{enumerate}
+
+\vspace{1\baselineskip}
+
+\text{9. }如图，点 $C$ 在以 $AB$ 为直径的圆 $O$ 上，$AB=2$，过 $A$ 作圆 $O$ 经过点 $C$ 的切线的垂线，垂足为 $P$，则
+$\overrightarrow{AC}\cdot\overrightarrow{PB}$
+的最大值为
+
+\begin{center}
+\begin{minipage}[t]{0.34\textwidth}
+\vspace{0pt}
+\begin{enumerate}[label=\Alph*. ,itemsep=0.4em,leftmargin=2.5em]
+    \item $2$
+    \item $1$
+    \item $0$
+    \item $-1$
+\end{enumerate}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.60\textwidth}
+\vspace{0pt}
+\centering
+\begin{tikzpicture}[scale=0.58,>=Stealth,line join=round,line cap=round]
+    \coordinate (A) at (0,0);
+    \coordinate (B) at (4,0);
+    \coordinate (O) at (2,0);
+    \coordinate (C) at (1.7,1.97);
+    \coordinate (P) at (-0.35,1.55);
+
+    \draw[thick] (O) circle (2);
+    \draw[thick] (A)--(B);
+    \draw[thick] (A)--(C)--(B);
+    \draw[thick] (P)--(B);
+    \draw[thick] (P)--(C);
+    \draw[thick] (A)--(P);
+    \draw[thick] (C)--(O);
+
+    \node[left] at (A) {$A$};
+    \node[right] at (B) {$B$};
+    \node[below] at (O) {$O$};
+    \node[above] at (C) {$C$};
+    \node[left] at (P) {$P$};
+\end{tikzpicture}
+\end{minipage}
+\end{center}
+
+\vspace{2\baselineskip}
+
+\text{10. }（2020北京）已知正方形 $ABCD$ 的边长为 $2$，点 $P$ 满足
+$\overrightarrow{AP}=\frac12\left(\overrightarrow{AB}+\overrightarrow{AC}\right),$
+则 $\left|\overrightarrow{PD}\right|=$\underline{\hspace{2.2cm}}，
+$\overrightarrow{PB}\cdot\overrightarrow{PD}=$\underline{\hspace{2.2cm}}.
+
+\vspace{2\baselineskip}
+
+\text{11. }（2020全国二卷改编）设有下列三个命题：
+\[
+\begin{aligned}
+p_1&:\ \text{两两相交且不过同一点的三条直线必在同一平面内；}\\
+p_2&:\ \text{过空间中任意三点有且仅有一个平面；}\\
+p_3&:\ \text{若空间两条直线不相交，则这两条直线平行。}
+\end{aligned}
+\]
+则上述命题中为真命题的是\underline{\hspace{2.6cm}}.
+
+\vspace{2\baselineskip}
+
+\text{12. }已知平行四边形 $ABCD$ 的面积为 $6\sqrt3$，$\angle BAD=\dfrac{2\pi}{3}$，且 $\overrightarrow{BE}=2\overrightarrow{EC}$。若 $F$ 为线段 $DE$ 上的动点，且
+$\overrightarrow{AF}=\lambda\overrightarrow{AB}+\frac56\overrightarrow{AD},$
+则实数 $\lambda$ 的值为\underline{\hspace{2.2cm}}；
+$\left|\overrightarrow{AF}\right|$ 的最小值为\underline{\hspace{2.2cm}}.
+
+\vspace{2\baselineskip}
+
+\text{13. }在 $\triangle ABC$ 中，$BC=1$，$\angle A=60^\circ$，
+$\overrightarrow{AD}=\dfrac12\overrightarrow{AB}$，$\overrightarrow{CE}=\dfrac12\overrightarrow{CD}$。记 $\overrightarrow{AB}=\boldsymbol{a}$，$\overrightarrow{AC}=\boldsymbol{b}$，
+则用 $\boldsymbol{a},\boldsymbol{b}$ 表示 $\overrightarrow{AE}=$\underline{\hspace{2.2cm}}；
+若 $\overrightarrow{BF}=\dfrac13\overrightarrow{BC}$，则 $\overrightarrow{AE}\cdot\overrightarrow{AF}$ 的最大值为\underline{\hspace{2.2cm}}.
+
+\vspace{2\baselineskip}
+
+\text{14. }在 $\triangle ABC$ 中，$D$ 为 $AB$ 中点，$\overrightarrow{CE}=\dfrac13\overrightarrow{CD}$。
+记 $\overrightarrow{AB}=\boldsymbol{a}$，$\overrightarrow{AC}=\boldsymbol{b}$，则用 $\boldsymbol{a},\boldsymbol{b}$ 表示
+$\overrightarrow{AE}=$\underline{\hspace{2.2cm}}；
+若 $\left|\overrightarrow{AE}\right|=5$，且 $\overrightarrow{AE}\perp\overrightarrow{CB}$，则
+$\overrightarrow{AE}\cdot\overrightarrow{CD}=$\underline{\hspace{2.2cm}}.
+
+\vspace{2\baselineskip}
+
+\text{15. }（2019浙江）已知正方形 $ABCD$ 的边长为 $1$。当每个 $\lambda_i$（$i=1,2,3,4,5,6$）取遍 $\pm1$ 时，
+\[
+\left|\lambda_1\overrightarrow{AB}+\lambda_2\overrightarrow{BC}+\lambda_3\overrightarrow{CD}+\lambda_4\overrightarrow{DA}+\lambda_5\overrightarrow{AC}+\lambda_6\overrightarrow{BD}\right|
+\]
+的最小值是\underline{\hspace{2.2cm}}，最大值是\underline{\hspace{2.2cm}}.
+
+\vspace{2\baselineskip}
+
+\text{16. }已知复数
+\[
+z=m^2+5m+6+\left(m^2-2m-15\right)i\quad (m\in\mathbb{R}),
+\]
+当实数 $m$ 取什么值时，复数 $z$ 满足下列条件？
+\begin{enumerate}[label=（\arabic*）, itemsep=0.5em, leftmargin=2.5em]
+    \item $z$ 是实数；
+    \item $z$ 是虚数；
+    \item $z$ 是纯虚数；
+    \item $z$ 在复平面内对应的点在实轴的上方；
+    \item $z$ 在复平面内对应的点在直线 $x+y+7=0$ 上.
+\end{enumerate}
+
+\newpage
+
+\text{17. }（2021全国甲卷）如图，已知直三棱柱 $ABC-A_1B_1C_1$ 中，侧面 $AA_1B_1B$ 为正方形，$AB=BC=2$，$E,F$ 分别为 $AC$ 和 $CC_1$ 的中点，且 $BF\perp A_1B_1$.
+\begin{center}
+\begin{minipage}[t]{0.62\textwidth}
+\vspace{0pt}
+\begin{enumerate}[label=（\arabic*）, itemsep=0.5em, leftmargin=2.5em]
+    \item 求三棱锥 $F-EBC$ 的体积；
+    \item 已知 $D$ 为棱 $A_1B_1$ 上的点，证明：$BF\perp DE$.
+\end{enumerate}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.34\textwidth}
+\vspace{0pt}
+\centering
+\begin{tikzpicture}[scale=0.72,>=Stealth,line join=round,line cap=round]
+    \coordinate (A) at (0,0);
+    \coordinate (B) at (3,0);
+    \coordinate (C) at (1.7,-0.9);
+    \coordinate (A1) at (0,3.0);
+    \coordinate (B1) at (3,3.0);
+    \coordinate (C1) at (1.7,2.1);
+    \coordinate (E) at ($(A)!0.5!(C)$);
+    \coordinate (F) at ($(C)!0.5!(C1)$);
+    \coordinate (D) at ($(A1)!0.8!(B1)$);
+
+    \draw[thick] (A)--(B)--(C)--cycle;
+    \draw[thick] (A1)--(B1)--(C1)--cycle;
+    \draw[thick] (A)--(A1);
+    \draw[thick] (B)--(B1);
+    \draw[thick] (C)--(C1);
+    \draw[thick] (A1)--(C1);
+    \draw[dashed] (A)--(E)--(B);
+    \draw[thick] (B)--(F);
+    \draw[dashed] (D)--(E);
+    \draw[thick] (E)--(F);
+
+
+    \node[left] at (A) {$A$};
+    \node[right] at (B) {$B$};
+    \node[below] at (C) {$C$};
+    \node[left] at (A1) {$A_1$};
+    \node[right] at (B1) {$B_1$};
+    \node[above] at (C1) {$C_1$};
+    \node[below] at (E) {$E$};
+    \node[right] at (F) {$F$};
+    \node[above] at (D) {$D$};
+\end{tikzpicture}
+\end{minipage}
+\end{center}
+
+\vspace{12\baselineskip}
+
+\text{18. }在棱长为 $2$ 的正方体 $ABCD-A_1B_1C_1D_1$ 中（如图所示），连接 $A_1D,A_1B,BD$.
+\begin{center}
+\begin{minipage}[t]{0.62\textwidth}
+\vspace{0pt}
+\begin{enumerate}[label=（\Roman*）, itemsep=0.5em, leftmargin=2.5em]
+    \item 证明：$AC_1\perp$ 平面 $A_1BD$；
+    \item 求平面 $ACD_1$ 与平面 $A_1BD$ 夹角的余弦值；
+    \item 底面正方形 $ABCD$ 的内切圆上是否存在点 $P$，使得 $PB$ 与平面 $A_1BD$ 所成角的正弦值为 $\dfrac{\sqrt3}{3}$？若存在，求 $PD_1$ 长度；若不存在，说明理由.
+\end{enumerate}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.34\textwidth}
+\vspace{0pt}
+\centering
+\begin{tikzpicture}[scale=0.68,>=Stealth,line join=round,line cap=round]
+    \coordinate (A) at (0,0);
+    \coordinate (B) at (2.8,0);
+    \coordinate (C) at (3.8,1.0);
+    \coordinate (D) at (1.0,1.0);
+    \coordinate (A1) at (0,2.5);
+    \coordinate (B1) at (2.8,2.5);
+    \coordinate (C1) at (3.8,3.5);
+    \coordinate (D1) at (1.0,3.5);
+
+    \draw[thick] (A)--(B)--(C);
+    \draw[dashed] (C)--(D)--(A);
+    \draw[thick] (A1)--(B1)--(C1)--(D1)--cycle;
+    \draw[thick] (A)--(A1);
+    \draw[thick] (B)--(B1);
+    \draw[thick] (C)--(C1);
+    \draw[dashed] (D)--(D1);
+    \draw[thick] (A1)--(B);
+    \draw[dashed] (A1)--(D);
+    \draw[dashed] (B)--(D);
+
+    \node[below left] at (A) {$A$};
+    \node[below right] at (B) {$B$};
+    \node[right] at (C) {$C$};
+    \node[left] at (D) {$D$};
+    \node[left] at (A1) {$A_1$};
+    \node[right] at (B1) {$B_1$};
+    \node[right] at (C1) {$C_1$};
+    \node[left] at (D1) {$D_1$};
+\end{tikzpicture}
+\end{minipage}
+\end{center}
+
+\newpage
+
+\text{19. }如图，在四棱锥 $P-ABCD$ 中，底面 $ABCD$ 为直角梯形，$AD\parallel BC$，$CD\perp AD$，$AD=CD=2BC=2$，平面 $PAD\perp$ 平面 $ABCD$，$PA\perp PD$，$PA=PD$.
+\begin{center}
+\begin{minipage}[t]{0.62\textwidth}
+\vspace{0pt}
+\begin{enumerate}[label=（\Roman*）, itemsep=0.5em, leftmargin=2.5em]
+    \item 若 $E$ 是边 $AB$ 的中点，$F$ 是边 $PC$ 的中点，求异面直线 $BC,EF$ 所成角的余弦值；
+    \item 求平面 $PAC$ 和平面 $PAD$ 夹角的余弦值；
+    \item 在棱 $PC$ 上是否存在点 $M$，使得 $BM\perp$ 平面 $PCD$？若存在，求 $\dfrac{PM}{PC}$ 的值；若不存在，说明理由.
+\end{enumerate}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.34\textwidth}
+\vspace{0pt}
+\centering
+\begin{tikzpicture}[scale=0.82,>=Stealth,line join=round,line cap=round]
+    \coordinate (A) at (0.5,-0.25);
+    \coordinate (B) at (4,0.35);
+    \coordinate (C) at (4.7,0.85);
+    \coordinate (D) at (1.9,0.75);
+    \coordinate (P) at (1,2.3);
+
+    \draw[thick] (A)--(B);
+    \draw[thick] (C)--(B);
+    \draw[dashed] (A)--(D);
+    \draw[dashed] (D)--(C);
+    \draw[thick] (A)--(P)--(B);
+    \draw[thick] (P)--(C);
+    \draw[dashed] (P)--(D);
+    \draw[dashed] (D)--(C);
+    \draw[dashed] (A)--(C);
+    \draw[dashed] (P)--(B);
+
+    \node[left] at (A) {$A$};
+    \node[below] at (B) {$B$};
+    \node[right] at (C) {$C$};
+    \node[left] at (D) {$D$};
+    \node[above] at (P) {$P$};
+\end{tikzpicture}
+\end{minipage}
+\end{center}
+
+\vspace{16\baselineskip}
+
+\text{20. }如图，在四棱台 $ABCD-A_1B_1C_1D_1$ 中，上、下底面均为正方形，且侧面是全等的等腰梯形，$AB=2$，$A_1B_1=6$，$E,F$ 分别为线段 $DC,BC$ 的中点，上、下底面中心的连线 $O_1O$ 垂直于上、下底面，且 $O_1O$ 与侧棱所在直线所成的角为 $45^\circ$.
+\begin{center}
+\begin{minipage}[t]{0.62\textwidth}
+\vspace{0pt}
+\begin{enumerate}[label=（\Roman*）, itemsep=0.5em, leftmargin=2.5em]
+    \item 求证：$BD_1\parallel$ 平面 $C_1EF$；
+    \item 求点 $A_1$ 到平面 $C_1EF$ 的距离；
+    \item 边 $BC$ 上是否存在点 $M$，使得直线 $A_1M$ 与平面 $C_1EF$ 所成角的正弦值为 $\dfrac{2\sqrt2}{5}$？若存在，求出线段 $BM$ 的长；若不存在，请说明理由.
+\end{enumerate}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.34\textwidth}
+\vspace{0pt}
+\centering
+\begin{tikzpicture}[scale=0.68,>=Stealth,line join=round,line cap=round]
+    \coordinate (A) at (0,0);
+    \coordinate (B) at (3.8,0);
+    \coordinate (C) at (4.9,0.95);
+    \coordinate (D) at (1.1,0.95);
+    \coordinate (A1) at (0.9,2.15);
+    \coordinate (B1) at (3.2,2.15);
+    \coordinate (C1) at (4.3,3.0);
+    \coordinate (D1) at (2.0,3.0);
+    \coordinate (E) at ($(D)!0.5!(C)$);
+    \coordinate (F) at ($(B)!0.5!(C)$);
+    \coordinate (O) at ($(A)!0.5!(C)$);
+    \coordinate (O1) at ($(A1)!0.5!(C1)$);
+
+    \draw[thick] (A)--(B);
+    \draw[thick] (C)--(B);
+    \draw[dashed] (A)--(D);
+    \draw[dashed] (D)--(C);
+    \draw[thick] (A1)--(B1)--(C1)--(D1)--cycle;
+    \draw[thick] (A)--(A1);
+    \draw[thick] (B)--(B1);
+    \draw[thick] (C)--(C1);
+    \draw[dashed] (D)--(D1);
+    \draw[dashed] (D1)--(B);
+    \draw[thick] (C1)--(F);
+    \draw[dashed] (C1)--(E);
+    \draw[dashed] (O)--(O1);
+    \draw[dashed] (E)--(F);
+
+    \node[below left] at (A) {$A$};
+    \node[below] at (B) {$B$};
+    \node[right] at (C) {$C$};
+    \node[left] at (D) {$D$};
+    \node[left] at (A1) {$A_1$};
+    \node[right] at (B1) {$B_1$};
+    \node[right] at (C1) {$C_1$};
+    \node[left] at (D1) {$D_1$};
+    \node[below] at (E) {$E$};
+    \node[below right] at (F) {$F$};
+    \node[below] at (O) {$O$};
+    \node[above] at (O1) {$O_1$};
+\end{tikzpicture}
+\end{minipage}
+\end{center}
+
+
+
+
+\end{document}

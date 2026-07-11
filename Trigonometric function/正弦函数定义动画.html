@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>正弦函数定义示意动画</title>
+<style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+        background: #ffffff;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        min-height: 100vh;
+        font-family: 'SimSun', 'Songti SC', 'Noto Serif CJK SC', serif;
+        color: #333;
+        overflow-x: hidden;
+    }
+    h1 {
+        margin: 16px 0 4px;
+        font-size: 1.6rem;
+        color: #2c3e50;
+        font-weight: normal;
+    }
+    .subtitle {
+        font-size: 0.9rem;
+        color: #666;
+        margin-bottom: 10px;
+    }
+    canvas {
+        display: block;
+        border-radius: 8px;
+        box-shadow: 0 0 40px rgba(0,0,0,0.08);
+    }
+    .controls {
+        margin: 14px 0 20px;
+        display: flex;
+        gap: 16px;
+        align-items: center;
+    }
+    button {
+        padding: 8px 20px;
+        border: 1px solid #ccc;
+        border-radius: 6px;
+        background: #f0f0f0;
+        color: #333;
+        cursor: pointer;
+        font-size: 0.9rem;
+        transition: all 0.2s;
+    }
+    button:hover { background: #e0e0e0; border-color: #999; }
+    button.active { background: #d4e6f1; border-color: #3498db; color: #2c3e50; }
+    input[type="range"] {
+        width: 120px;
+        accent-color: #3498db;
+    }
+    label { font-size: 0.85rem; color: #555; }
+    .legend {
+        display: flex;
+        gap: 24px;
+        font-size: 0.8rem;
+        color: #555;
+        margin-bottom: 4px;
+    }
+    .legend span { display: flex; align-items: center; gap: 6px; }
+    .legend .dot {
+        width: 10px; height: 10px;
+        border-radius: 50%; display: inline-block;
+    }
+    .legend .dot.red { background: #e74c3c; box-shadow: 0 0 6px rgba(231,76,60,0.4); }
+    .legend .dot.cyan { background: #2980b9; box-shadow: 0 0 6px rgba(41,128,185,0.4); }
+</style>
+</head>
+<body>
+
+<h1>正弦函数的定义</h1>
+<div class="subtitle">y = sin θ —— 单位圆上点的纵坐标随角度 θ 的变化</div>
+
+<div class="legend">
+    <span><span class="dot red"></span> 点 P 的纵坐标 y = sin θ</span>
+    <span><span class="dot cyan"></span> 正弦曲线 y = sin θ</span>
+</div>
+
+<canvas id="canvas"></canvas>
+
+<div class="controls">
+    <button id="btnPlay" class="active">▶ 播放</button>
+    <button id="btnPause">⏸ 暂停</button>
+    <button id="btnReset">↺ 重置</button>
+    <label>速度:</label>
+    <input type="range" id="speedSlider" min="0.2" max="3" step="0.1" value="1">
+    <span id="speedLabel">×1.0</span>
+</div>
+
+<script>
+const canvas = document.getElementById('canvas');
+const ctx = canvas.getContext('2d');
+
+// Responsive sizing
+const W = Math.min(window.innerWidth - 40, 1100);
+const H = Math.round(W * 0.50);
+canvas.width = W;
+canvas.height = H;
+
+const PI = Math.PI;
+const TWO_PI = 2 * PI;
+
+// Layout parameters
+const marginLeft = 110;
+const marginRight = 90;
+const marginTop = 50;
+const marginBottom = 50;
+
+const circleCx = marginLeft + 130;
+const circleCy = marginTop + 130;
+const circleR = 120;
+
+const sineOriginX = circleCx + circleR + 80;
+const sineWidth = W - sineOriginX - marginRight;
+const sineHeight = 2 * circleR;
+const sineCy = circleCy;
+
+// State
+let angle = 0;          // current angle in radians
+let speed = 0.02;
+let playing = true;
+let trail = [];         // stores (angle, y) for sine curve trail
+const trailMaxLen = Math.floor(sineWidth / 2);
+
+// Buttons
+document.getElementById('btnPlay').addEventListener('click', () => { playing = true; });
+document.getElementById('btnPause').addEventListener('click', () => { playing = false; });
+document.getElementById('btnReset').addEventListener('click', () => { angle = 0; trail = []; });
+document.getElementById('speedSlider').addEventListener('input', (e) => {
+    speed = parseFloat(e.target.value) * 0.02;
+    document.getElementById('speedLabel').textContent = '×' + parseFloat(e.target.value).toFixed(1);
+});
+
+function drawGrid() {
+    ctx.strokeStyle = '#e8e8e8';
+    ctx.lineWidth = 1;
+    // Horizontal grid lines
+    for (let y = circleCy - circleR; y <= circleCy + circleR; y += circleR / 2) {
+        ctx.beginPath();
+        ctx.moveTo(marginLeft, y);
+        ctx.lineTo(W - marginRight, y);
+        ctx.stroke();
+    }
+    // Vertical grid at sine origin
+    ctx.beginPath();
+    ctx.moveTo(sineOriginX, circleCy - circleR);
+    ctx.lineTo(sineOriginX, circleCy + circleR);
+    ctx.stroke();
+}
+
+function drawAxes() {
+    ctx.strokeStyle = '#888';
+    ctx.lineWidth = 1.2;
+    ctx.fillStyle = '#555';
+    ctx.font = '13px "SimSun","Songti SC",serif';
+
+    // Circle axes
+    const left = circleCx - circleR - 15;
+    const right = circleCx + circleR + 15;
+    const top = circleCy - circleR - 15;
+    const bottom = circleCy + circleR + 15;
+
+    ctx.beginPath();
+    ctx.moveTo(left, circleCy);
+    ctx.lineTo(right, circleCy);
+    ctx.stroke();
+    ctx.fillText('x', right + 2, circleCy + 5);
+
+    ctx.beginPath();
+    ctx.moveTo(circleCx, top);
+    ctx.lineTo(circleCx, bottom);
+    ctx.stroke();
+    ctx.fillText('y', circleCx + 5, top - 2);
+
+    // Tick marks on circle axes
+    ctx.fillStyle = '#666';
+    ctx.font = '11px "SimSun","Songti SC",serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('1', circleCx + circleR + 12, circleCy + 4);
+    ctx.fillText('−1', circleCx - circleR - 12, circleCy + 4);
+    ctx.fillText('1', circleCx + 4, circleCy - circleR - 8);
+    ctx.fillText('−1', circleCx + 6, circleCy + circleR + 16);
+
+    // Sine curve axes
+    ctx.beginPath();
+    ctx.moveTo(sineOriginX, sineCy);
+    ctx.lineTo(sineOriginX + sineWidth + 10, sineCy);
+    ctx.stroke();
+    ctx.fillText('θ', sineOriginX + sineWidth + 16, sineCy + 5);
+
+    ctx.beginPath();
+    ctx.moveTo(sineOriginX, sineCy - sineHeight / 2);
+    ctx.lineTo(sineOriginX, sineCy + sineHeight / 2);
+    ctx.stroke();
+    ctx.fillText('y', sineOriginX + 5, sineCy - sineHeight / 2 - 8);
+
+    // Sine y-axis ticks
+    ctx.textAlign = 'right';
+    ctx.fillText('1', sineOriginX - 6, sineCy - circleR + 4);
+    ctx.fillText('−1', sineOriginX - 6, sineCy + circleR + 4);
+
+    // Sine x-axis ticks (π marks)
+    ctx.textAlign = 'center';
+    const xPerRad = sineWidth / (TWO_PI + 1);
+    ctx.fillText('π', sineOriginX + xPerRad * PI, sineCy + 18);
+    ctx.fillText('2π', sineOriginX + xPerRad * TWO_PI, sineCy + 18);
+}
+
+function drawCircle() {
+    // Unit circle
+    ctx.strokeStyle = '#999';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.arc(circleCx, circleCy, circleR, 0, TWO_PI);
+    ctx.stroke();
+
+    // Center dot
+    ctx.fillStyle = '#333';
+    ctx.beginPath();
+    ctx.arc(circleCx, circleCy, 4, 0, TWO_PI);
+    ctx.fill();
+    ctx.fillStyle = '#666';
+    ctx.font = '13px "SimSun","Songti SC",serif';
+    ctx.fillText('O', circleCx - 14, circleCy + 18);
+}
+
+function drawPointAndProjections() {
+    const px = circleCx + circleR * Math.cos(angle);
+    const py = circleCy - circleR * Math.sin(angle);
+
+    // Radius line to point
+    ctx.strokeStyle = '#e74c3c';
+    ctx.lineWidth = 2.5;
+    ctx.setLineDash([]);
+    ctx.beginPath();
+    ctx.moveTo(circleCx, circleCy);
+    ctx.lineTo(px, py);
+    ctx.stroke();
+
+    // Horizontal projection line (dashed)
+    ctx.strokeStyle = 'rgba(231,76,60,0.35)';
+    ctx.lineWidth = 1.5;
+    ctx.setLineDash([5, 5]);
+    ctx.beginPath();
+    ctx.moveTo(px, py);
+    ctx.lineTo(sineOriginX, py);
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    // Rotating point P
+    const gradient = ctx.createRadialGradient(px, py, 2, px, py, 9);
+    gradient.addColorStop(0, '#f1948a');
+    gradient.addColorStop(1, '#c0392b');
+    ctx.fillStyle = gradient;
+    ctx.beginPath();
+    ctx.arc(px, py, 8, 0, TWO_PI);
+    ctx.fill();
+    ctx.strokeStyle = '#fff';
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+
+    // Label P and coordinates
+    const labelOffsetX = px > circleCx ? 14 : -24;
+    const labelOffsetY = py < circleCy ? -12 : 20;
+    ctx.fillStyle = '#c0392b';
+    ctx.font = 'bold 13px "SimSun","Songti SC",serif';
+    ctx.fillText('P', px + labelOffsetX, py + labelOffsetY);
+    ctx.fillStyle = '#7f8c8d';
+    ctx.font = '11px "SimSun","Songti SC",serif';
+    const cosVal = Math.cos(angle).toFixed(2);
+    const sinVal = Math.sin(angle).toFixed(2);
+    ctx.fillText(`(${cosVal}, ${sinVal})`, px + labelOffsetX, py + labelOffsetY + 16);
+
+    // Y-coordinate marker on sine axis
+    ctx.fillStyle = '#e74c3c';
+    ctx.beginPath();
+    ctx.arc(sineOriginX, py, 5, 0, TWO_PI);
+    ctx.fill();
+
+    return { px, py, sinVal };
+}
+
+function drawSineCurve() {
+    const xPerRad = sineWidth / (TWO_PI + 1);
+
+    // Draw trail (past sine curve)
+    ctx.strokeStyle = 'rgba(41,128,185,0.7)';
+    ctx.lineWidth = 2;
+    ctx.setLineDash([]);
+    ctx.beginPath();
+    let started = false;
+    for (let i = 0; i < trail.length; i++) {
+        const { angle: a, y } = trail[i];
+        const sx = sineOriginX + a * xPerRad;
+        const sy = sineCy - y * circleR;
+        if (!started) { ctx.moveTo(sx, sy); started = true; }
+        else { ctx.lineTo(sx, sy); }
+    }
+    ctx.stroke();
+
+    // Draw remainder of sine curve (future) in dimmed style
+    ctx.strokeStyle = 'rgba(41,128,185,0.18)';
+    ctx.lineWidth = 1;
+    ctx.setLineDash([4, 6]);
+    ctx.beginPath();
+    for (let a = angle; a <= TWO_PI + 0.5; a += 0.05) {
+        const sx = sineOriginX + a * xPerRad;
+        const sy = sineCy - Math.sin(a) * circleR;
+        if (a === angle) ctx.moveTo(sx, sy);
+        else ctx.lineTo(sx, sy);
+    }
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    // Current point on sine curve
+    const sx = sineOriginX + angle * xPerRad;
+    const sy = sineCy - Math.sin(angle) * circleR;
+    const grad = ctx.createRadialGradient(sx, sy, 1, sx, sy, 7);
+    grad.addColorStop(0, '#5dade2');
+    grad.addColorStop(1, '#2471a3');
+    ctx.fillStyle = grad;
+    ctx.beginPath();
+    ctx.arc(sx, sy, 6.5, 0, TWO_PI);
+    ctx.fill();
+    ctx.strokeStyle = '#fff';
+    ctx.lineWidth = 1.2;
+    ctx.stroke();
+}
+
+function drawLabels() {
+    // Section titles
+    ctx.fillStyle = '#555';
+    ctx.font = 'bold 14px "SimSun","Songti SC",serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('单位圆', circleCx, circleCy - circleR - 24);
+    ctx.fillText('正弦曲线 y = sinθ', sineOriginX + sineWidth / 2, sineCy - sineHeight / 2 - 12);
+
+    // Angle arc
+    ctx.strokeStyle = '#e67e22';
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.arc(circleCx, circleCy, 30, 0, -angle, angle > 0);
+    ctx.stroke();
+    ctx.fillStyle = '#e67e22';
+    ctx.font = '12px "SimSun","Songti SC",serif';
+    const labelAngle = angle / 2;
+    const labelR = 42;
+    ctx.fillText('θ', circleCx + labelR * Math.cos(-labelAngle) + 4, circleCy + labelR * Math.sin(-labelAngle) - 4);
+
+    // Current angle value
+    const deg = ((angle % TWO_PI) * 180 / PI).toFixed(0);
+    const rad = (angle % TWO_PI).toFixed(2);
+    ctx.fillStyle = '#e67e22';
+    ctx.font = '12px "SimSun","Songti SC",serif';
+    ctx.textAlign = 'left';
+    ctx.fillText(`θ = ${rad} rad = ${deg}°`, marginLeft, circleCy + circleR + 36);
+    ctx.fillStyle = '#e74c3c';
+    ctx.fillText(`sinθ = ${Math.sin(angle).toFixed(3)}`, marginLeft, circleCy + circleR + 56);
+}
+
+function animate() {
+    ctx.clearRect(0, 0, W, H);
+
+    // Background
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(0, 0, W, H);
+
+    drawGrid();
+    drawAxes();
+    drawCircle();
+    drawSineCurve();
+    const { py, sinVal } = drawPointAndProjections();
+    drawLabels();
+
+    if (playing) {
+        angle += speed;
+        if (angle > TWO_PI + 1) {
+            // Reset trail periodically
+            trail = [];
+            angle = angle % TWO_PI;
+        }
+        // Record trail point
+        if (trail.length === 0 || angle - trail[trail.length - 1].angle > 0.025) {
+            trail.push({ angle: angle, y: Math.sin(angle) });
+            // Keep trail within visible range
+            while (trail.length > 0 && trail[0].angle < angle - TWO_PI - 0.3) {
+                trail.shift();
+            }
+        }
+    }
+
+    requestAnimationFrame(animate);
+}
+
+// Handle resize
+window.addEventListener('resize', () => {
+    const newW = Math.min(window.innerWidth - 40, 1100);
+    const newH = Math.round(newW * 0.50);
+    // Simple approach: reload on significant resize
+    if (Math.abs(newW - W) > 50) {
+        location.reload();
+    }
+});
+
+animate();
+</script>
+</body>
+</html>

@@ -1,0 +1,3193 @@
+\documentclass{article}
+\usepackage{indentfirst}
+\usepackage{multirow}\usepackage{makecell}\usepackage{diagbox}
+\setlength{\parindent}{2em}
+\usepackage{xeCJK}\usepackage{float}
+\usepackage{xcolor}\usepackage{tcolorbox}
+\usepackage{colortbl}
+\usepackage{graphicx}
+\usepackage{subfig}
+\setCJKmainfont{SimSun} 
+\usepackage{tikz}    
+\usetikzlibrary{shapes.geometric,arrows.meta}        % 添加 TikZ 包以支持 tikzpicture 环境
+\usepackage{pgfplots}        % 核心绘图包
+\usepgfplotslibrary{patchplots}
+\pgfplotsset{compat=1.17}
+\usepackage{amsmath}
+\usetikzlibrary{calc}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{geometry}
+\usepackage{tocbibind}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\usepackage{tasks}
+\settasks{label=\Alph*.,label-width=1.8em,item-indent=2.4em,column-sep=1em}
+\geometry{a4paper,margin=2.5cm}
+\usetikzlibrary{angles, quotes}
+\usetikzlibrary{arrows.meta,calc}
+% ------------- 关键设置：调整表格边距 -------------
+\setlength{\tabcolsep}{10pt}    % 列左右内边距（默认6pt，调大到10pt）
+\renewcommand{\arraystretch}{1.8} % 行高倍数（默认1，调大到1.8增加上下间距）
+
+\title{函数与不等式复习学案(天津专用)}
+\author{小白高考数学}
+\date{\today}
+
+\hypersetup{
+    colorlinks=true,    % 链接文字上色（false则加边框）
+    linkcolor=black,     % 目录跳转链接颜色（黑色）
+    urlcolor=blue,      % 网址链接颜色
+    citecolor=green,    % 引用链接颜色
+    bookmarks=true,     % 生成PDF书签（侧边栏）
+    bookmarksnumbered=true, % 书签显示章节号
+    pdfstartview=FitH   % PDF打开时自适应宽度
+}
+
+\renewcommand{\contentsname}{目录}
+\begin{document}
+\maketitle
+
+\vspace{30\baselineskip}
+\begin{center}
+给我五个系数，我将画出一头大象，给我六个系数，大象将会摇动尾巴。
+\end{center}
+\begin{flushright}
+    \rightskip=7em 
+——柯西
+\end{flushright}    
+\newpage
+\tableofcontents % 核心命令：生成目录
+\newpage 
+
+\section{知识要点}
+
+\subsection{集合}
+
+\vspace{1\baselineskip}
+\textcolor{blue}{知识点1.}集合的概念
+\vspace{1\baselineskip}
+
+一般地，我们把研究对象统称为元素，把一些元素组成的总体叫做集合，简称集。通常用大写拉丁字母 $A,B,C,\cdots$ 表示集合，用小写拉丁字母 $a,b,c,\cdots$ 表示集合中的元素。集合中的元素应满足某种共同特征或属性，因此集合具有整体性；而集合中的每一个研究对象都可以单独看作元素，因此元素具有广泛性。
+
+元素与集合之间最基本的关系是“属于”与“不属于”。若元素 $a$ 是集合 $A$ 的元素，记作 $a\in A$，读作“$a$ 属于 $A$”；若元素 $a$ 不是集合 $A$ 的元素，记作 $a\notin A$，读作“$a$ 不属于 $A$”。
+
+集合中的元素具有以下三个基本特性：
+\begin{enumerate}[label=\arabic*.]
+    \item \textbf{确定性}：给定一个集合后，任意一个对象是否属于这个集合是确定的。例如，若集合 $A$ 表示中国各省的省会，则郑州 $\in A$，洛阳 $\notin A$。
+    \item \textbf{互异性}：一个集合中的元素互不相同，重复写出的元素在集合中只算一个。例如，若 $a,b$ 是集合 $A$ 中的两个元素，则 $a\neq b$。
+    \item \textbf{无序性}：集合中的元素没有先后顺序，同样的元素写法顺序不同，表示的仍是同一个集合。例如，由 $1,0$ 构成的集合与由 $0,1$ 构成的集合是同一个集合。
+\end{enumerate}
+
+若两个集合所含的元素完全相同，则称这两个集合相等，记作 $A=B$。因此，判断两个集合是否相等，只需看它们的元素是否完全一致，而与元素的排列顺序无关。
+
+常见数集及其记法如下：非负整数集（或自然数集）记作 $\mathbb{N}$；正整数集记作 $\mathbb{N}^*$ 或 $\mathbb{N}_+$；整数集记作 $\mathbb{Z}$；有理数集记作 $\mathbb{Q}$；实数集记作 $\mathbb{R}$。
+
+集合的表示方法主要有四种。
+\begin{enumerate}[label=\arabic*.]
+    \item \textbf{自然语言法}：用文字叙述集合中元素的共同特征。
+    \item \textbf{列举法}：把集合中的元素一一列出，并用花括号括起来，如 $\{1,2,3\}$。
+    \item \textbf{描述法}：用元素所满足的共同条件表示集合，常写成
+    \[
+        \{x\in A\mid P(x)\}
+    \]
+    其中，$x$ 是代表元素，$A$ 是元素的取值范围，$P(x)$ 是元素所满足的性质。
+    \item \textbf{图示法}：用平面上封闭曲线的内部来表示一个集合。
+\end{enumerate}
+
+
+\begin{center}
+    \subsection*{跟踪训练}
+\end{center}
+
+\begin{enumerate}[label=\arabic*.]
+    \item 设 $a,b\in \mathbb{R}$，若集合 $\{1,a+b,a\}=\left\{0,\dfrac{b}{a},b\right\}$，则
+    \[
+        a^{2023}+b^{2023}=\underline{\qquad\qquad}.
+    \]
+
+    \item 若集合$ A=\{x\in \mathbb{R}\mid ax^2-3x+2=0\}$
+    中只有一个元素，则 $a=$ \underline{\qquad\qquad}。
+
+    A. $\dfrac{9}{2}$ \qquad B. $\dfrac{9}{8}$ \qquad C. $0$ \qquad D. $0$ 或 $\dfrac{9}{8}$
+
+    \item 已知集合
+    \[
+        A=\{x\mid x=m+\sqrt{2}n,\ m,n\in \mathbb{Z}\}.
+    \]
+    \begin{enumerate}[label=(\arabic*)]
+        \item 试分别判断 $x_1=-\sqrt{2}$，$x_2=\dfrac{1}{2-\sqrt{2}}$，$x_3=(1-2\sqrt{2})^2$ 与集合 $A$ 的关系；
+        \item 设 $p,q\in A$，证明 $pq\in A$。
+    \end{enumerate}
+\end{enumerate}
+
+\newpage
+\textcolor{blue}{知识点2.}集合间的基本关系
+\vspace{1\baselineskip}
+
+\textbf{1. Venn 图}
+
+在数学中，我们常用平面上封闭曲线的内部表示集合，这种图称为 Venn 图。借助 Venn 图，可以直观地表示集合之间的包含、相等以及不相等等关系。
+
+\vspace{0.8\baselineskip}
+\textbf{2. 子集、集合相等与真子集}
+
+一般地，对于两个集合 $A,B$，如果集合 $A$ 中任意一个元素都是集合 $B$ 中的元素，就称集合 $A$ 是集合 $B$ 的子集，记作 $A\subseteq B$。如果 $A\subseteq B$ 且 $B\subseteq A$，则称集合 $A$ 与集合 $B$ 相等，记作 $A=B$。如果 $A\subseteq B$，但存在元素 $x\in B$ 且 $x\notin A$，则称集合 $A$ 是集合 $B$ 的真子集，记作 $A\subsetneq B$。
+
+\begin{center}
+\small
+\setlength{\tabcolsep}{6pt}
+\renewcommand{\arraystretch}{1.6}
+\begin{tabular}{|c|p{0.24\textwidth}|p{0.24\textwidth}|p{0.24\textwidth}|}
+\hline
+ & 子集 & 集合相等 & 真子集 \\
+\hline
+概念 & 集合 $A$ 中任意一个元素都是集合 $B$ 中的元素。 & 集合 $A$ 是集合 $B$ 的子集，且集合 $B$ 也是集合 $A$ 的子集。 & 集合 $A$ 是集合 $B$ 的子集，但 $B$ 中至少有一个元素不属于 $A$。 \\
+\hline
+记法 & $A\subseteq B$（或 $B\supseteq A$） & $A=B$ & $A\subsetneq B$（或 $B\supsetneq A$） \\
+\hline
+读法 & $A$ 包含于 $B$（或 $B$ 包含 $A$） & $A$ 等于 $B$ & $A$ 真包含于 $B$（或 $B$ 真包含 $A$） \\
+\hline
+图示 &
+\begin{minipage}[c][2.25cm][c]{\linewidth}
+\centering
+\begin{tikzpicture}[scale=0.75]
+    \draw (0,0) ellipse (1.8 and 1.15);
+    \fill[gray!25] (0,0) ellipse (0.82 and 0.56);
+    \draw (0,0) ellipse (0.82 and 0.56);
+    \node at (0,0) {$A$};
+    \node at (-1.25,0.78) {$B$};
+\end{tikzpicture}
+\end{minipage}
+&
+\begin{minipage}[c][2.25cm][c]{\linewidth}
+\centering
+\begin{tikzpicture}[scale=0.75]
+    \fill[gray!20] (0,0) ellipse (1.25 and 0.82);
+    \draw (0,0) ellipse (1.25 and 0.82);
+    \node at (0,0) {$A=B$};
+\end{tikzpicture}
+\end{minipage}
+&
+\begin{minipage}[c][2.25cm][c]{\linewidth}
+\centering
+\begin{tikzpicture}[scale=0.75]
+    \draw (0,0) ellipse (1.8 and 1.15);
+    \fill[gray!25] (0,0) ellipse (0.82 and 0.56);
+    \draw (0,0) ellipse (0.82 and 0.56);
+    \node at (0,0) {$A$};
+    \node at (-1.25,0.78) {$B$};
+\end{tikzpicture}
+\end{minipage} \\
+\hline
+\end{tabular}
+\end{center}
+
+它们的常用性质如下：
+
+\noindent\textbf{子集的性质}
+\begin{enumerate}[label=(\arabic*)]
+    \item 反身性：任何一个集合都是它本身的子集，即 $A\subseteq A$；
+    \item 传递性：对于集合 $A,B,C$，如果 $A\subseteq B$，且 $B\subseteq C$，那么 $A\subseteq C$。
+\end{enumerate}
+
+\noindent\textbf{集合相等的判定与本质}
+\begin{enumerate}[label=(\arabic*)]
+    \item 判定法：$A=B\Longleftrightarrow A\subseteq B$ 且 $B\subseteq A$；
+    \item 本质：两个集合中的元素完全相同，当且仅当这两个集合相等。
+\end{enumerate}
+
+\noindent\textbf{真子集的性质}
+\begin{enumerate}[label=(\arabic*)]
+    \item 若 $A\subsetneq B$，且 $B\subseteq C$，则 $A\subsetneq C$。
+\end{enumerate}
+
+\vspace{0.8\baselineskip}
+\textbf{3. 空集}
+
+不含任何元素的集合叫做空集，记作 $\varnothing$。空集有以下性质：
+\begin{enumerate}[label=(\arabic*)]
+    \item 空集是任何集合的子集，即对任意集合 $A$，都有 $\varnothing\subseteq A$；
+    \item 空集是任何非空集合的真子集，即当 $A\neq\varnothing$ 时，$\varnothing\subsetneq A$；
+    \item 空集只有一个子集，即它本身。
+\end{enumerate}
+
+需要注意区分 $\varnothing$ 与 $0$、$\{0\}$、$\{\varnothing\}$：
+
+\begin{center}
+\small
+\setlength{\tabcolsep}{6pt}
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{|c|c|c|c|}
+\hline
+ & $\varnothing$ 与 $0$ & $\varnothing$ 与 $\{0\}$ & $\varnothing$ 与 $\{\varnothing\}$ \\
+\hline
+相同点 & 都表示“无” & 都是集合 & 都是集合 \\
+\hline
+不同点 & \makecell[c]{$\varnothing$ 是集合；\\$0$ 是实数} & \makecell[c]{$\varnothing$ 不含任何元素；\\$\{0\}$ 含一个元素 $0$} & \makecell[c]{$\varnothing$ 不含任何元素；\\$\{\varnothing\}$ 含一个元素，该元素是 $\varnothing$} \\
+\hline
+关系 & $0\notin\varnothing$ & $\varnothing\subsetneq\{0\}$ & $\varnothing\subsetneq\{\varnothing\}$，且 $\varnothing\in\{\varnothing\}$ \\
+\hline
+\end{tabular}
+\end{center}
+
+\vspace{0.8\baselineskip}
+\textbf{4. 数轴表示法}
+
+对于由连续实数组成的集合，通常用数轴来表示。若端点值是集合中的元素，则用实心点表示；若端点值不是集合中的元素，则用空心点表示。
+
+例如，集合 $\{x\mid -1<x\leq 5\}$ 与集合 $\{x\mid x\geq 3\}$ 可分别表示如下：
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,scale=0.95]
+    \draw[->] (-2,0) -- (6.2,0) node[right] {$x$};
+    \foreach \x in {-1,0,5}
+        \draw (\x,0.1) -- (\x,-0.1) node[below=4pt] {$\x$};
+    \draw[line width=0.9pt] (-1,0.6) -- (5,0.6);
+    \draw[line width=0.9pt] (-1,0.6) -- (-1,0);
+    \draw[line width=0.9pt] (5,0.6) -- (5,0);
+    \draw[fill=white,line width=0.9pt] (-1,0) circle (2pt);
+    \draw[fill=black] (5,0) circle (2pt);
+    \node at (2,-0.9) {图 1};
+\end{tikzpicture}
+\hspace{2em}
+\begin{tikzpicture}[>=Stealth,scale=0.95]
+    \draw[->] (-0.5,0) -- (6.2,0) node[right] {$x$};
+    \foreach \x in {0,3}
+        \draw (\x,0.1) -- (\x,-0.1) node[below=4pt] {$\x$};
+    \draw[line width=0.9pt] (3,0.6) -- (5.7,0.6);
+    \draw[line width=0.9pt] (3,0.6) -- (3,0);
+    \draw[fill=black] (3,0) circle (2pt);
+    \node at (3,-0.9) {图 2};
+\end{tikzpicture}
+\end{center}
+
+数轴还可以直观表示集合之间的关系。
+
+\begin{enumerate}[label=(\arabic*)]
+    \item 集合 $A=\{x\mid x\leq 3\}$ 与集合 $B=\{x\mid x\leq 5\}$ 的关系是 $A\subseteq B$，用数轴表示如下：
+\end{enumerate}
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,scale=0.95]
+    \draw[->] (-0.5,0) -- (6.4,0) node[right] {$x$};
+    \foreach \x in {0,1,2,3,4,5}
+        \draw (\x,0.1) -- (\x,-0.1) node[below=4pt] {$\x$};
+    \draw[line width=0.9pt] (-0.2,1.0) -- (3,1.0);
+    \draw[line width=0.9pt] (3,1.0) -- (3,0);
+    \draw[fill=black] (3,0) circle (2pt);
+    \node at (2.1,1.28) {$A$};
+    \draw[line width=0.9pt] (-0.2,0.55) -- (5,0.55);
+    \draw[line width=0.9pt] (5,0.55) -- (5,0);
+    \draw[fill=black] (5,0) circle (2pt);
+    \node at (4.1,0.83) {$B$};
+\end{tikzpicture}
+\end{center}
+
+\begin{enumerate}[label=(\arabic*),start=2]
+    \item 集合 $A=\{x\mid x<1\text{ 或 }x>3\}$ 与集合 $B=\{x\mid x\geq 5\}$ 的关系是 $B\subseteq A$，用数轴表示如下：
+\end{enumerate}
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,scale=0.95]
+    \draw[->] (-0.5,0) -- (6.8,0) node[right] {$x$};
+    \foreach \x in {0,1,2,3,4,5}
+        \draw (\x,0.1) -- (\x,-0.1) node[below=4pt] {$\x$};
+    \draw[line width=0.9pt] (-0.2,1.0) -- (1,1.0);
+    \draw[line width=0.9pt] (3,1.0) -- (6.2,1.0);
+    \draw[line width=0.9pt] (1,1.0) -- (1,0);
+    \draw[line width=0.9pt] (3,1.0) -- (3,0);
+    \draw[fill=white,line width=0.9pt] (1,0) circle (2pt);
+    \draw[fill=white,line width=0.9pt] (3,0) circle (2pt);
+    \node at (1.2,1.28) {$A$};
+    \draw[line width=0.9pt] (5,0.55) -- (6.2,0.55);
+    \draw[line width=0.9pt] (5,0.55) -- (5,0);
+    \draw[fill=black] (5,0) circle (2pt);
+    \node at (5.6,0.83) {$B$};
+\end{tikzpicture}
+\end{center}
+
+\begin{center}
+    \subsection*{跟踪训练}
+\end{center}
+
+\noindent\textbf{1.} 设集合
+\[
+A=\left\{x\mid x=\frac{k}{2}+\frac{1}{4},\ k\in\mathbb{Z}\right\},\qquad
+B=\left\{x\mid x=\frac{k}{4}+\frac{1}{2},\ k\in\mathbb{Z}\right\},
+\]
+则它们之间的关系是\underline{\hspace{2.8cm}}。
+
+\begin{tasks}(2)
+    \task $A=B$
+    \task $A\nsubseteq B$
+    \task $B\subseteq A$
+    \task $A$ 与 $B$ 的关系不确定
+\end{tasks}
+
+\vspace{0.8\baselineskip}
+
+\noindent\textbf{2.} （多选题）已知集合 $A=\{1,2,3\}$，$Y=\{x\mid x\subseteq A\}$，则下列结论正确的是\underline{\hspace{2.8cm}}。
+
+\begin{tasks}(2)
+    \task $\{1\}\subseteq Y$
+    \task $A\in Y$
+    \task $\varnothing\nsubseteq Y$
+    \task $\{\varnothing\}\nsubseteq Y$
+\end{tasks}
+
+\vspace{0.8\baselineskip}
+
+\noindent\textbf{3.} 设集合 $A=\{0,-a\}$，$B=\{1,a-2,2a-2\}$，若 $A\subseteq B$，则
+$a=\underline{\hspace{2.8cm}}$。
+
+\begin{tasks}(4)
+    \task $2$
+    \task $1$
+    \task $\dfrac{2}{3}$
+    \task $-1$
+\end{tasks}
+
+\vspace{0.8\baselineskip}
+
+\noindent\textbf{4.} 已知集合 $A=\{x\mid -2\leq x\leq 5\}$，$B=\{x\mid m+1\leq x\leq 2m-1\}$。
+
+\noindent(1) 若 $B\nsubseteq A$，求实数 $m$ 的取值范围；
+
+\vspace{1.2\baselineskip}
+
+\noindent(2) 若 $A\subseteq B$，求实数 $m$ 的取值范围。
+
+\newpage
+
+\vspace{1\baselineskip}
+\textcolor{blue}{知识点3.}集合间的运算
+
+\begin{center}
+\small
+\setlength{\tabcolsep}{6pt}
+\renewcommand{\arraystretch}{1.65}
+\begin{tabular}{|c|p{0.33\textwidth}|p{0.30\textwidth}|p{0.20\textwidth}|}
+\hline
+运算 & 自然语言 & 符号语言 & 图形语言 \\
+\hline
+并集 & \vspace{0pt}一般地，由所有属于集合 $A$ 或属于集合 $B$ 的元素组成的集合，称为 $A$ 与 $B$ 的并集，记作 $A\cup B$（读作“$A$ 并 $B$”）。 &
+\[
+\vspace{0pt}A\cup B=\{x\mid x\in A\ \text{或}\ x\in B\}
+\]
+&
+\begin{minipage}[t][3.2cm][c]{\linewidth}
+\centering
+\begin{tikzpicture}[scale=0.72]
+    \fill[gray!35] (-0.8,0) circle (1.05);
+    \fill[gray!35] (0.8,0) circle (1.05);
+    \draw (-0.8,0) circle (1.05);
+    \draw (0.8,0) circle (1.05);
+    \node at (-1.25,0.25) {$A$};
+    \node at (1.25,0.25) {$B$};
+    \node at (0,-1.35) {$A\cup B$};
+\end{tikzpicture}
+\end{minipage}
+\\
+\hline
+交集 & \vspace{0pt}一般地，由所有既属于集合 $A$ 又属于集合 $B$ 的元素组成的集合，称为 $A$ 与 $B$ 的交集，记作 $A\cap B$（读作“$A$ 交 $B$”）。 &
+\[
+\vspace{0pt}A\cap B=\{x\mid x\in A\ \text{且}\ x\in B\}
+\]
+&
+\begin{minipage}[t][3.2cm][c]{\linewidth}
+\centering
+\begin{tikzpicture}[scale=0.72]
+    \draw (-0.8,0) circle (1.05);
+    \draw (0.8,0) circle (1.05);
+    \begin{scope}
+        \clip (-0.8,0) circle (1.05);
+        \fill[gray!40] (0.8,0) circle (1.05);
+    \end{scope}
+    \node at (-1.25,0.25) {$A$};
+    \node at (1.25,0.25) {$B$};
+    \node at (0,0.0) {$A\cap B$};
+\end{tikzpicture}
+\end{minipage}
+\\
+\hline
+全集与补集 & \vspace{0pt}若一个集合含有某研究问题涉及的所有元素，则称其为全集，记作 $U$。对于 $A\subseteq U$，由 $U$ 中不属于 $A$ 的元素构成的集合称为 $A$ 在 $U$ 中的补集，记作 $\complement_U A$。 &
+\[
+\vspace{0pt}\complement_U A=\{x\mid x\in U,\ x\notin A\}
+\]
+&
+\begin{minipage}[t][3.6cm][c]{\linewidth}
+\centering
+\begin{tikzpicture}[scale=0.72]
+    \fill[gray!35] (-1.9,-1.2) rectangle (1.9,1.2);
+    \fill[white] (0,0) circle (0.85);
+    \draw (-1.9,-1.2) rectangle (1.9,1.2);
+    \draw (0,0) circle (0.85);
+    \node at (0,0) {$A$};
+    \node at (-1.65,0.95) {$U$};
+    \node at (-1.1,-0.82) {$\complement_U A$};
+\end{tikzpicture}
+\end{minipage}
+\\
+\hline
+\end{tabular}
+\end{center}
+
+\vspace{0.6\baselineskip}
+注：上述三种运算中，并集强调“至少满足一个条件”，交集强调“同时满足两个条件”，补集强调“相对于全集的剩余部分”。
+
+\vspace{1.2\baselineskip}
+\noindent\textbf{常见运算性质总结：}
+\begin{enumerate}[label=\arabic*.]
+    \item \textbf{并集的性质}
+    \begin{enumerate}[label=(\arabic*)]
+        \item 交换律：$A\cup B=B\cup A$；
+        \item 幂等律：$A\cup A=A$；
+        \item 与空集：$A\cup\varnothing=A$；
+        \item 结合律：$(A\cup B)\cup C=A\cup(B\cup C)$；
+        \item 包含关系：$A\subseteq (A\cup B),\ B\subseteq (A\cup B)$；
+        \item 等价转化：$A\subseteq B\Longleftrightarrow A\cup B=B$。
+    \end{enumerate}
+
+    \item \textbf{交集的性质}
+    \begin{enumerate}[label=(\arabic*)]
+        \item 交换律：$A\cap B=B\cap A$；
+        \item 幂等律：$A\cap A=A$；
+        \item 与空集：$A\cap\varnothing=\varnothing$；
+        \item 结合律：$(A\cap B)\cap C=A\cap(B\cap C)$；
+        \item 包含关系：$(A\cap B)\subseteq A,\ (A\cap B)\subseteq B$；
+        \item 等价转化：$A\subseteq B\Longleftrightarrow A\cap B=A$；
+        \item 分配律：$(A\cap B)\cup C=(A\cup C)\cap(B\cup C)$，
+        $ (A\cup B)\cap C=(A\cap C)\cup(B\cap C)$。
+    \end{enumerate}
+
+    \item \textbf{全集与补集的性质（相对于全集 $U$）}
+    \begin{enumerate}[label=(\arabic*)]
+        \item 基本恒等式：$\complement_U U=\varnothing,\ \complement_U\varnothing=U,\ \complement_U(\complement_U A)=A$；
+        \item 互补关系：$A\cup\complement_U A=U,\ A\cap\complement_U A=\varnothing$；
+        \item 反向包含：$A\subseteq B\Longleftrightarrow \complement_U A\supseteq \complement_U B$；
+        \item 两个等价转化：
+        $\complement_U A\cap B=\varnothing\Longleftrightarrow B\subseteq A$，
+        $\complement_U B\cap A=\varnothing\Longleftrightarrow A\subseteq B$；
+        \item 补集判等：$A=B\Longleftrightarrow \complement_U A=\complement_U B$。
+    \end{enumerate}
+\end{enumerate}
+
+\begin{tcolorbox}[colback=blue!10,colframe=blue!70!black,title=德摩根定理]
+设全集为 $U$，对任意集合 $A,B\subseteq U$，有
+\[
+\complement_U(A\cup B)=(\complement_U A)\cap(\complement_U B),
+\qquad
+\complement_U(A\cap B)=(\complement_U A)\cup(\complement_U B).
+\]
+推广到有限个集合 $A_1,A_2,\dots,A_n\subseteq U$，有
+\[
+\complement_U\!\left(\bigcup_{i=1}^{n}A_i\right)=\bigcap_{i=1}^{n}(\complement_U A_i),
+\qquad
+\complement_U\!\left(\bigcap_{i=1}^{n}A_i\right)=\bigcup_{i=1}^{n}(\complement_U A_i).
+\]
+\end{tcolorbox}
+\vspace{1.2\baselineskip}
+\begin{tcolorbox}[colback=blue!10,colframe=blue!70!black,title=容斥原理]
+设有限集合 $A_1,A_2,\dots,A_n$，记 $|A|$ 为集合 $A$ 的元素个数。
+
+二维情形：
+\[
+|A\cup B|=|A|+|B|-|A\cap B|.
+\]
+
+三维情形：
+\[
+|A\cup B\cup C|=|A|+|B|+|C|-|A\cap B|-|A\cap C|-|B\cap C|+|A\cap B\cap C|.
+\]
+
+$n$ 维情形：
+{\small
+\[
+\begin{aligned}
+\left|\bigcup_{i=1}^{n}A_i\right|
+&=\sum_{i=1}^{n}|A_i|
+-\sum_{1\le i<j\le n}|A_i\cap A_j|\\
+&\quad +\sum_{1\le i<j<k\le n}|A_i\cap A_j\cap A_k|
+-\cdots
++(-1)^{n-1}|A_1\cap A_2\cap\cdots\cap A_n|\\
+&=\sum_{k=1}^{n}(-1)^{k-1}
+\sum_{\substack{1\le i_1<i_2<\cdots<i_k\le n}}
+\left|\bigcap_{t=1}^{k}A_{i_t}\right|.
+\end{aligned}
+\]
+}
+\end{tcolorbox}
+\vspace{1.2\baselineskip}
+
+\begin{center}
+    \subsection*{跟踪训练}
+\end{center}
+
+\noindent\textbf{1.} 设集合 $A=\{-3,-2,-1,0,1\}$，$B=\{-1,0,1\}$，$C=\{x\mid -2\leq x<0\}$，则 $(A\cap C)\cup B=$ \underline{\hspace{2.8cm}}。
+
+\begin{tasks}(2)
+    \task $\{-1\}$
+    \task $\{-2,-1\}$
+    \task $\{-2,-1,1\}$
+    \task $\{-2,-1,0,1\}$
+\end{tasks}
+
+\vspace{0.8\baselineskip}
+
+\noindent\textbf{2.} 设集合 $A=\{x\mid 2a+1\leq x\leq 3a-5\}$，$B=\{x\mid 3\leq x\leq 22\}$，则使 $A\subseteq (A\cap B)$ 成立的实数 $a$ 的取值集合为 \underline{\hspace{2.8cm}}。
+
+\begin{tasks}(2)
+    \task $\{a\mid 1\leq a\leq 9\}$
+    \task $\{a\mid 6\leq a\leq 9\}$
+    \task $\{a\mid a\leq 9\}$
+    \task $\varnothing$
+\end{tasks}
+
+\vspace{0.8\baselineskip}
+
+\noindent\textbf{3.} 已知全集 $U=\{0,1,2,3,4\}$，集合 $A=\{0,1,2\}$，$B=\{2,3\}$，则集合 $\{3\}=$ \underline{\hspace{2.8cm}}。
+
+\begin{tasks}(2)
+    \task $(\complement_U A)\cap(\complement_U B)$
+    \task $\complement_U(A\cap B)$
+    \task $(\complement_U A)\cap B$
+    \task $(\complement_U B)\cap A$
+\end{tasks}
+
+\vspace{0.8\baselineskip}
+
+\noindent\textbf{4.} 已知全集 $U=\{x\mid x\text{ 是不大于 }20\text{ 的质数}\}$，$A,B$ 是 $U$ 的两个子集，且
+\[
+A\cap(\complement_U B)=\{3,5\},\qquad
+(\complement_U A)\cap B=\{7,19\},\qquad
+(\complement_U A)\cap(\complement_U B)=\{2,17\},
+\]
+则集合 $A=$ \underline{\hspace{4cm}}，$B=$ \underline{\hspace{4cm}}。
+
+\vspace{1.2\baselineskip}
+
+{\centering\subsection*{小节练习}}
+
+\noindent\textbf{1.} 设全集 $U=\mathbb{R}$，集合 $M=\{x\mid x<1\}$，$N=\{x\mid -1<x<2\}$，则 $\{x\mid x\geq 2\}=$ \underline{\hspace{2.8cm}}。
+
+\begin{tasks}(2)
+    \task $\complement_U(M\cup N)$
+    \task $N\cup(\complement_U M)$
+    \task $\complement_U(M\cap N)$
+    \task $M\cup(\complement_U N)$
+\end{tasks}
+
+\vspace{0.8\baselineskip}
+
+\noindent\textbf{2.} 已知集合 $U=\{1,2,3,4,5\}$，$A=\{1,3\}$，$B=\{1,2,4\}$，则 $(\complement_U B)\cup A=$ \underline{\hspace{2.8cm}}。
+
+\begin{tasks}(2)
+    \task $\{1,3,5\}$
+    \task $\{1,3\}$
+    \task $\{1,2,4\}$
+    \task $\{1,2,4,5\}$
+\end{tasks}
+
+\vspace{0.8\baselineskip}
+
+\noindent\textbf{3.} 已知集合 $A=\{-1,1,2,4\}$，$B=\{x\mid |x-1|\leq 1\}$，则 $A\cap B=$ \underline{\hspace{2.8cm}}。
+
+\begin{tasks}(2)
+    \task $\{-1,2\}$
+    \task $\{1,2\}$
+    \task $\{1,4\}$
+    \task $\{-1,4\}$
+\end{tasks}
+
+\vspace{0.8\baselineskip}
+
+\noindent\textbf{4.} 设全集 $U=\mathbb{Z}$，集合 $M=\{x\mid x=3k+1,\ k\in\mathbb{Z}\}$，$N=\{x\mid x=3k+2,\ k\in\mathbb{Z}\}$，则 $\complement_U(M\cup N)=$ \underline{\hspace{2.8cm}}。
+
+\begin{tasks}(2)
+    \task $\{x\mid x=3k,\ k\in\mathbb{Z}\}$
+    \task $\{x\mid x=3k-1,\ k\in\mathbb{Z}\}$
+    \task $\{x\mid x=3k-2,\ k\in\mathbb{Z}\}$
+    \task $\varnothing$
+\end{tasks}
+
+\vspace{0.8\baselineskip}
+
+\noindent\textbf{5.} 已知集合 $S=\{s\mid s=2n+1,\ n\in\mathbb{Z}\}$，$T=\{t\mid t=4n+1,\ n\in\mathbb{Z}\}$，则 $S\cap T=$ \underline{\hspace{2.8cm}}。
+
+\begin{tasks}(2)
+    \task $\varnothing$
+    \task $S$
+    \task $T$
+    \task $\mathbb{Z}$
+\end{tasks}
+
+\vspace{0.8\baselineskip}
+
+\noindent\textbf{6.} 设集合 $A=\{x\mid x^2-4\leq 0\}$，$B=\{x\mid 2x+a\leq 0\}$，且 $A\cap B=\{x\mid -2\leq x\leq 1\}$，则 $a=$ \underline{\hspace{2.8cm}}。
+
+\begin{tasks}(2)
+    \task $-4$
+    \task $-2$
+    \task $2$
+    \task $4$
+\end{tasks}
+
+\vspace{1.2\baselineskip}
+
+\newpage
+\subsection{常用逻辑用语}
+
+\vspace{1\baselineskip}
+\textcolor{blue}{知识点1.}充分条件与必要条件
+\vspace{1\baselineskip}
+
+一般地，我们把用语言、符号或式子表达的、可以判断真假的陈述句叫做命题。判断为真的语句是真命题，判断为假的语句是假命题。中学数学中的许多命题常写成“若 $p$，则 $q$”的形式，记作
+\[
+    p\Rightarrow q.
+\]
+
+若命题“若 $p$，则 $q$”是真命题，即由条件 $p$ 经过推理可以得到结论 $q$，则称 $p$ 是 $q$ 的充分条件，$q$ 是 $p$ 的必要条件；若 $p\Rightarrow q$ 为假命题，则称 $p$ 不是 $q$ 的充分条件，$q$ 也不是 $p$ 的必要条件。
+
+若 $p\Rightarrow q$ 与它的逆命题 $q\Rightarrow p$ 都是真命题，则记作
+\[
+    p\Leftrightarrow q,
+\]
+此时称 $p$ 是 $q$ 的充要条件，$q$ 也是 $p$ 的充要条件。
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{|c|c|}
+\hline
+$p$ 与 $q$ 的关系 & 结论 \\
+\hline
+$p\Rightarrow q$，但 $q\nRightarrow p$ & $p$ 是 $q$ 的充分不必要条件 \\
+\hline
+$q\Rightarrow p$，但 $p\nRightarrow q$ & $p$ 是 $q$ 的必要不充分条件 \\
+\hline
+$p\Rightarrow q$ 且 $q\Rightarrow p$，即 $p\Leftrightarrow q$ & $p$ 与 $q$ 互为充要条件 \\
+\hline
+$p\nRightarrow q$ 且 $q\nRightarrow p$ & $p$ 是 $q$ 的既不充分也不必要条件 \\
+\hline
+\end{tabular}
+\end{center}
+
+充分条件、必要条件与充要条件都具有传递性：
+\begin{enumerate}[label=(\arabic*)]
+    \item 若 $p$ 是 $q$ 的充分条件，$q$ 是 $s$ 的充分条件，则 $p$ 是 $s$ 的充分条件；
+    \item 若 $p$ 是 $q$ 的必要条件，$q$ 是 $s$ 的必要条件，则 $p$ 是 $s$ 的必要条件；
+    \item 若 $p$ 是 $q$ 的充要条件，$q$ 是 $s$ 的充要条件，则 $p$ 是 $s$ 的充要条件。
+\end{enumerate}
+
+从集合角度看，若把使命题 $p$ 为真命题的变量 $x$ 的取值组成的集合记为
+\[
+    A=\{x\mid p(x)\},
+\]
+把使命题 $q$ 为真命题的变量 $x$ 的取值组成的集合记为
+\[
+    B=\{x\mid q(x)\},
+\]
+则充分条件与必要条件可以转化为集合之间的关系：
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{|c|c|}
+\hline
+集合关系 & 结论 \\
+\hline
+$A\subsetneq B$ & $p$ 是 $q$ 的充分不必要条件 \\
+\hline
+$B\subsetneq A$ & $p$ 是 $q$ 的必要不充分条件 \\
+\hline
+$A=B$ & $p,q$ 互为充要条件 \\
+\hline
+$A\nsubseteq B$ 且 $B\nsubseteq A$ & $p$ 是 $q$ 的既不充分也不必要条件 \\
+\hline
+\end{tabular}
+\end{center}
+
+\begin{center}
+    \subsection*{跟踪训练}
+\end{center}
+
+\noindent\textbf{1.} “$a^2=b^2$”是“$a^2+b^2=2ab$”的 \underline{\hspace{2.8cm}}。
+
+\begin{tasks}(2)
+    \task 充分不必要条件
+    \task 必要不充分条件
+    \task 充要条件
+    \task 既不充分也不必要条件
+\end{tasks}
+
+\vspace{0.8\baselineskip}
+
+\noindent\textbf{2.} “$x$ 是整数”是“$2x+1$ 是整数”的 \underline{\hspace{2.8cm}}。
+
+\begin{tasks}(2)
+    \task 充分不必要条件
+    \task 必要不充分条件
+    \task 充要条件
+    \task 既不充分也不必要条件
+\end{tasks}
+
+\vspace{1.2\baselineskip}
+
+\textcolor{blue}{知识点2.}全称量词与存在量词
+\vspace{1\baselineskip}
+
+\textbf{1. 全称量词与全称量词命题}
+
+“所有的”“任意一个”“每一个”等词语在逻辑中通常叫做全称量词，记号是 $\forall$。
+
+含有全称量词的命题叫做全称量词命题，常见形式为：
+\[
+\forall x\in M,\ p(x).
+\]
+
+其含义是：对集合 $M$ 中每一个元素 $x$，命题 $p(x)$ 都成立。
+
+\textbf{2. 存在量词与存在量词命题}
+
+“存在一个”“至少有一个”“有些”等词语在逻辑中通常叫做存在量词，记号是 $\exists$。
+
+含有存在量词的命题叫做存在量词命题，常见形式为：
+\[
+\exists x\in M,\ p(x).
+\]
+
+其含义是：在集合 $M$ 中至少有一个元素 $x$ 使得 $p(x)$ 成立。
+
+\begin{tcolorbox}[colback=blue!10,colframe=blue!70!black,title=知识梳理]
+\begin{enumerate}[label=(\arabic*)]
+    \item 一个量词命题中可以包含多个变量，例如
+    \[
+    \forall x\in\mathbb{R},\ \forall y\in\mathbb{R},\ x^2+y^2\ge 0,
+    \]
+    或
+    \[
+    \exists a\in\mathbb{R},\ \exists b\in\mathbb{R},\ (a+b)^2=(a-b)^2.
+    \]
+    \item 量词命题既可以用文字表述，也可以用符号表述。
+    \item 有些命题虽然未显式写出量词，但语义中含有“任意”或“存在”，应补全后再判断真假。
+\end{enumerate}
+\end{tcolorbox}
+
+\textbf{3. 量词命题的真假判断}
+
+\begin{enumerate}[label=(\arabic*)]
+    \item 判断全称命题 $\forall x\in M,\ p(x)$ 为真：需要对 $M$ 中任意元素都证明 $p(x)$ 成立；
+    \item 判断全称命题为假：只需给出一个反例，即找到 $x_0\in M$ 使 $p(x_0)$ 不成立；
+    \item 判断存在命题 $\exists x\in M,\ p(x)$ 为真：只需找到一个 $x_0\in M$ 使 $p(x_0)$ 成立；
+    \item 判断存在命题为假：需证明对任意 $x\in M$，$p(x)$ 都不成立。
+\end{enumerate}
+
+\textbf{4. 命题的否定与量词否定规律}
+
+若命题为 $p$，其否定记作 $\neg p$。命题与其否定的真值总是相反，即“一真一假”。
+
+常见词语的否定可参考下表：
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.45}
+\begin{tabular}{|c|c|}
+\hline
+原词 & 否定 \\
+\hline
+等于（$=$） & 不等于（$\ne$） \\
+\hline
+大于（$>$） & 不大于（$\le$） \\
+\hline
+小于（$<$） & 不小于（$\ge$） \\
+\hline
+是 & 不是 \\
+\hline
+都是 & 不都是 \\
+\hline
+至少有一个 & 一个也没有 \\
+\hline
+\end{tabular}
+\end{center}
+
+全称命题与存在命题的否定规律：
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{|c|c|}
+\hline
+命题形式 & 否定形式 \\
+\hline
+$\forall x\in M,\ p(x)$ & $\exists x\in M,\ \neg p(x)$ \\
+\hline
+$\exists x\in M,\ p(x)$ & $\forall x\in M,\ \neg p(x)$ \\
+\hline
+\end{tabular}
+\end{center}
+
+\newpage
+\begin{center}
+    \subsection*{跟踪训练}
+\end{center}
+
+\noindent\textbf{1.} 命题“$\exists x\in\mathbb{R},\ x+2\leq 0$”的否定是 \underline{\hspace{2.8cm}}。
+
+\begin{tasks}(2)
+    \task $\forall x\in\mathbb{R},\ x+2\leq 0$
+    \task $\exists x\in\mathbb{R},\ x+2\geq 0$
+    \task $\forall x\in\mathbb{R},\ x+2>0$
+    \task $\exists x\in\mathbb{R},\ x+2>0$
+\end{tasks}
+
+\vspace{0.8\baselineskip}
+
+\noindent\textbf{2.} 命题“有一个偶数是素数”的否定是 \underline{\hspace{2.8cm}}。
+
+\begin{tasks}(2)
+    \task 任意一个奇数是素数
+    \task 存在一个偶数不是素数
+    \task 存在一个奇数不是素数
+    \task 任意一个偶数都不是素数
+\end{tasks}
+
+\vspace{0.8\baselineskip}
+
+\begin{center}
+    \subsection*{小节练习}
+\end{center}
+
+\noindent\textbf{1.} 设 $a\in\mathbb{R}$，则“$2<a<3$”是“$a^2-5a-6<0$”的 \underline{\hspace{2.8cm}}。
+
+\begin{tasks}(2)
+    \task 充分不必要条件
+    \task 必要不充分条件
+    \task 充要条件
+    \task 既不充分也不必要条件
+\end{tasks}
+
+\vspace{0.8\baselineskip}
+
+\noindent\textbf{2.} 设 $x\in\mathbb{R}$，则“$x>\dfrac{1}{2}$”是“$2x^2+x-1>0$”的 \underline{\hspace{2.8cm}}。
+
+\begin{tasks}(2)
+    \task 充分不必要条件
+    \task 必要不充分条件
+    \task 充要条件
+    \task 既不充分也不必要条件
+\end{tasks}
+
+\vspace{0.8\baselineskip}
+
+\noindent\textbf{3.} 设 $a\in\mathbb{R}$，则“$|a-1|\leq 1$”是“$-a^2+3a\geq 0$”的 \underline{\hspace{2.8cm}}。
+
+\begin{tasks}(2)
+    \task 充分不必要条件
+    \task 必要不充分条件
+    \task 充要条件
+    \task 既不充分也不必要条件
+\end{tasks}
+
+\vspace{0.8\baselineskip}
+
+\noindent\textbf{4.} “$\alpha=\dfrac{\pi}{3}+k\pi\ (k\in\mathbb{Z})$”是“$\tan\!\left(\alpha-\dfrac{\pi}{6}\right)=\dfrac{\sqrt{3}}{3}$”的 \underline{\hspace{2.8cm}}。
+
+\begin{tasks}(2)
+    \task 充分不必要条件
+    \task 必要不充分条件
+    \task 充要条件
+    \task 既不充分也不必要条件
+\end{tasks}
+
+\vspace{0.8\baselineskip}
+
+\noindent\textbf{5.} “$\sin x=0$”是“$\cos x=1$”的 \underline{\hspace{2.8cm}}。
+
+\begin{tasks}(2)
+    \task 充要条件
+    \task 充分不必要条件
+    \task 必要不充分条件
+    \task 既不充分也不必要条件
+\end{tasks}
+
+\vspace{0.8\baselineskip}
+
+\noindent\textbf{6.} 设 $p$：事件 $A$ 与事件 $B$ 互斥，$q$：事件 $A$ 与事件 $B$ 互为对立事件，则 $p$ 是 $q$ 的 \underline{\hspace{2.8cm}}。
+
+\begin{tasks}(2)
+    \task 充分不必要条件
+    \task 必要不充分条件
+    \task 充要条件
+    \task 既不充分也不必要条件
+\end{tasks}
+
+\vspace{0.8\baselineskip}
+
+\noindent\textbf{7.} 已知 $a,b\in\mathbb{R}$，$p:\left\{\begin{aligned}a>-3\\ b>-3\end{aligned}\right.$，$q:\left\{\begin{aligned}a+b>-6\\ ab>9\end{aligned}\right.$，则 $p$ 是 $q$ 的 \underline{\hspace{2.8cm}}。
+
+\begin{tasks}(2)
+    \task 充分不必要条件
+    \task 必要不充分条件
+    \task 充要条件
+    \task 既不充分也不必要条件
+\end{tasks}
+
+\vspace{0.8\baselineskip}
+
+\noindent\textbf{8.} 设 $x,y\in\mathbb{R}$，则“$|x|\neq |y|$”是“$x\neq y$”的 \underline{\hspace{2.8cm}}。
+
+\begin{tasks}(2)
+    \task 充分不必要条件
+    \task 必要不充分条件
+    \task 充要条件
+    \task 既不充分也不必要条件
+\end{tasks}
+
+\vspace{0.8\baselineskip}
+
+\noindent\textbf{9.} 已知 $a,b\in\mathbb{R}$，则 $a>|b|$ 是 $a|a|>b|b|$ 的 \underline{\hspace{2.8cm}}。
+
+\begin{tasks}(2)
+    \task 充分不必要条件
+    \task 必要不充分条件
+    \task 充要条件
+    \task 既不充分又不必要条件
+\end{tasks}
+
+\vspace{1.2\baselineskip}
+
+\noindent\textbf{10.} 已知命题 $p$：菱形不是矩形，则该命题的否定是 \underline{\hspace{2.8cm}}。
+
+\begin{tasks}(2)
+    \task 菱形是矩形
+    \task 存在一个菱形，它是矩形
+    \task 存在菱形不是矩形
+    \task 存在是菱形的矩形
+\end{tasks}
+
+\vspace{1.2\baselineskip}
+
+\newpage
+\subsection{不等式}
+
+\vspace{1\baselineskip}
+\textcolor{blue}{知识点1.}等式性质与不等式性质
+\vspace{1\baselineskip}
+
+
+\textbf{一、等式的性质}
+
+\begin{center}
+\small
+\setlength{\tabcolsep}{6pt}
+\renewcommand{\arraystretch}{1.55}
+\begin{tabular}{|c|c|p{0.48\textwidth}|}
+\hline
+ & 别名 & 性质内容 \\
+\hline
+性质1 & 对称性 & 如果 $a=b$，那么 $b=a$。 \\
+\hline
+性质2 & 传递性 & 如果 $a=b,\ b=c$，那么 $a=c$。 \\
+\hline
+性质3 & 同加(减)性 & 如果 $a=b$，那么 $a\pm c=b\pm c$。 \\
+\hline
+性质4 & 同乘性 & 如果 $a=b$，那么 $ac=bc$。 \\
+\hline
+性质5 & 同除性 & 如果 $a=b,\ c\neq 0$，那么 $\dfrac{a}{c}=\dfrac{b}{c}$。 \\
+\hline
+\end{tabular}
+\end{center}
+
+\vspace{1.0\baselineskip}
+
+\textbf{二、不等式的性质}
+
+\begin{center}
+\small
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.55}
+\begin{tabular}{|c|c|p{0.45\textwidth}|c|}
+\hline
+ & 别名 & 性质内容 & 注意 \\
+\hline
+性质1 & 对称性 & $a>b\Longleftrightarrow b<a$ & 可逆 \\
+\hline
+性质2 & 传递性 & 若 $a>b,\ b>c$，则 $a>c$ & 同向 \\
+\hline
+性质3 & 可加性 & $a>b\Longleftrightarrow a+c>b+c$ & 可逆 \\
+\hline
+性质3的推论 & 移项法则 & $a+b>c\Longleftrightarrow a>c-b$（注意移项要变号） & 可逆 \\
+\hline
+性质4 & 可乘性 & 若 $a>b$，当 $c>0$ 时有 $ac>bc$；当 $c<0$ 时有 $ac<bc$ & 看 $c$ 的符号 \\
+\hline
+性质5 & 同向可加性 & 若 $a>b,\ c>d$，则 $a+c>b+d$ & 同向 \\
+\hline
+性质6 & 同向同正可乘性 & 若 $a>b>0,\ c>d>0$，则 $ac>bd$ & 同向同正 \\
+\hline
+性质7 & 可乘方性 & 若 $a>b>0$，则 $a^n>b^n\ (n\in\mathbb{N},\ n\geq 2)$ & 同正 \\
+\hline
+\end{tabular}
+\end{center}
+\vspace{1.2\baselineskip}
+
+\begin{center}
+    \subsection*{跟踪训练}
+\end{center}
+
+\noindent\textbf{1.}（2024・广东省广州市期中）已知 $-1\leq x+y\leq 4$，且 $2\leq x-y\leq 3$，则 $z=2x-3y$ 的取值范围是\underline{\hspace{2.8cm}}。
+
+\begin{tasks}(2)
+    \task $\{z\mid 3\leq z\leq 8\}$
+    \task $\{z\mid 3\leq z\leq 6\}$
+    \task $\left\{z\mid -\dfrac{9}{2}\leq z\leq -\dfrac{3}{2}\right\}$
+    \task $\{z\mid 4\leq z\leq 5\}$
+\end{tasks}
+
+\vspace{2\baselineskip}
+
+\noindent\textbf{2.} 已知 $-1<a+b<5,\ -4<a-b<2$，求 $2a-4b$ 的取值范围。
+
+
+\newpage
+
+\begin{tcolorbox}[colback=blue!10,colframe=blue!70!black,title=糖水不等式]
+设 $a,b,c,\in\mathbb{R}$，且 $b>a,\ c>0$,
+则有
+\[
+\frac{a}{b}<\frac{a+c}{b+c}.
+\]
+即“加糖后水的浓度增加”。
+
+\vspace{0.6\baselineskip}
+\noindent\textbf{常见变形：}
+\begin{enumerate}[label=（\arabic*）]
+    \item $a,b,m$ 都为正实数，且 $a<b$，则
+    \[
+        \frac{b+m}{a+m}<\frac{b}{a}.
+    \]
+    \item $a,b,m$ 都为正实数，且 $a<b,\ a>m$，则
+    \[
+        \frac{a-m}{b-m}<\frac{a}{b}.
+    \]
+    \item $a,b,m,n$ 都为正实数，且 $a<b,\ n<m$，则
+    \[
+        \frac{a+n}{b+n}<\frac{a+m}{b+m}.
+    \]
+    \item $a,b,m,n$ 都为正实数，且 $a>b,\ n<m$，则
+    \[
+        \frac{a+n}{b+n}>\frac{a+m}{b+m}.
+    \]
+    \item $a,b,c,d$ 都为正实数，且 $\dfrac{b}{a}<\dfrac{d}{c}$，则
+    \[
+        \frac{b+d}{a+c}<\frac{d}{c}.
+    \]
+\end{enumerate}
+
+\vspace{1\baselineskip}
+\noindent\textbf{例题：}比较
+\[
+a=\frac{2}{1}\cdot\frac{5}{4}\cdots\frac{3n-1}{3n-2},\quad n\in\mathbb{N}_+,
+\]
+与
+\[
+b=\sqrt[3]{3n+1}
+\]
+的大小。
+\end{tcolorbox}
+
+\vspace{1\baselineskip}
+\begin{center}
+    \subsection*{微专题：代数式的大小比较}
+\end{center}
+
+\begin{enumerate}[label=\arabic*.]
+    \item \textbf{作差法}
+    
+    依据：
+    \[
+    a-b>0\Longleftrightarrow a>b,\qquad
+    a-b=0\Longleftrightarrow a=b,\qquad
+    a-b<0\Longleftrightarrow a<b.
+    \]
+    应用范围：两个数(式)的大小关系不明显时，作差后常可化为积、商或易于判断符号的形式。
+    
+    步骤：作差 $\to$ 变形 $\to$ 判断差与 $0$ 的大小关系 $\to$ 下结论。
+
+    \item \textbf{作商法}
+    
+    依据：
+    \[
+    \text{当 }a>0,\ b>0\text{ 时，}\frac{a}{b}>1\Longleftrightarrow a>b,
+    \quad \frac{a}{b}=1\Longleftrightarrow a=b,
+    \quad \frac{a}{b}<1\Longleftrightarrow a<b;
+    \]
+    \[
+    \text{当 }a<0,\ b<0\text{ 时，}\frac{a}{b}>1\Longleftrightarrow a<b,
+    \quad \frac{a}{b}=1\Longleftrightarrow a=b,
+    \quad \frac{a}{b}<1\Longleftrightarrow a>b.
+    \]
+    应用范围：同号两个数(式)比较大小，作商后易转化为判断商与 $1$ 的大小关系。
+    
+    步骤：作商 $\to$ 变形 $\to$ 判断商与 $1$ 的大小关系 $\to$ 下结论。
+
+    \item \textbf{平方法}
+    
+    依据：若 $a>0,\ b>0$，则
+    \[
+    a>b\Longleftrightarrow a^2>b^2.
+    \]
+    应用范围：常用于含根式(尤其是无理式)的大小比较。
+    
+    步骤：平方 $\to$ 变形 $\to$ 借助作差或作商分别判断与 $0$ 或 $1$ 的大小关系 $\to$ 下结论。
+\end{enumerate}
+
+\vspace{1.2\baselineskip}
+
+
+
+\noindent\textbf{例1.}（多选题）（2024江苏省无锡一中期末）十六世纪中叶，英国数学教育家雷科德在《砺智石》一书中首先把“$=$”作为等号使用，后来英国数学家哈利奥特首次使用“$<$”和“$>$”符号，并逐渐被数学界接受，不等号的引入对不等式的发展影响深远。下列关于不等式的命题，正确的是\underline{\hspace{2.8cm}}。
+
+\begin{tasks}(2)
+    \task 如果 $a>b,\ c<d$，那么 $a-c>b-d$
+    \task 如果 $a>b>0$，那么 $\dfrac{1}{a^2}>\dfrac{1}{b^2}$
+    \task 若 $ac^2>bc^2$，则 $a^3>b^3$
+    \task 如果 $a>b>0,\ c<d<0,\ e<0$，那么 $\dfrac{e}{a-c}>\dfrac{e}{b-d}$
+\end{tasks}
+
+\vspace{0.8\baselineskip}
+
+\noindent\textbf{例2.}（多选题）（2024湖南省常德市五校联盟月考）已知 $a,b,c\in\mathbb{R}$，且 $c\neq 0$，则下列命题中是真命题的是\underline{\hspace{2.8cm}}。
+
+\begin{tasks}(2)
+    \task 如果 $a>b$，那么 $\dfrac{1}{a}<\dfrac{1}{b}$
+    \task 如果 $ac<bc$，那么 $a<b$
+    \task 如果 $a>b$，那么 $\dfrac{a}{c^2}>\dfrac{b}{c^2}$
+    \task 如果 $c>a>b>0$，那么 $\dfrac{a}{c-a}>\dfrac{b}{c-b}$
+\end{tasks}
+
+\vspace{0.8\baselineskip}
+
+\noindent\textbf{例3.} 已知 $a>0,b>0$，试比较
+$\frac{a}{\sqrt{b}}+\frac{b}{\sqrt{a}}$
+与
+$\sqrt{a}+\sqrt{b}$
+的大小。
+
+\vspace{6\baselineskip}
+
+\noindent\textbf{例4.} 已知 $x>0$，求证：
+\[
+\sqrt{1+x}<1+\frac{x}{2}.
+\]
+
+\vspace{6\baselineskip}
+
+\noindent\textbf{例5.} [教材改编 P43 T7] 若 $a>b>0,c<d<0,e<0$，求证：
+\[
+\frac{e}{(a-c)^2}>\frac{e}{(b-d)^2}.
+\]
+
+\newpage
+
+\textcolor{blue}{知识点2.}基本不等式
+\vspace{1\baselineskip}
+
+如果$a,b>0$，则
+\[
+\frac{a+b}{2}\geq\sqrt{ab},
+\]
+
+等号成立当且仅当 $a=b$.我们把这个不等式成为基本不等式.这个不等式的推到过程如下：
+\[
+\begin{aligned}
+\frac{a+b}{2}\geq\sqrt{ab} 
+\Longleftrightarrow&\left(\frac{a+b}{2}\right)^2\geq ab \\
+\Longleftrightarrow& a^2+2ab+b^2\geq 4ab \\
+\Longleftrightarrow& a^2-2ab+b^2\geq 0 \\
+\Longleftrightarrow& (a-b)^2\geq 0.
+\end{aligned}
+\]
+\vspace{1.2\baselineskip}
+
+在推到过程中，我们得到重要不等式，这个不等式与基本不等式并未差别：
+
+\[
+a^2+b^2\geq 2ab
+\]
+
+我们可以对基本不等式进行拓展，有下面的均值不等式链：
+\[
+\frac{2}{\frac{1}{a}+\frac{1}{b}}\leq\sqrt{ab}\leq\frac{a+b}{2}\leq\sqrt{\frac{a^2+b^2}{2}}.
+\]
+
+
+其中$a,b\geq 0$，等号成立的条件是：$a=b$.以上四类均值形式从左到右分别被称为调和平均值、几何平均值、代数平均值、平方平均值。
+
+当然，上述均值不等式链还可推广至$n$维：
+
+\[
+\frac{n}{\frac{1}{a_1}+\frac{1}{a_2}+\cdots+\frac{1}{a_n}}\leq\sqrt[n]{a_1a_2\cdots a_n}\leq\frac{a_1+a_2+\cdots+a_n}{n}\leq\sqrt{\frac{a_1^2+a_2^2+\cdots+a_n^2}{n}}.
+\]
+
+其中$a_1,a_2,\ldots,a_n\geq 0$，等号成立的条件是：$a_1=a_2=\cdots=a_n$.
+\vspace{1.2\baselineskip}
+\begin{tcolorbox}[colback=blue!10,colframe=blue!70!black,title=图形解密,fonttitle=\bfseries]
+\centering
+\begin{tikzpicture}[scale=0.95]
+    \coordinate (A) at (-4,0);
+    \coordinate (O) at (0,0);
+    \coordinate (C) at (2,0);
+    \coordinate (B) at (4,0);
+    \coordinate (F) at (0,4);
+    \coordinate (D) at (2,{sqrt(12)});
+    \coordinate (E) at ($(O)!(C)!(D)$);
+
+    \draw[line width=0.9pt] (A) -- (B);
+    \draw[line width=0.9pt] (A) arc[start angle=180,end angle=0,radius=4];
+    \draw[line width=0.9pt] (O) -- (F);
+    \draw[line width=0.9pt] (C) -- (D);
+    \draw[line width=0.9pt] (F) -- (C);
+    \draw[line width=0.9pt] (O) -- (D);
+    \draw[line width=0.9pt] (C) -- (E);
+
+    \pic[draw,angle radius=5pt] {right angle = A--O--F};
+    \pic[draw,angle radius=5pt] {right angle = B--C--D};
+    \pic[draw,angle radius=6pt] {right angle = C--E--D};
+
+    \node[below] at (A) {$A$};
+    \node[below] at (O) {$O$};
+    \node[below] at (C) {$C$};
+    \node[below] at (B) {$B$};
+    \node[above] at (F) {$F$};
+    \node[above right] at (D) {$D$};
+    \node[left] at (E) {$E$};
+\end{tikzpicture}
+\vspace{0.6em}
+
+若$AC=a,CB=b$，则:
+
+\[
+CF=\sqrt{\frac{a^2+b^2}{2}},\quad OD=OF=\frac{a+b}{2},\quad CD=\sqrt{ab},\quad DE=\frac{2}{\frac{1}{a}+\frac{1}{b}}.
+\]
+\end{tcolorbox}
+
+\newpage
+
+\begin{center}
+    \subsection*{跟踪训练}
+\end{center}
+
+\noindent\textbf{1.} 已知 $x>1$，
+\begin{enumerate}[label=(\arabic*)]
+    \item 求 $x+\dfrac{1}{x-1}$ 的最小值；
+    \item 求 $\sqrt{x(10-x)}$ 的最大值。
+\end{enumerate}
+
+\vspace{4\baselineskip}
+
+\noindent\textbf{2.}（2024天津市滨海新区期中）若实数 $a,b$ 满足 $ab>0$，则 $a^2+4b^2+\dfrac{1}{ab}$ 的最小值为\underline{\hspace{3cm}}。
+
+\vspace{2\baselineskip}
+
+\noindent\textbf{3.} 函数 $y=x(5-2x)\,(0<x<2)$ 的最大值是\underline{\hspace{3cm}}。
+
+\vspace{2\baselineskip}
+
+\noindent\textbf{4.} 函数 $y=\dfrac{x^2+8}{x-1}\,(x>1)$ 的最小值是\underline{\hspace{3cm}}。
+
+\vspace{2\baselineskip}
+
+\noindent\textbf{5.}（2021天津）若 $a>0,b>0$，则 $\dfrac{1}{a}+\dfrac{a}{b^2}+b$ 的最小值为\underline{\hspace{3cm}}。
+
+\vspace{2\baselineskip}
+
+\noindent\textbf{6.} 已知 $x,y,z$ 都是正数，求证：$(x+y)(y+z)(z+x)\geq 8xyz$。
+
+\vspace{6\baselineskip}
+
+\noindent\textbf{7.} 已知 $x>0$，求证：$2-3x-\dfrac{4}{x}$ 的最大值是 $2-4\sqrt{3}$。
+
+\vspace{6\baselineskip}
+
+\noindent\textbf{8.} 设 $a,b,c$ 均为正数，且 $a+b+c=1$，证明：
+\begin{enumerate}[label=(\arabic*)]
+    \item $ab+bc+ac\leq \dfrac{1}{3}$；
+    \item $\dfrac{a^2}{b}+\dfrac{b^2}{c}+\dfrac{c^2}{a}\geq 1$。
+\end{enumerate}
+
+\newpage
+
+\textcolor{blue}{知识点3.}一元二次不等式
+\vspace{1\baselineskip}
+
+\begin{center}
+\small
+\setlength{\tabcolsep}{6pt}
+\renewcommand{\arraystretch}{1.6}
+\begin{tabular}{|p{0.22\textwidth}|p{0.24\textwidth}|p{0.24\textwidth}|p{0.24\textwidth}|}
+\hline
+ & $\Delta>0$ & $\Delta=0$ & $\Delta<0$ \\
+\hline
+二次函数 $y=ax^2+bx+c\ (a>0)$ 的图象 &
+\begin{minipage}[c][3.2cm][c]{\linewidth}
+\centering
+\begin{tikzpicture}[scale=0.52,>=Stealth]
+    \draw[->] (-2.8,0) -- (2.8,0) node[right] {$x$};
+    \draw[->] (0,-2.1) -- (0,2.8) node[above] {$y$};
+    \draw[smooth,domain=-2.1:2.1,line width=0.8pt] plot(\x,{0.85*(\x)^2-1.15});
+    \node at (0.2,0.3) {$O$};
+    \node[below] at (-1.26,0) {$x_1$};
+    \node[below] at (1.26,0) {$x_2$};
+\end{tikzpicture}
+\end{minipage}
+&
+\begin{minipage}[c][3.2cm][c]{\linewidth}
+\centering
+\begin{tikzpicture}[scale=0.52,>=Stealth]
+    \draw[->] (-0.8,0) -- (4.8,0) node[right] {$x$};
+    \draw[->] (0,-1.1) -- (0,3.8) node[above] {$y$};
+    \draw[smooth,domain=-0.8:3.1,line width=0.8pt] plot(\x,{0.7*(\x-1.15)^2});
+    \node at (-0.3,-0.3) {$O$};
+    \node[below,font=\scriptsize] at (1.15,0) {$x_1=x_2$};
+\end{tikzpicture}
+\end{minipage}
+&
+\begin{minipage}[c][3.2cm][c]{\linewidth}
+\centering
+\begin{tikzpicture}[scale=0.52,>=Stealth]
+    \draw[->] (-1.8,0) -- (2.8,0) node[right] {$x$};
+    \draw[->] (0,-1.8) -- (0,2.8) node[above] {$y$};
+    \draw[smooth,domain=-0.6:3,line width=0.8pt] plot(\x,{0.7*(\x-1.15)^2+0.55});
+    \node at (0.3,-0.3) {$O$};
+\end{tikzpicture}
+\end{minipage}
+\\
+\hline
+一元二次方程 $ax^2+bx+c=0\ (a>0)$ 的根 &
+有两个不相等的实数根，$x_{1,2}=\dfrac{-b\pm\sqrt{b^2-4ac}}{2a}\ (x_1<x_2)$
+&
+有两个相等的实数根，$x_1=x_2=-\dfrac{b}{2a}$
+&
+没有实数根
+\\
+\hline
+\makecell[c]{一元二次不等式的解集\\ $ax^2+bx+c>0\ (a>0)$} &
+$\{x\mid x<x_1\ \text{或}\ x>x_2\}$
+&
+$\left\{x\in\mathbb{R}\mid x\ne-\dfrac{b}{2a}\right\}$
+&
+$\mathbb{R}$
+\\
+\hline
+\makecell[c]{一元二次不等式的解集\\ $ax^2+bx+c<0\ (a>0)$} &
+$\{x\mid x_1<x<x_2\}$
+&
+$\varnothing$
+&
+$\varnothing$
+\\
+\hline
+\end{tabular}
+\end{center}
+
+\begin{center}
+    \subsection*{跟踪训练}
+\end{center}
+
+\noindent\textbf{1.}（2024江西省新余一中期中）设集合 $A=\{x\mid x^2-x-12<0\}$，$B=\{x\in\mathbb{Z}\mid x^2+4x-5<0\}$，则 $A\cap B=$ \underline{\hspace{2.8cm}}。
+
+\begin{tasks}(2)
+    \task $\{x\mid -3<x<1\}$
+    \task $\{x\mid -1<x<3\}$
+    \task $\{-2,-1,0\}$
+    \task $\{0,1,2\}$
+\end{tasks}
+
+\vspace{0.8\baselineskip}
+
+\noindent\textbf{2.}（2024辽宁省沈阳市期末）已知集合 $A=\{x\mid x^2\le 9\}$，$B=\{x\mid x^2+x-2>0\}$，则 $(\complement_{\mathbb{R}}A)\cap B=$ \underline{\hspace{2.8cm}}。
+
+\begin{tasks}(2)
+    \task $\{x\mid -3\le x<-1\ \text{或}\ 2<x\le 3\}$
+    \task $\{x\mid -3\le x<-2\ \text{或}\ 1<x\le 3\}$
+    \task $\{x\mid x<-3\ \text{或}\ x>3\}$
+    \task $\{x\mid x<-1\ \text{或}\ x>3\}$
+\end{tasks}
+
+\vspace{1.2\baselineskip}
+
+\noindent\textbf{3.}解下列不等式：
+\begin{enumerate}[label=(\arabic*)]
+    \item $2x^2+7x+3>0$；
+    \item $-x^2+8x-3>0$。
+\end{enumerate}
+
+\vspace{4\baselineskip}
+
+\noindent\textbf{4.}解关于 $x$ 的不等式
+\begin{enumerate}[label=(\arabic*)]
+    \item $x^2-(a+a^2)x+a^3>0\ (a\in\mathbb{R})$；
+    \item $ax^2-2x+a<0\ (a\in\mathbb{R})$。
+\end{enumerate}
+
+\vspace{4\baselineskip}
+
+\noindent\textbf{5.}（2024湖北省恩施州高中教育联盟期末）已知关于 $x$ 的不等式 $x^2-(a+1)x+a<0$ 恰有三个整数解，则实数 $a$ 的取值范围是 \underline{\hspace{2.8cm}}。
+
+\begin{tasks}(2)
+    \task $\{a\mid -3\le a<-2\ \text{或}\ 4\le a<5\}$
+    \task $\{a\mid -3<a\le -2\ \text{或}\ 4<a\le 5\}$
+    \task $\{a\mid -3<a\le -2\ \text{或}\ 4\le a<5\}$
+    \task $\{a\mid -3\le a<-2\ \text{或}\ 4<a\le 5\}$
+\end{tasks}
+
+\vspace{0.8\baselineskip}
+
+\noindent\textbf{6.}（多选题）（2024浙江省嘉兴市段考）关于 $x$ 的不等式 $a(x-1)(x-a)<0$ 的解集可能是 \underline{\hspace{2.8cm}}。
+
+\begin{tasks}(2)
+    \task $\{x\mid x<a\ \text{或}\ x>1\}$
+    \task $\{x\mid x<1\ \text{或}\ x>a\}$
+    \task $\{x\mid 1<x<a\}$
+    \task $\varnothing$
+\end{tasks}
+
+\begin{center}
+    \subsection*{微专题：分式不等式}
+\end{center}
+
+\vspace{0.8\baselineskip}
+\begin{center}
+\small
+\setlength{\tabcolsep}{3pt}
+\setcellgapes{5pt}
+\makegapedcells
+\renewcommand{\arraystretch}{1.6}
+\begin{tabular}{|p{0.14\textwidth}|p{0.36\textwidth}|}
+\hline
+\makecell[c]{分式不等式} & \makecell[c]{整式同解不等式} \\
+\hline
+\makecell[c]{$\dfrac{y_1}{y_2}>0$} &
+\makecell[c]{$y_1y_2>0\Longleftrightarrow\left\{\begin{array}{l}y_1>0,\\y_2>0\end{array}\right.$\\或\\$\left\{\begin{array}{l}y_1<0,\\y_2<0\end{array}\right.$} \\
+\hline
+\makecell[c]{$\dfrac{y_1}{y_2}<0$} &
+\makecell[c]{$y_1y_2<0\Longleftrightarrow\left\{\begin{array}{l}y_1>0,\\y_2<0\end{array}\right.$\\或\\$\left\{\begin{array}{l}y_1<0,\\y_2>0\end{array}\right.$} \\
+\hline
+\makecell[c]{$\dfrac{y_1}{y_2}\ge 0$} &
+\makecell[c]{$\left\{\begin{array}{l}y_1y_2\ge 0,\\y_2\ne 0\end{array}\right.$} \\
+\hline
+\makecell[c]{$\dfrac{y_1}{y_2}\le 0$} &
+\makecell[c]{$\left\{\begin{array}{l}y_1y_2\le 0,\\y_2\ne 0\end{array}\right.$} \\
+\hline
+\makecell[c]{ $\dfrac{y_1}{y_2}>a\ (a\ne 0)$} &
+\makecell[c]{$\dfrac{y_1}{y_2}>a\Longleftrightarrow\dfrac{y_1-ay_2}{y_2}>0$\\$\Longleftrightarrow y_2(y_1-ay_2)>0$} \\
+\hline
+\end{tabular}
+\nomakegapedcells
+\end{center}
+
+\vspace{0.8\baselineskip}
+
+\noindent\textbf{例1.} （2025新高考二卷）不等式 $\dfrac{x-4}{x-1}\ge 2$ 的解集是\underline{\hspace{2.8cm}}。
+
+\begin{tasks}(2)
+    \task $\{x\mid -2\le x\le 1\}$
+    \task $\{x\mid x\le -2\}$
+    \task $\{x\mid -2\le x<1\}$
+    \task $\{x\mid x>1\}$
+\end{tasks}
+
+\vspace{0.8\baselineskip}
+
+\noindent\textbf{例2.}不等式 $\dfrac{x^2-x-12}{x+2}>0$ 的解集为\underline{\hspace{3cm}}。
+
+\vspace{1.2\baselineskip}
+\begin{tcolorbox}[colback=blue!10,colframe=blue!70!black,title=一元高次不等式的解——穿针引线法,fonttitle=\bfseries]
+\begin{enumerate}[label=\arabic*.]
+    \item \textbf{分解因式：}将不等式化为一端为 $0$、另一端为若干个因式（一次或二次不可约因式）乘积的形式，并将各因式中 $x$ 最高次项的系数化为正。
+
+    \item \textbf{求根：}求出相应方程的根，并在数轴上标出这些根对应的点。
+
+    \item \textbf{穿线：}由数轴右上方开始穿线，经过各根对应的点时遵循“\textcolor{green!50!black}{奇穿偶不穿}”原则：某个因式出现奇数次时穿过数轴，出现偶数次时不穿过数轴。
+
+    \item \textbf{得解：}若标准化后的不等式是“$>0$”，取穿线在数轴上方对应的 $x$ 的范围；若是不等式“$<0$”，取穿线在数轴下方对应的 $x$ 的范围。
+\end{enumerate}
+
+例题：设$a\neq 0$,若$a$为函数$f(x)=a(x-a)^2(x-b)$的极大值点，则
+\begin{tasks}(2)
+    \task $a<b$
+    \task $a>b$
+    \task $ab<a^2$
+    \task $ab>a^2$
+\end{tasks}
+
+\end{tcolorbox}
+
+\newpage
+
+\begin{center}
+    \subsection*{小节练习}
+\end{center}
+
+\noindent\textbf{1.}（2022宝坻一中模拟）下列结论正确的是\underline{\hspace{2.8cm}}。
+
+\begin{tasks}(2)
+    \task 当 $x>0$ 且 $x\ne 1$ 时，$\lg x+\dfrac{1}{\lg x}\ge 2$
+    \task $6-x-\dfrac{4}{x}$ 的最大值是 $2$
+    \task $\dfrac{x^2+5}{\sqrt{x^2+4}}$ 的最小值是 $2$
+    \task 当 $x\in(0,\pi)$ 时，$\sin x+\dfrac{4}{\sin x}\ge 5$
+\end{tasks}
+
+\vspace{1\baselineskip}
+
+\noindent\textbf{2.}（2023新课标一卷）已知集合 $M=\{-2,-1,0,1,2\}$，$N=\{x\mid x^2-x-6\ge 0\}$，则 $M\cap N=$ \underline{\hspace{2.8cm}}。
+
+\begin{tasks}(2)
+    \task $\{-2,-1,0,1\}$
+    \task $\{0,1,2\}$
+    \task $\{-2\}$
+    \task $\{2\}$
+\end{tasks}
+
+\vspace{1\baselineskip}
+
+\noindent\textbf{3.}（2024湖北省武汉二中月考）“$m>0$”是“$\exists x\in\mathbb{R},\,(m-1)x^2+2(1-m)x+3\le 0$ 是假命题”的\underline{\hspace{2.8cm}}。
+
+\begin{tasks}(2)
+    \task 充分不必要条件
+    \task 必要不充分条件
+    \task 充要条件
+    \task 既不充分也不必要条件
+\end{tasks}
+
+\vspace{1\baselineskip}
+
+\noindent\textbf{4.}（2024四川省泸州市期末）设 $a\in\mathbb{R}$，若关于 $x$ 的不等式 $x^2-ax+1\le 0$ 在 $1\le x\le 2$ 上有解，则 $a$ 的取值范围为\underline{\hspace{2.8cm}}。
+
+\begin{tasks}(2)
+    \task $\{a\mid a\le 2\}$
+    \task $\{a\mid a\ge 2\}$
+    \task $\{a\mid a\le \dfrac{5}{2}\}$
+    \task $\{a\mid a\ge \dfrac{5}{2}\}$
+\end{tasks}
+
+\vspace{2\baselineskip}
+
+\noindent\textbf{5.}（2022全国高中数学联赛一试B卷）不等式 $\dfrac{20}{x-9}>\dfrac{22}{x-11}$ 的解集为\underline{\hspace{3cm}}。
+
+\vspace{2\baselineskip}
+
+\noindent\textbf{6.}（2024广东省惠州市期中）若关于 $x$ 的不等式 $x^2-x+m<0$ 的解集是 $\varnothing$，则实数 $m$ 的取值范围是\underline{\hspace{3cm}}。
+
+\vspace{2\baselineskip}
+
+\noindent\textbf{7.}（2024山西省运城市期末）设 $x>0,y>0$，不等式 $\sqrt{x}+\sqrt{y}\le a\sqrt{x+y}$ 恒成立，则 $a$ 的最小值为\underline{\hspace{3cm}}。
+\newpage
+\subsection{函数的基本性质}
+
+\vspace{1\baselineskip}
+\textcolor{blue}{知识点1.}函数的概念
+\vspace{1\baselineskip}
+
+一般地，设 $A,B$ 是非空实数集。若对集合 $A$ 中任意一个数 $x$，按照某种确定的对应关系 $f$，在集合 $B$ 中都有唯一确定的数 $y$ 与它对应，则称 $f:A\to B$ 为从集合 $A$ 到集合 $B$ 的一个函数，记作 $y=f(x),\ x\in A$。
+
+其中，$x$ 叫做自变量，$x$ 的取值范围 $A$ 叫做函数的定义域；与 $x$ 对应的 $y$ 值叫做函数值，函数值的集合 $\{f(x)\mid x\in A\}$ 叫做函数的值域。
+
+\vspace{1\baselineskip}
+函数的三要素:
+
+\begin{center}
+\small
+\setlength{\tabcolsep}{6pt}
+\renewcommand{\arraystretch}{1.65}
+\begin{tabular}{|c|p{0.72\textwidth}|}
+\hline
+\textbf{定义域} & 函数的定义域是自变量的取值范围。 \\
+\hline
+\textbf{对应关系} & 对应关系 $f$ 是函数的核心。按照这一“程序”或“方法”，从定义域中任取一个 $x$，都能得到唯一的函数值 $y$ 与之对应。 \\
+\hline
+\textbf{值域} & 函数的值域是函数值的集合。通常一个函数的定义域和对应关系确定后，它的值域也随之确定。 \\
+\hline
+\end{tabular}
+\end{center}
+
+函数的四个特征：
+
+\begin{center}
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{|c|p{0.7\textwidth}|}
+\hline
+\textbf{非空性} & $A,B$ 必须为非空数集。 \\
+\hline
+\textbf{任意性} & 定义域中的每一个元素都有函数值。 \\
+\hline
+\textbf{唯一性} & 每一个自变量有且仅有唯一的函数值与之对应。 \\
+\hline
+\textbf{方向性} & 函数是一个从定义域到值域的对应关系。 \\
+\hline
+\end{tabular}
+\end{center}
+
+\vspace{0.8\baselineskip}
+
+如果两个函数的定义域相同，并且对应关系完全一致，即相同的自变量对应的函数值也相同，那么这两个函数是同一个函数。
+
+\vspace{0.8\baselineskip}
+\noindent\textbf{几种常见函数的定义域和值域：}
+
+\begin{enumerate}
+    \item 一次函数 $f(x)=kx+b\ (k\neq 0)$ 的定义域是 $\mathbb{R}$，值域是 $\mathbb{R}$。
+    \item 反比例函数 $f(x)=\dfrac{k}{x}\ (k\neq 0)$ 的定义域是 $\{x\mid x\neq 0\}$，值域是 $\{y\mid y\neq 0\}$。
+    \item 二次函数 $f(x)=ax^2+bx+c\ (a\neq 0)$ 的定义域是 $\mathbb{R}$。当 $a>0$ 时，值域是
+    \[
+    \left\{y\mid y\geq f\!\left(-\frac{b}{2a}\right)=\frac{4ac-b^2}{4a}\right\};
+    \]
+    当 $a<0$ 时，值域是
+    \[
+    \left\{y\mid y\leq f\!\left(-\frac{b}{2a}\right)=\frac{4ac-b^2}{4a}\right\}.
+    \]
+\end{enumerate}
+
+\begin{center}
+    \subsection*{跟踪训练}
+\end{center}
+
+\noindent\textbf{1.} 求解下列函数的定义域。
+
+\begin{enumerate}[label=(\arabic*)]
+    \item $\dfrac{1}{x-1}+\ln x$；
+    \item $\sin(ax^2+bx+c)$；
+    \item $x^{-\frac{1}{2}}$；
+    \item $\log_{10}(\tan x)$。
+\end{enumerate}
+
+\vspace{1.2\baselineskip}
+
+\noindent\textbf{2.} 求出满足下述条件的函数解析式。
+
+\begin{enumerate}[label=(\arabic*)]
+    \item $f(x-1)=x^2$；
+    \item $f\!\left(\dfrac{1}{x}\right)=\dfrac{x}{x^3-1}$；
+    \item $f(x)-f\!\left(\dfrac{1}{x}\right)=e^x$；
+    \item $f(x)=f(-x)-x^3$。
+\end{enumerate}
+
+\vspace{1.2\baselineskip}
+
+\noindent\textbf{3.}（抽象函数定义域问题）
+
+\begin{enumerate}[label=(\arabic*)]
+    \item 若 $f(x)$ 的定义域为 $[1,3)$，则 $f(x-1)$ 的定义域为\underline{\hspace{2.8cm}}；
+    \item 若 $f(x-1)$ 的定义域为 $(1,+\infty)$，则 $f(x)$ 的定义域为\underline{\hspace{2.8cm}}。
+\end{enumerate}
+
+\vspace{1.2\baselineskip}
+
+\noindent\textbf{4.}（函数相等问题）判断两函数是否相等。
+
+\begin{enumerate}[label=(\arabic*)]
+    \item $\sqrt{x^2}$ 和 $(\sqrt{x})^2$；
+    \item $e^{\ln x}$ 和 $x$。
+\end{enumerate}
+
+\vspace{1\baselineskip}
+\textcolor{blue}{知识点2.}函数的单调性
+\vspace{1\baselineskip}
+
+设函数 $f(x)$ 的定义域为 $D$，区间 $I\subseteq D$。
+
+若对任意 $x_1,x_2\in I$，当 $x_1<x_2$ 时恒有 $f(x_1)<f(x_2)$，则称 $f(x)$ 在 $I$ 上\textbf{单调递增}；
+
+若对任意 $x_1,x_2\in I$，当 $x_1<x_2$ 时恒有 $f(x_1)>f(x_2)$，则称 $f(x)$ 在 $I$ 上\textbf{单调递减}。
+
+\vspace{0.8\baselineskip}
+\noindent\textbf{等价判定式}
+\begin{enumerate}[label=(\arabic*)]
+    \item 对任意 $x_1,x_2\in I$，
+    \[
+    (x_1-x_2)\bigl[f(x_1)-f(x_2)\bigr]>0
+    \]
+    $\Longleftrightarrow$ $f(x)$ 在 $I$ 上单调递增；
+    \item 对任意 $x_1,x_2\in I$，
+    \[
+    (x_1-x_2)\bigl[f(x_1)-f(x_2)\bigr]<0
+    \]
+    $\Longleftrightarrow$ $f(x)$ 在 $I$ 上单调递减。
+\end{enumerate}
+
+\vspace{0.8\baselineskip}
+\noindent\textbf{判断单调性的常用方法}
+\begin{enumerate}[label=(\arabic*)]
+    \item 定义法；
+    \item 复合法（同增异减）：内外层同增或同减，复合后递增；一增一减，复合后递减；
+    \item 组合法：增＋增＝增，减＋减＝减，增－减＝增，增×增＝增（若两函数均大于0）；
+    \item 导数法：在区间内 $f'(x)>0$（$<0$）则递增（递减）；
+    \item 记忆法：熟悉典型初等函数的增减性，例如对勾函数。
+\end{enumerate}
+
+\vspace{0.8\baselineskip}
+\noindent\textbf{注意}
+
+讨论单调性必须先定区间。比如 $y=\dfrac{1}{x}$ 在 $(-\infty,0)$ 和 $(0,+\infty)$ 上都递减，但不能说它在 $(-\infty,0)\cup(0,+\infty)$ 上递减，也不能说它在 $\mathbb{R}$ 上递减。
+
+\begin{tabular}{|c|>{\centering\arraybackslash}m{8cm}|>{\centering\arraybackslash}m{4cm}|}
+    \hline
+    名称 & 定义 & 几何意义 \\
+    \hline
+    函数的最大值 
+    & 一般地，设函数$y=f(x)$的定义域为$D$，如果存在实数$M$满足：\newline
+    (1) $\forall x \in D$，都有$f(x) \leqslant M$；\newline
+    (2) $\exists x_0 \in D$，使得$f(x_0) = M$。\newline
+    那么，我们称$M$是函数$y=f(x)$的最大值。
+    & 函数的最大值对应图象最高点的纵坐标。 \\
+    \hline
+    函数的最小值
+    & 一般地，设函数$y=f(x)$的定义域为$D$，如果存在实数$m$满足：\newline
+    (1) $\forall x \in D$，都有$f(x) \geqslant m$；\newline
+    (2) $\exists x_0 \in D$，使得$f(x_0) = m$。\newline
+    那么，我们称$m$是函数$y=f(x)$的最小值。
+    & 函数的最小值对应图象最低点的纵坐标。 \\
+    \hline
+\end{tabular}
+\vspace{1\baselineskip}
+
+通过函数单调性研究函数最值的方法：
+\begin{enumerate}[label=(\arabic*)]
+    \item 如果函数 $y = f(x)$ 在区间 $[a, b]$ 上单调递增，那么函数 $y = f(x), x \in [a, b]$ 的最大值为 $f(b)$，最小值为 $f(a)$。
+    \item 如果函数 $y = f(x)$ 在区间 $[a, b]$ 上单调递减，那么函数 $y = f(x), x \in [a, b]$ 的最大值为 $f(a)$，最小值为 $f(b)$。
+    \item 如果函数 $y = f(x)$ 在区间 $[a, b]$ 上单调递增，在区间 $[b, c]$ 上单调递减，那么函数 $y = f(x), x \in [a, c]$ 在 $x = b$ 处有最大值 $f(b)$，如图 $\mathrm{(1)}$；
+    \item 如果函数 $y = f(x)$ 在区间 $[a, b]$ 上单调递减，在区间 $[b, c]$ 上单调递增，那么函数 $y = f(x), x \in [a, c]$ 在 $x = b$ 处有最小值 $f(b)$，如图 $\mathrm{(2)}$。
+\end{enumerate}
+
+\begin{figure}[H]
+        \centering
+        \includegraphics[width=0.5\textwidth]{最值.png} 
+    \end{figure}
+
+\begin{center}
+    \subsection*{跟踪练习}
+\end{center}
+
+
+\noindent\textbf{1.}研究函数$y=x+\frac{1}{x}$的单调性
+
+\vspace{5\baselineskip}
+
+\noindent\textbf{2.}求下列函数的单调区间
+\begin{enumerate}[label=(\arabic*)]
+    \item $y=|x^2+2x-3|$；
+    \item $y=-x^2+2|x|+1$;
+    \item $y=\frac{2x^2-3}{x}$
+\end{enumerate}
+
+\newpage
+
+\noindent\textbf{3.} 若函数满足对任意 $x_1,x_2$，
+$(x_1-x_2)\bigl[f(x_1)-f(x_2)\bigr]<0,$
+则 $f(1)$，$f(\log_2 3)$，$f\!\left(e^{-0.1}\right)$ 的大小关系是\underline{\hspace{3cm}}。
+
+\vspace{1.2\baselineskip}
+
+\noindent\textbf{4.} 已知函数 $f(x)$ 在定义域 $[0,+\infty)$ 上单调递减，则 $f(1-x^2)$ 的单调递减区间是\underline{\hspace{3cm}}。
+
+\vspace{1.2\baselineskip}
+
+\noindent\textbf{5.} 若函数
+\[
+f(x)=
+\begin{cases}
+x^2, & x>1,\\
+\left(4-\dfrac{a}{2}\right)x-1, & x\leq 1
+\end{cases}
+\]
+在 $\mathbb{R}$ 上是增函数，则 $a$ 的取值范围是\underline{\hspace{2.8cm}}。
+
+\begin{tasks}(2)
+    \task $(1,+\infty)$
+    \task $[4,8)$
+    \task $[1,4)$
+    \task $[2,8)$
+\end{tasks}
+
+\vspace{1.2\baselineskip}
+
+\noindent\textbf{6.} 已知函数
+\[
+f(x)=
+\begin{cases}
+-x^2-2ax-a, & x<0,\\
+e^x+\ln(x+1), & x\geq 0
+\end{cases}
+\]
+在 $\mathbb{R}$ 上单调递增，则 $a$ 取值的范围是\underline{\hspace{2.8cm}}。
+
+\begin{tasks}(2)
+    \task $(-\infty,0]$
+    \task $[-1,0]$
+    \task $[-1,1]$
+    \task $[0,+\infty)$
+\end{tasks}
+
+\vspace{1\baselineskip}
+\textcolor{blue}{知识点3.}函数的周期性
+\vspace{1\baselineskip}
+
+设函数 $f(x)$ 的定义域为 $D$。若存在非零常数 $T$，使得对任意 $x\in D$（且 $x+T\in D$）都有
+\[
+f(x+T)=f(x),
+\]
+则称 $f(x)$ 为\textbf{周期函数}，$T$ 称为其一个周期；若存在最小正数 $T_0$ 满足上式，则称 $T_0$ 为\textbf{最小正周期}。
+例如题目中提到正弦函数$\sin(x)$的周期是$4\pi$，我们有应当认定这是真命题，我们常说的正余弦函数的周期是$2\pi$，事实上是说他们的最小正周期是$2\pi$。
+
+\vspace{0.8\baselineskip}
+\noindent\textbf{基本结论}
+\begin{enumerate}[label=(\arabic*)]
+    \item 若 $T$ 是周期，则 $kT$（$k\in\mathbb{Z},k\neq 0$）也是周期；
+    \item 题目要求求周期时通常指的是最小正周期；
+    \item 周期题先审定义域，再谈周期。
+\end{enumerate}
+
+\vspace{0.8\baselineskip}
+\noindent\textbf{常用结构结论}
+\begin{enumerate}[label=(\arabic*)]
+    \item 若 $f(x+a)=-f(x)$，则 $2a$ 是 $f(x)$ 的一个周期；
+    \item 若 $f(x+a)=\dfrac{1}{f(x)}$，则 $2a$ 是 $f(x)$ 的一个周期；
+    \item 若 $f(x+a)=-\dfrac{1}{f(x)}$，则 $2a$ 是 $f(x)$ 的一个周期。
+\end{enumerate}
+
+\begin{center}
+    \subsection*{跟踪练习}
+\end{center}
+
+\noindent\textbf{1.}函数$\displaystyle y=\frac{2\tan x}{1-\tan^2 x}$的最小正周期是\underline{\hspace{3cm}}。
+
+\newpage
+\textcolor{blue}{知识点4.}函数的奇偶性与对称性
+\vspace{1\baselineskip}
+
+\noindent\textbf{1. 奇偶性定义}
+\vspace{0.7\baselineskip}
+
+设函数 $f(x)$ 的定义域关于原点对称。
+\begin{enumerate}[label=(\arabic*)]
+    \item 若对任意 $x$ 都有 $f(-x)=f(x)$，则 $f(x)$ 为偶函数（图象关于 $y$ 轴对称）；
+    \item 若对任意 $x$ 都有 $f(-x)=-f(x)$，则 $f(x)$ 为奇函数（图象关于原点中心对称）。
+\end{enumerate}
+
+\noindent\textbf{注：}奇函数、偶函数的定义域必须关于原点对称；若奇函数在 $x=0$ 处有定义，则 $f(0)=0$。
+
+\vspace{0.8\baselineskip}
+\noindent\textbf{2. 常见函数奇偶性}
+\begin{enumerate}[label=(\arabic*)]
+    \item 常见奇函数：$x^{2k+1}$（$k\in\mathbb{N}$）、$\sin x$、$\tan x$、$ax+\dfrac{b}{x}$；
+    \item 常见偶函数：$x^{2k}$（$k\in\mathbb{N}^*$）、$\cos x$.
+\end{enumerate}
+
+\vspace{0.8\baselineskip}
+\noindent\textbf{3. 运算规律（在有意义的定义域内）}
+\vspace{0.8\baselineskip}
+
+\begin{tabular}{|c|c|c|c|c|c|}
+    \hline
+    $f(x)$ & $g(x)$ & $f(x)+g(x)$ & $f(x)-g(x)$ & $f(x)g(x)$ & $f(g(x))$ \\
+    \hline
+    偶函数 & 偶函数 & 偶函数 & 偶函数 & 偶函数 & 偶函数 \\
+    \hline
+    偶函数 & 奇函数 & \multicolumn{2}{c|}{\multirow{2}{*}{不能确定奇偶性}} & 奇函数 & 偶函数 \\
+    \cline{1-2} \cline{5-6}
+    奇函数 & 偶函数 & \multicolumn{2}{c|}{} & 奇函数 & 偶函数 \\
+    \hline
+    奇函数 & 奇函数 & 奇函数 & 奇函数 & 偶函数 & 奇函数 \\
+    \hline
+\end{tabular}
+
+\vspace{0.8\baselineskip}
+\noindent\textbf{4. 奇偶函数与单调性的关系}
+\begin{enumerate}[label=(\arabic*)]
+    \item 奇函数在关于原点对称的两个区间上的单调性相同；
+    \item 偶函数在关于原点对称的两个区间上的单调性相反；
+    \item 若 $f$ 可导且 $f$ 为奇函数，则 $f'$ 为偶函数；若 $f$ 为偶函数，则 $f'$ 为奇函数;
+    \item 若 $f$ 可导且若$f'$为奇函数，则 $f$ 为偶函数；若 $f'$ 为偶函数，则 $f$ 不一定为奇函数（例如$f(x)=x^3+1$）.
+\end{enumerate}
+
+\vspace{0.8\baselineskip}
+\noindent\textbf{5. 一般对称性结论}
+\begin{enumerate}[label=(\arabic*)]
+    \item 若 $f(a+x)=f(b-x)$，则图象关于直线 $x=\dfrac{a+b}{2}$ 轴对称；
+    \item 若 $f(a+x)+f(b-x)=2c$，则图象关于点 $\left(\dfrac{a+b}{2},c\right)$ 中心对称；
+    \item 函数 $f(x)$ 与 $f(2a-x)$ 的图象关于直线 $x=a$ 对称。
+\end{enumerate}
+
+\vspace{0.8\baselineskip}
+\noindent\textbf{6. 平移法判定对称性}
+\begin{enumerate}[label=(\arabic*)]
+    \item $y=f(x)$ 关于点 $(a,b)$ 中心对称 $\Longleftrightarrow$ $g(x)=f(x+a)-b$ 为奇函数；
+    \item $y=f(x)$ 关于直线 $x=a$ 轴对称 $\Longleftrightarrow$ $g(x)=f(x+a)$ 为偶函数。
+\end{enumerate}
+
+\vspace{0.8\baselineskip}
+\noindent\textbf{7. 对称性与周期性}
+
+若函数图象既关于直线 $x=a$ 轴对称，又关于点 $(b,c)$ 中心对称，则该函数是周期函数，且一个周期可取
+\[
+T=4|a-b|.
+\]
+
+\begin{center}
+    \subsection*{跟踪练习}
+\end{center}
+
+\noindent\textbf{1.} 若 $f(x)+g(x)=e^x+x^3$，且 $f(x)$ 为奇函数，$g(x)$ 为偶函数，
+\vspace{0.5\baselineskip}
+
+则 $f(x)=$ \underline{\hspace{3cm}}；\quad $g(x)=$ \underline{\hspace{3cm}}。
+
+\vspace{1.2\baselineskip}
+
+\noindent\textbf{2.} 定义在 $\mathbb{R}$ 上的奇函数 $f(x)$ 满足 $f(x+4)=f(x)$，当 $x\in(0,1)$ 时，$f(x)=3^x$，则
+$f\!\left(\log_3 54\right)=$
+
+\vspace{1.2\baselineskip}
+
+\noindent\textbf{3.} (多选题)(2022新高考一卷)已知函数 $f(x)$ 与其导函数 $f'(x)$ 的定义域均为 $\mathbb{R}$，记 $g(x)=f'(x)$。若
+
+$f\!\left(\dfrac{3}{2}-2x\right)$、$g(2+x)$ 均为偶函数，则\underline{\hspace{1.2cm}}。
+
+\begin{tasks}(2)
+    \task $f(0)=0$
+    \task $g\!\left(-\dfrac{1}{2}\right)=0$
+    \task $f(-1)=f(4)$
+    \task $g(-1)=g(2)$
+\end{tasks}
+
+\begin{center}
+    \subsection*{微专题：对勾函数}
+\end{center}
+
+我们将函数$\displaystyle y=ax+\frac{b}{x},a>0,b>0$称为\textbf{对勾函数}.
+
+\begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\textwidth]{对勾.png} % 替换为你的图片文件名
+
+\end{figure}
+
+对勾函数的性质如下：
+\vspace{1.2\baselineskip}
+
+\begin{enumerate}[label=(\arabic*)]
+    \item 定义域与值域：定义域为 $\{x\mid x\neq 0\}$，值域为 $\{y\mid y\ge 2\sqrt{ab}\  or \ y\le -2\sqrt{ab}\}$;
+    \item 单调性：在 $(-\infty,-\sqrt{\frac{b}{a}})$ 上单调递增，在 $(-\sqrt{\frac{b}{a}},0)$ 上单调递减，在 $(0,\sqrt{\frac{b}{a}})$ 上单调递减，在 $(\sqrt{\frac{b}{a}},+\infty)$ 上单调递增;
+    \item 奇偶性：对勾函数为奇函数;
+    \item 渐近线：对勾函数有两条渐近线，分别是 $x=0$ 和 $y=ax$;
+    \item 最值：若讨论对勾函数的两支，则对勾函数无最值，若单独讨论对勾函数在第一象限的一支，则对勾函数有最小值 $2\sqrt{ab}$，若讨论其在第三象限的一支，则对勾函数有最大值 $-2\sqrt{ab}$;
+    \item 极值：对勾函数有一个极大值点和一个极小值点，分别为 $x=-\sqrt{\frac{b}{a}}$ 和 $x=\sqrt{\frac{b}{a}}$.
+\end{enumerate}
+
+\newpage
+\noindent\textbf{例1.}求函数$\displaystyle y=2^x+\frac{1}{2^x}$的最小值.
+\vspace{2\baselineskip}
+
+\noindent\textbf{例2.}若函数$\displaystyle y=x+\frac{b}{x}$在区间$[b,+\infty)$内有极小值，则$b$的取值范围是\underline{\hspace{3cm}}.
+\vspace{2\baselineskip}
+
+\noindent\textbf{例3.}设函数$\displaystyle f(x)=\frac{x^2+x+16}{x},(2 \le x \le a)$，其中实数$a>2$，若$f(x)$的取值范围为$[9,11]$，则$a$的取值范围为\underline{\hspace{3cm}}.
+\vspace{2\baselineskip}
+
+\subsection{初等函数}
+
+\vspace{1\baselineskip}
+\textcolor{blue}{知识点1.}幂函数
+\vspace{1\baselineskip}
+
+幂函数是指形如 $y=x^\alpha $ 的函数，其中 $\alpha $ 是一个实数。幂函数的定义域和值域取决于指数 $a$ 的取值情况：
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.4\textwidth]{幂函数.png}
+\end{figure}
+
+\begin{tabular}{|>{\centering\arraybackslash}m{1.2cm}|>{\centering\arraybackslash}m{1cm}|>{\centering\arraybackslash}m{1.8cm}|>{\centering\arraybackslash}m{1.3cm}|>{\centering\arraybackslash}m{2.2cm}|>{\centering\arraybackslash}m{2.8cm}|}
+    \hline
+    函数 & $y=x$ & $y=x^2$ & $y=x^3$ & $y=x^{\frac{1}{2}}$ & $y=x^{-1}$ \\
+    \hline
+    定义域 & $\mathbf{R}$ & $\mathbf{R}$ & $\mathbf{R}$ & $[0, +\infty)$ & $(-\infty,0)\cup(0, +\infty)$ \\
+    \hline
+    值域 & $\mathbf{R}$ & $[0, +\infty)$ & $\mathbf{R}$ & $[0, +\infty)$ & $(-\infty,0)\cup(0, +\infty)$ \\
+    \hline
+    奇偶性 & 奇函数 & 偶函数 & 奇函数 & 既不是奇函数，也不是偶函数 & 奇函数 \\
+    \hline
+    单调性 & 增函数 & 在$(0, +\infty)$上递增，在$(-\infty,0]$上递减 & 增函数 & 增函数 & 在$(-\infty,0)$和$(0,+\infty)$上递减 \\
+    \hline
+    过定点 & \multicolumn{5}{c|}{点$(1,1)$} \\
+    \hline
+\end{tabular}
+\newpage
+
+接下来我们研究对于不同的 $\alpha $，幂函数的定义域：
+
+\begin{enumerate}
+    \item 当 $\alpha $ 是正整数时，幂函数的定义域是 $\mathbb{R}$；
+    \item 当 $\alpha $ 是负整数时，幂函数的定义域是 $(-\infty,0)\cup(0, +\infty)$；
+    \item 当 $\alpha $ 是正分数且分母为奇数时，幂函数的定义域是 $\mathbb{R}$；
+    \item 当 $\alpha $ 是正分数且分母为偶数时，幂函数的定义域是 $[0, +\infty)$.
+\end{enumerate}
+
+\vspace{1\baselineskip}
+
+接下来我们研究第一象限内幂函数图像随$\alpha $的变化而发生的规律：
+
+\begin{enumerate}
+    \item 当$\alpha >0$时，$\alpha$越大，其对应的幂函数图像在$[0,1]$上越靠下，在$[1,+\infty)$上越靠上；
+    \item 当$\alpha <0$时，$\alpha$越大，其对应的幂函数图像在$[0,1]$上越靠下，在$[1,+\infty)$上越靠上.
+\end{enumerate}
+\vspace{1\baselineskip}
+
+\begin{center}
+    \subsection*{跟踪训练}
+\end{center}
+
+\noindent\textbf{1.}（2024・河南省开封市五校期末）已知幂函数 $f(x)$ 的图象过点 $\left(8,\dfrac{\sqrt{2}}{4}\right)$，则 $f(x-3x^2)$ 的定义域为\underline{\hspace{2.8cm}}。
+
+\begin{tasks}(2)
+    \task $(0,3)$
+    \task $\left(0,\dfrac{1}{3}\right)$
+    \task $(0,3]$
+    \task $\left[0,\dfrac{1}{3}\right]$
+\end{tasks}
+
+\vspace{0.8\baselineskip}
+
+\noindent\textbf{2.} 比较下列各题中两个数的大小：
+\begin{enumerate}[label=(\arabic*)]
+    \item $2\cdot 3^{\frac{3}{4}}$，$2\cdot 4^{\frac{3}{4}}$；
+    \item $(\sqrt{2})^{-\frac{3}{2}}$，$(\sqrt{3})^{-\frac{3}{2}}$；
+    \item $(-0.31)^{\frac{6}{5}}$，$0.35^{\frac{6}{5}}$。
+\end{enumerate}
+
+\vspace{3\baselineskip}
+
+\vspace{1\baselineskip}
+\textcolor{blue}{知识点2.}指数函数
+\vspace{1\baselineskip}
+
+指数的运算法则：
+\begin{center}
+$a^m\cdot a^n=a^{m+n}$ \;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;$\dfrac{a^m}{a^n}=a^{m-n}$
+\vspace{1\baselineskip}
+
+$(a^m)^n=a^{mn}$\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;$(ab)^n=a^n b^n$
+
+\end{center}
+
+\vspace{1\baselineskip}
+一般地, 函数 $y = a^x\ (a > 0, 且\ a \neq 1)$ 叫做指数函数, 其中指数 $x$ 是自变量, 定义域是 $\mathbf{R}$。($a$ 是一个常量)
+
+\begin{center}
+\begin{tabular}{|>{\centering\arraybackslash}m{1.2cm}|>{\centering\arraybackslash}m{2cm}|>{\centering\arraybackslash}m{5cm}|>{\centering\arraybackslash}m{5cm}|}
+    \hline
+    \multicolumn{2}{|c|}{底数} & $a>1$ & $0<a<1$ \\
+    \hline
+    \multicolumn{2}{|c|}{图象}
+    & \begin{tikzpicture}[scale=0.8, >=Stealth]
+        \draw[->] (-2.2,0) -- (2.2,0) node[right] {$x$};
+        \draw[->] (0,-0.5) -- (0,3.2) node[above] {$y$};
+        \node[below left] at (0,0) {$O$};
+        \draw[dashed] (-2.2,1) -- (2.2,1) node[right] {$y=1$};
+        \draw[thick, domain=-2:1.3, smooth] plot (\x, {2^\x}) node[right] {$y=a^x$};
+        \fill (0,1) circle (1.8pt);
+        \node[above right] at (0,1) {$(0,1)$};
+    \end{tikzpicture}
+    & \begin{tikzpicture}[scale=0.8, >=Stealth]
+        \draw[->] (-2.2,0) -- (2.2,0) node[right] {$x$};
+        \draw[->] (0,-0.5) -- (0,3.2) node[above] {$y$};
+        \node[below left] at (0,0) {$O$};
+        \draw[dashed] (-2.2,1) -- (2.2,1) node[right] {$y=1$};
+        \draw[thick, domain=-1.3:2, smooth] plot (\x, {(1/2)^\x}) node[right] {$y=a^x$};
+        \fill (0,1) circle (1.8pt);
+        \node[above right] at (0,1) {$(0,1)$};
+    \end{tikzpicture} \\
+    \hline
+    \multirow{5}{*}{\centering 性质}
+    & 定义域 & \multicolumn{2}{c|}{$\mathbf{R}$} \\
+    \cline{2-4}
+    & 值域 & \multicolumn{2}{c|}{$(0, +\infty)$} \\
+    \cline{2-4}
+    & 定点 & \multicolumn{2}{c|}{图象过定点$(0,1)$，即$x=0$时，$y=1$} \\
+    \cline{2-4}
+    & 单调性 & 增函数 & 减函数 \\
+    \cline{2-4}
+    & 函数值的变化情况
+    & 当$x>0$时，$a^x>1$，\newline 当$x=0$时，$a^x=1$，\newline 当$x<0$时，$0<a^x<1$
+    & 当$x>0$时，$0<a^x<1$，\newline 当$x=0$时，$a^x=1$，\newline 当$x<0$时，$a^x>1$ \\
+    \hline
+    \multicolumn{2}{|c|}{对称性}
+    & \multicolumn{2}{c|}{函数$y=a^x$与$y=\left(\dfrac{1}{a}\right)^x$的图象关于$y$轴对称} \\
+    \hline
+\end{tabular}
+\end{center}
+\vspace{1\baselineskip}
+
+底数$a$对指数函数图像的影响：
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.4\textwidth]{指数.png}
+\end{figure}
+
+\begin{enumerate}[label=(\arabic*)]
+    \item 指数函数 \(y = a^x\ (a > 1)\) 的底数越大，函数图象在 \(y\) 轴右侧部分越靠近 \(y\) 轴，简记为“底大图高”；
+    \item 指数函数 \(y = a^x\ (0 < a < 1)\) 的底数越小，函数图象在 \(y\) 轴左侧部分越靠近 \(y\) 轴，简记为“底大图低”。
+\end{enumerate}
+
+\begin{center}
+    \subsection*{跟踪训练}
+\end{center}
+
+\noindent\textbf{1.} 已知函数
+\[
+f(x)=
+\begin{cases}
+\left(\dfrac{1}{2}\right)^x-7, & x<0,\\
+\sqrt{x}, & x\ge 0,
+\end{cases}
+\]
+若 $f(a)<1$，则实数 $a$ 的取值范围是\underline{\hspace{2.8cm}}。
+
+\begin{tasks}(2)
+    \task $(-\infty,-3)$
+    \task $(1,+\infty)$
+    \task $(-3,1)$
+    \task $(-\infty,-3)\cup(1,+\infty)$
+\end{tasks}
+
+\vspace{0.8\baselineskip}
+
+\noindent\textbf{2.}（2023新课标一卷）设函数 $f(x)=2^{x(x-a)}$ 在区间 $(0,1)$ 上单调递减，则 $a$ 的取值范围是\underline{\hspace{2.8cm}}。
+
+\begin{tasks}(2)
+    \task $(-\infty,-2]$
+    \task $[-2,0)$
+    \task $(0,2]$
+    \task $[2,+\infty)$
+\end{tasks}
+
+\vspace{0.8\baselineskip}
+
+\noindent\textbf{3.}（2023全国乙卷）已知函数 $f(x)=\dfrac{xe^x}{e^{ax}-1}$ 是偶函数，则 $a=$ \underline{\hspace{2.8cm}}。
+
+\begin{tasks}(4)
+    \task $-2$
+    \task $-1$
+    \task $1$
+    \task $2$
+\end{tasks}
+
+\vspace{1.2\baselineskip}
+
+\noindent\textbf{4.} [教材改编 P117 例3] 比较下列各题中两个值的大小：
+\begin{enumerate}[label=(\arabic*)]
+    \item $\left(\dfrac{5}{7}\right)^{-1.8}$，$\left(\dfrac{5}{7}\right)^{-2.5}$；
+    \item $\left(\dfrac{2}{3}\right)^{-0.5}$，$\left(\dfrac{3}{4}\right)^{-0.5}$；
+    \item $0.2^{0.3}$，$0.3^{0.2}$。
+\end{enumerate}
+
+\vspace{1.2\baselineskip}
+
+\noindent\textbf{5.} 求满足下列条件的 $x$ 的取值范围：
+\begin{enumerate}[label=(\arabic*)]
+    \item $3^{x-1}>9^x$；
+    \item $0.2^x<25$；
+    \item $a^{-5x}>a^{x+7}\ (a>0,\ a\ne 1)$。
+\end{enumerate}
+
+\vspace{1.2\baselineskip}
+
+\noindent\textbf{6.} 若函数 $f(x)=\dfrac{a}{2^x-1}+\dfrac{1}{2}$ 是奇函数，则实数 $a$ 的值是\underline{\hspace{3cm}}。
+
+\vspace{1.2\baselineskip}
+
+\noindent\textbf{7.}（2021新高考一卷）已知函数 $f(x)=x^3\left(a\cdot 2^x-2^{-x}\right)$ 是偶函数，则 $a=$ \underline{\hspace{3cm}}。
+
+\vspace{3\baselineskip}
+\textcolor{blue}{知识点3.}对数函数
+\vspace{1\baselineskip}
+
+对数运算法则：
+
+$$\log_a(xy) = \log_a x + \log_a y$$
+$$\log_a\left(\frac{x}{y}\right) = \log_a x - \log_a y$$
+$$\log_{a^m}(x^n) = \frac{n}{m} \log_a x$$
+$$ \frac{\log_b x}{\log_b a}=\log_a x $$
+$$a^{\log_a x} = x$$
+
+一般地, 函数 \(y = \log_a x\ (a > 0, 且\ a \neq 1)\) 叫做对数函数, 其中 \(x\) 是自变量, 定义域是 \((0, +\infty)\).
+
+\begin{center}
+\begin{tabular}{|>{\centering\arraybackslash}m{1.2cm}|>{\centering\arraybackslash}m{2cm}|>{\centering\arraybackslash}m{5cm}|>{\centering\arraybackslash}m{5cm}|}
+    \hline
+    \multicolumn{2}{|c|}{底数} & $a>1$ & $0<a<1$ \\
+    \hline
+    \multicolumn{2}{|c|}{图象}
+    & \begin{tikzpicture}[scale=0.8, >=Stealth]
+        \draw[->] (-0.5,0) -- (4.2,0) node[right] {$x$};
+        \draw[->] (0,-2.5) -- (0,2.2) node[above] {$y$};
+        \node[below left] at (0,0) {$O$};
+        \draw[dashed] (1,-2.5) -- (1,2.2) node[above] {$x=1$};
+        \draw[thick, domain=0.1:4, smooth] plot (\x, {ln(\x)/ln(2)}) node[right] {$y=\log_a x$};
+        \fill (1,0) circle (1.8pt);
+        \node[below right] at (1,0) {$(1,0)$};
+    \end{tikzpicture}
+    & \begin{tikzpicture}[scale=0.8, >=Stealth]
+        \draw[->] (-0.5,0) -- (4.2,0) node[right] {$x$};
+        \draw[->] (0,-2.5) -- (0,2.2) node[above] {$y$};
+        \node[below left] at (0,0) {$O$};
+        \draw[dashed] (1,-2.5) -- (1,2.2) node[above] {$x=1$};
+        \draw[thick, domain=0.1:4, smooth] plot (\x, {ln(\x)/ln(1/2)}) node[right] {$y=\log_a x$};
+        \fill (1,0) circle (1.8pt);
+        \node[above right] at (1,0) {$(1,0)$};
+    \end{tikzpicture} \\
+    \hline
+    \multirow{5}{*}{\centering 性质}
+    & 定义域 & \multicolumn{2}{c|}{$(0, +\infty)$} \\
+    \cline{2-4}
+    & 值域 & \multicolumn{2}{c|}{$\mathbf{R}$} \\
+    \cline{2-4}
+    & 定点 & \multicolumn{2}{c|}{图象过定点$(1,0)$，即$x=1$时，$y=0$} \\
+    \cline{2-4}
+    & 单调性 & 增函数 & 减函数 \\
+    \cline{2-4}
+    & 对称性 & \multicolumn{2}{c|}{底数互为倒数的两个对数函数的图象关于$x$轴对称} \\
+    \hline
+\end{tabular}
+\end{center}
+\vspace{1\baselineskip}
+
+底数$a$对对数函数图像的影响：
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.4\textwidth]{对数.png}
+\end{figure}
+
+\begin{enumerate}[label=(\arabic*)]
+    \item 上下比较：在直线 \(x=1\) 的右侧，当 \(a>1\) 时，\(a\) 越大，图象越靠近 \(x\) 轴；当 \(0<a<1\) 时，\(a\) 越小，图象越靠近 \(x\) 轴（即两个单调性相同的对数函数，它们在直线 \(x=1\) 右侧的图象是“底大图低”）。
+    \item 左右比较：比较图象与直线 \(y=1\) 的交点，交点的横坐标（即相应对数函数的底数）越大，对应的对数函数的底数越大。
+\end{enumerate}
+
+
+\vspace{1\baselineskip}
+
+\begin{tcolorbox}[colback=blue!10,colframe=blue!70!black,title=反函数的定义与性质,fonttitle=\bfseries]
+\textbf{1. 反函数的定义}
+
+一般地，对于函数 $y=f(x)\ (x\in A)$，设它的值域为 $C$。若可由它们的对应关系写成 $x=\varphi(y)$，并且对每个 $y\in C$，在 $A$ 中都有唯一的 $x$ 与之对应，则称 $x=\varphi(y)$ 表示 $x$ 是自变量 $y$ 的函数。这样的函数叫做 $y=f(x)$ 的反函数，记作 $y=f^{-1}(x)$。
+
+例如，对数函数 $y=\log_a x\ (a>0,\ a\ne 1)$ 是指数函数 $y=a^x\ (a>0,\ a\ne 1)$ 的反函数。
+
+\vspace{0.6\baselineskip}
+\textbf{2. 反函数的性质}
+\begin{enumerate}[label=(\arabic*)]
+    \item 互为反函数的两个函数的图象关于直线 $y=x$ 对称；
+    \item 若互为反函数的两个函数是同一个函数，则其图象关于直线 $y=x$ 对称；
+    \item 若点 $(a,b)$ 在函数 $y=f(x)$ 的图象上，则点 $(b,a)$ 在其反函数图象上；反之亦然；
+    \item 互为反函数的两个函数单调性相同；
+    \item 互为反函数的两个函数的定义域和值域互换；
+    \item 单调函数必有反函数。
+\end{enumerate}
+\end{tcolorbox}
+\vspace{1\baselineskip}
+
+\begin{center}
+    \subsection*{跟踪训练}
+\end{center}
+
+
+\noindent\textbf{1.} 设 $f(x)=\sqrt{\log_{0.5}(4x-3)}$，则函数 $f\!\left(\dfrac{x}{2}+1\right)$ 的定义域为\underline{\hspace{2.8cm}}。
+
+\begin{tasks}(2)
+    \task $\left(\dfrac{3}{4},1\right]$
+    \task $[1,+\infty)$
+    \task $\left(-\dfrac{1}{2},0\right]$
+    \task $[0,+\infty)$
+\end{tasks}
+
+\vspace{0.8\baselineskip}
+
+\noindent\textbf{2.}（2024・北京171中学调研）若函数 $f(x)=\log_2\!\left(x^2-ax+3a\right)$ 在 $[2,+\infty)$ 上是增函数，则实数 $a$ 的取值范围是\underline{\hspace{2.8cm}}。
+
+\begin{tasks}(2)
+    \task $(-\infty,4]$
+    \task $(-4,4]$
+    \task $(-4,+\infty)$
+    \task $[-4,4)$
+\end{tasks}
+
+\vspace{0.8\baselineskip}
+
+\noindent\textbf{3.}（2023・新华中学二月考）设 $a,b,c$ 都是正数，且 $3^a=4^b=6^c$，那么\underline{\hspace{2.8cm}}。
+
+\begin{tasks}(2)
+    \task $\dfrac{1}{c}=\dfrac{1}{a}+\dfrac{1}{b}$
+    \task $\dfrac{2}{c}=\dfrac{2}{a}+\dfrac{1}{b}$
+    \task $\dfrac{1}{c}=\dfrac{2}{a}+\dfrac{2}{b}$
+    \task $\dfrac{2}{c}=\dfrac{1}{a}+\dfrac{2}{b}$
+\end{tasks}
+
+\vspace{0.8\baselineskip}
+
+\noindent\textbf{4.}（2022・河西期末）设函数 $f(x)=\ln|2x+1|-\ln|2x-1|$，则 $f(x)$\underline{\hspace{2.8cm}}。
+
+\begin{tasks}(1)
+    \task 是奇函数，且在 $(-\infty,-\dfrac{1}{2})$ 上单调递减
+    \task 是奇函数，且在 $\left(-\dfrac{1}{2},\dfrac{1}{2}\right)$ 上单调递减
+    \task 是偶函数，且在 $(-\infty,-\dfrac{1}{2})$ 上单调递增
+    \task 是偶函数，且在 $\left(\dfrac{1}{2},+\infty\right)$ 上单调递增
+\end{tasks}
+
+\newpage
+
+\noindent\textbf{5.} 求下列函数的单调区间：
+\begin{enumerate}[label=(\arabic*)]
+    \item $y=\log_{\frac{1}{2}}\!\left(x^2+4x-12\right)$；
+    \item $y=\left(\log_{0.4}x\right)^2-2\log_{0.4}x+2$。
+\end{enumerate}
+
+\vspace{1.2\baselineskip}
+
+\noindent\textbf{6.} 比较下列各组中两个值的大小：
+\begin{enumerate}[label=(\arabic*)]
+    \item $\ln 2$，$\ln 0.9$；
+    \item $\log_a 5.1$，$\log_a 5.9\ (a>0,\ a\ne 1)$；
+    \item $\log_3 5$，$\log_4 5$；
+    \item $\log_6 7$，$\log_7 6$；
+    \item $\log_3\pi$，$\log_2 0.8$。
+\end{enumerate}
+
+\vspace{1.2\baselineskip}
+
+\noindent\textbf{7.} 解下列不等式：
+\begin{enumerate}[label=(\arabic*)]
+    \item $\log_{\frac{1}{7}}x>\log_{\frac{1}{7}}(4-x)$；
+    \item $\log_x\dfrac{1}{2}>1$；
+    \item $\log_a(2x-5)>\log_a(x-1)$。
+\end{enumerate}
+
+\vspace{1.2\baselineskip}
+
+\noindent\textbf{8.} 已知 $2^x=5^y=m$，且 $\dfrac{1}{x}+\dfrac{1}{y}=2$，则 $m=$ \underline{\hspace{2.8cm}}。
+
+\vspace{1.2\baselineskip}
+
+\noindent\textbf{9.} 已知
+$f(x)=
+\begin{cases}
+4^x+1, & x\ge 1,\\
+\dfrac{1}{2}f(x+1), & x<1,
+\end{cases}$
+则 $f(\log_4 3)=$ \underline{\hspace{2.8cm}}。
+
+\vspace{3\baselineskip}
+\textcolor{blue}{知识点4.}函数图像
+\vspace{1\baselineskip}
+
+\begin{enumerate}
+    \item 函数图像的平移：左加右减自变量，上加下减函数值；
+    \item 函数图像的翻折：函数$g(x)=f(-x)$是函数$f(x)$关于$y$轴翻折后得到的图像，函数$g(x)=-f(x)$是函数$f(x)$关于$x$轴翻折后得到的图像,函数$g(x)=f(|x|)$是函数$f(x)$去左翻右后得到的图像，函数$g(x)=|f(x)|$是函数$f(x)$去下翻上后得到的图像，；
+\end{enumerate}
+
+\noindent\textbf{例1.}画出函数$y=|\ln(|x-1|)|$的图像，并写出它的定义域和值域.
+\vspace{8\baselineskip}
+
+\noindent\textbf{例2.}已知$\displaystyle a \in \mathbf{R}$，函数$\displaystyle f(x) = \left| x + \frac{4}{x} - a \right| + a$在$\displaystyle [1,4]$上的最大值是5，则$\displaystyle a$的取值范围是$\underline{\hspace{2cm}}$。
+
+\newpage
+绝对值函数的性质：
+\begin{center}
+\begin{tabular}{|>{\centering\arraybackslash}m{2cm}|>{\centering\arraybackslash}m{3cm}|>{\centering\arraybackslash}m{5cm}|>{\centering\arraybackslash}m{4.5cm}|}
+    \hline
+    函数类型 & 函数表达式 & 函数图象 & 核心性质 \\
+    \hline
+    单绝对值型（V型） & $y=k|x-a|+b$ \newline $(k\neq0)$
+    & \begin{tikzpicture}[scale=0.5, >=Stealth]
+        \draw[->] (-1,0) -- (6,0) node[right] {$x$};
+        \draw[->] (0,-1) -- (0,5.5) node[above] {$y$};
+        \node[below left] at (0,0) {$O$};
+        \draw[dashed] (3,0) -- (3,1) ;
+        \draw[dashed] (0,1) -- (3,1) ;
+        \draw[thick] (-1,5) -- (3,1) node[circle, fill, inner sep=1pt] {} -- (7,5);
+        \node[above right] at (4.3,1.5) {斜率为$k$};
+        \node[below] at (3,0) {$a$};
+        \node[left] at (0,1) {$b$};
+    \end{tikzpicture}
+    & 1. 定义域：$\mathbf{R}$ \newline
+    2. 值域：$k>0$时为$[b,+\infty)$；$k<0$时为$(-\infty,b]$ \newline
+    3. 顶点与对称轴：顶点$(a,b)$，对称轴为直线$x=a$ \newline
+    4. 单调性：$k>0$时，$(-\infty,a]$递减，$[a,+\infty)$递增；$k<0$时相反 \\
+    \hline
+    双绝对值型（平底型） & $y=|x-a|+|x-b|$ \newline $($默认$a<b)$
+    & \begin{tikzpicture}[scale=0.5, >=Stealth]
+        \draw[->] (-1,0) -- (6,0) node[right] {$x$};
+        \draw[->] (0,-0.5) -- (0,5) node[above] {$y$};
+        \node[below left] at (0,0) {$O$};
+        \draw[dashed] (2,0) -- (2,1) ;
+        \draw[dashed] (4,0) -- (4,1) ;
+        \draw[dashed] (0,1) -- (2,1) ;
+        \draw[thick] (0,3) -- (2,1) node[circle, fill, inner sep=1.8pt] {} -- (4,1) node[circle, fill, inner sep=1.8pt] {} -- (6,3);
+        \node[below] at (2,0) {$a$};
+        \node[below] at (4,0) {$b$};
+        \node[left] at (0,1) {$|a-b|$};
+    \end{tikzpicture}
+    & 1. 定义域：$\mathbf{R}$ \newline
+    2. 值域：$[|a-b|,+\infty)$，最小值为$|a-b|$ \newline
+    3. 折点：$x=a$、$x=b$，$x\in[a,b]$时函数值恒为$|a-b|$ \newline
+    4. 单调性：$(-\infty,a]$递减，$[a,b]$为常函数，$[b,+\infty)$递增 \\
+    \hline
+\end{tabular}
+\end{center}
+\vspace{1\baselineskip}
+
+\begin{tcolorbox}[colback=blue!10,colframe=blue!70!black,title=函数增长速度的估计,fonttitle=\bfseries]
+同样作为单调递增至正无穷的函数，不同函数的增长速度是不同的。对于函数 $f(x)$ 和 $g(x)$，如果 $\displaystyle\lim_{x\to +\infty}\dfrac{f(x)}{g(x)}=0$，则称函数 $f(x)$ 的增长速度比函数 $g(x)$ 慢，记作 $f(x)=o(g(x))$；如果 $\displaystyle\lim_{x\to +\infty}\dfrac{f(x)}{g(x)}=c$，其中 $c$ 是一个正常数，则称函数 $f(x)$ 和函数 $g(x)$ 的增长速度相同.
+
+对于我们常见的函数，有如下的增长速度关系：
+
+$$\log x << \sqrt{x} << x << x^2 << e^x $$
+\end{tcolorbox}
+
+\begin{center}
+    \subsection*{微专题：有理函数探究}
+\end{center}
+
+我们一般将形如
+
+$$f(x)=\frac{a_n x^n+\cdots +a_1 x+ a_0}{b_n x^n+\cdots +b_1 x+ b_0}$$
+
+的函数成为有理函数，在高中阶段，我们只研究分母一次，分子为一次或二次的函数.
+
+对于分子分母均为一次的函数$\displaystyle f(x)=\frac{ax+b}{cx+d}$，我们一般通过分离变量来研究它的图像：
+
+$$\frac{ax+b}{cx+d}=\frac{a}{c}+\frac{bc-ad}{c(cx+d)}$$
+
+由此我们不难看出这个函数的定义域是$\displaystyle x \neq -\frac{d}{c}$，值域是$\displaystyle y \neq \frac{a}{c}$，图像过定点$\left(0,\frac{b}{d}\right)$，单调性由分子$bc-ad$的符号决定.
+
+这个函数有时被成为类反比例函数，这是由于这个函数可以被视作是一个反比例函数经过平移得来的：
+$$\frac{ax+b}{cx+d}=\frac{a}{c}+\frac{bc-ad}{c^2}\cdot\frac{1}{x+\frac{d}{c}}$$
+
+我们可以看到该函数是由反比例函数$\displaystyle y=\frac{bc-ad}{c^2}\cdot\frac{1}{x}$经过向左平移$\displaystyle \frac{d}{c}$，再向上平移$\displaystyle\frac{a}{c}$得到的（如果这两项为负数，则代表着向相反的方向平移）.
+
+当然，在具体题目中我们根本不需要怎么麻烦，因为我们只要知道这个函数中$x$不能取到和$y$不能取到的值，再结合分离常数后分子的正负就可以确定该函数的草图了.
+\vspace{1\baselineskip}
+
+\noindent\textbf{例1.}画出函数$\displaystyle y=\left|\frac{2x+1}{x-1}\right|$的图像，并写出它的定义域和值域.
+\vspace{6\baselineskip}
+
+对于分子二次，分母一次的函数，我们通过配方法来将其转化为一个类似于对勾函数的情形：
+
+$$\frac{ax^2+bx+c}{dx+e}=\frac{a}{d^2}(dx+e)+\frac{bde-2ae^2}{d^2}+\frac{ae^2-bde+cd^2}{d^2(dx+e)}$$
+
+此时我们再做一个变换$\displaystyle t=dx+e$，就可以将该函数转化为一个类似于对勾函数的情形了.进而我们就可以研究这个函数的性质，不过要注意的是：不要看到对勾函数就直接用基本不等式来分析其最值，因为具体的题目可能会有取值范围的要求，用对勾函数所
+呈现出的性质显然是比基本不等式丰富的.
+
+倘若我们碰到分子一次，分母二次的情况该如何做呢？其实，去倒数来分析即可.
+\vspace{1\baselineskip}
+
+\noindent\textbf{例2.}求函数$\displaystyle f(x)=\frac{2x^2+3x+1}{x+1}$的定义域和值域.
+\vspace{3\baselineskip}
+
+\noindent\textbf{例3.}求函数$\displaystyle f(x)=\frac{2^x-1}{2^x+1}$的定义域和值域.
+\vspace{3\baselineskip}
+
+\noindent\textbf{例4.}求函数$\displaystyle f(x)=\frac{\sqrt{x^2+2}}{x^2+4}$的定义域和值域.
+\vspace{3\baselineskip}
+
+{\centering\subsection*{微专题：比大小问题}}
+
+方法汇总：
+\vspace{1\baselineskip}
+
+\begin{enumerate}
+    \item 将要比较的两个数视为一个函数在不同点处的取值，利用函数的单调性来比较
+    \item 将要比较的两个数视为两个函数在同一点处的取值，利用函数图像随参数变化的规律来比较
+    \item 通过与中间值的比较来比较，例如$-1,0,1,e$等一些特殊值
+    \item 通过数的运算来比较大小，例如将两个数做减法，除法
+    \item 通过构造函数，并结合导数知识来比较
+    \item 利用常用放缩式来比较大小
+\end{enumerate}
+
+
+\noindent\textbf{例1.} 比较下列各组中三个值的大小：
+\begin{enumerate}[label=(\arabic*)]
+    \item $a=2^{0.7},\ b=\left(\dfrac{1}{3}\right)^{0.7},\ c=\log_2\dfrac{1}{3}$；
+    \item $a=\sqrt{2},\ b=3^{\frac{1}{3}},\ c=\log_{\frac{1}{3}}2$；
+    \item 已知函数 $f(x)=x\cdot 2^{|x|}$，$a=f(\log_4 t)$，$b=f\!\left(0.4^{0.5}\right)$，$c=f(\log_3 5)$；
+    \item 已知偶函数 $f(x)$ 在 $[0,+\infty)$ 上是增函数，$a=f\!\left(\log_6\sqrt[3]{7}\right)$，$b=f\!\left(\log_7\sqrt[3]{6}\right)$，$c=f\!\left(-\dfrac{1}{2}\right)$；
+    \item $a=\dfrac{1}{2}\ln 2,\ b=\dfrac{1}{e},\ c=\dfrac{1}{5}\ln 5$。
+\end{enumerate}
+
+\vspace{1.2\baselineskip}
+
+\noindent\textbf{例2.} 若实数 $x,y,z$ 满足 $2+\log_2 x=3+\log_3 y=5+\log_5 z$，则 $x,y,z$ 的大小关系可能是\underline{\hspace{2.8cm}}。
+
+\begin{tasks}(2)
+    \task $x>y>z$
+    \task $x>z>y$
+    \task $y>x>z$
+    \task $y>z>x$
+\end{tasks}
+
+\vspace{1.2\baselineskip}
+
+
+{\centering\subsection*{微专题：函数图像（解析式）的选择问题}}
+
+方法汇总：
+\vspace{1\baselineskip}
+\begin{enumerate}
+    \item 关注函数（或解析式）的定义域，特别是那些取不到的点
+    \item 关注函数（或解析式）经过的点，可以通过代入一些特殊值来确定
+    \item 关注函数（或解析式）奇偶性，单调性，对称性等性质
+    \item 关注函数（或解析式）在取不到的点和正负无穷时的极限情况
+\end{enumerate}
+
+
+\noindent\textbf{例1.}函数 $f(x)$ 的部分图象如图，则 $f(x)$ 的解析式可能是\underline{\hspace{2.8cm}}。
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.3\textwidth]{1.png}
+\end{figure}
+
+\begin{tasks}(2)
+    \task $f(x)=\dfrac{1}{|x-1|}$
+    \task $f(x)=\dfrac{1}{\left|\left|x\right|-1\right|}$
+    \task $f(x)=\dfrac{1}{|x+1|}$
+    \task $f(x)=\dfrac{1}{|x|+1}$
+\end{tasks}
+
+\vspace{0.8\baselineskip}
+
+\noindent\textbf{例2.}函数
+$f(x)=\dfrac{e^x-e^{-x}}{2|x|-1}$
+的图象大致是\underline{\hspace{2.8cm}}。
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\textwidth]{2.png}
+\end{figure}
+
+\newpage
+
+\noindent\textbf{例3.} 如图是函数 $f(x)$ 的部分图象，则 $f(x)$ 的解析式可能为\underline{\hspace{2.8cm}}。
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.3\textwidth]{3.png}
+\end{figure}
+
+\begin{tasks}(2)
+    \task $f(x)=\dfrac{\sin 5x}{2^x-2^{-x}}$
+    \task $f(x)=\dfrac{\cos 5x}{2^x+2^{-x}}$
+    \task $f(x)=\dfrac{\cos 5x}{2^{-x}-2^x}$
+    \task $f(x)=\dfrac{\sin 5x}{2^{-x}-2^x}$
+\end{tasks}
+
+\vspace{1.2\baselineskip}
+
+\begin{center}
+    \subsection*{小节练习}
+\end{center}
+\vspace{0.8\baselineskip}
+
+\noindent\textbf{1.}函数 $f(x)$ 在 $(-\infty,+\infty)$ 单调递减，且为奇函数，若 $f(1)=-1$，则满足 $-1\le f(x-2)\le 1$ 的 $x$ 的取值范围是\underline{\hspace{2.8cm}}。
+
+\begin{tasks}(2)
+    \task $[-2,2]$
+    \task $[-1,1]$
+    \task $[0,4]$
+    \task $[1,3]$
+\end{tasks}
+
+\vspace{1\baselineskip}
+
+\noindent\textbf{2.}已知 $a=2^{1.2},\ b=\left(\dfrac{1}{2}\right)^{-0.8},\ c=\log_5 4$，则 $a,b,c$ 的大小关系为\underline{\hspace{2.8cm}}。
+
+\begin{tasks}(2)
+    \task $c<a<b$
+    \task $c<b<a$
+    \task $b<a<c$
+    \task $b<c<a$
+\end{tasks}
+
+\vspace{1\baselineskip}
+
+\noindent\textbf{3.}已知 $2^x=5^y=m,\ \dfrac{1}{x}+\dfrac{1}{y}=2$，则实数 $m$ 的值为\underline{\hspace{2.8cm}}。
+
+\begin{tasks}(2)
+    \task $\dfrac{1}{2}$
+    \task $\dfrac{\sqrt{2}}{2}$
+    \task $\sqrt{10}$
+    \task $2$
+\end{tasks}
+
+\vspace{1\baselineskip}
+
+\noindent\textbf{4.}若 $f(x)=\left(x+a\right)\ln\dfrac{2x-1}{2x+1}$ 为偶函数，则 $a=$ \underline{\hspace{2.8cm}}。
+
+\begin{tasks}(4)
+    \task $-1$
+    \task $0$
+    \task $\dfrac{1}{2}$
+    \task $1$
+\end{tasks}
+
+\vspace{1\baselineskip}
+
+\noindent\textbf{5.}（多选题）（2023新课标一卷）定义声压级 $L_p=20\times\lg\dfrac{p}{p_0}$（$p_0>0$ 为听觉下限阈值，$p$ 为实际声压）。在距离燃油汽车、混合动力汽车、电动汽车 $10\,\text{m}$ 处测得实际声压分别为 $p_1,p_2,p_3$，其中对应声压级范围分别是 $60\sim 90\,\text{dB},\ 50\sim 60\,\text{dB},\ 40\,\text{dB}$，则\underline{\hspace{2.8cm}}。
+
+\begin{tabular}{|>{\centering\arraybackslash}m{4cm}|>{\centering\arraybackslash}m{5cm}|>{\centering\arraybackslash}m{4cm}|}
+    \hline
+    声源 & 与声源的距离/m & 声压级/dB \\
+    \hline
+    燃油汽车 & 10 & $60 \sim 90$ \\
+    \hline
+    混合动力汽车 & 10 & $50 \sim 60$ \\
+    \hline
+    电动汽车 & 10 & $40$ \\
+    \hline
+\end{tabular}
+
+\begin{tasks}(2)
+    \task $p_1\ge p_2$
+    \task $p_2>10p_3$
+    \task $p_3=100p_0$
+    \task $p_1\le 100p_2$
+\end{tasks}
+
+\vspace{1\baselineskip}
+
+\noindent\textbf{6.}（2021天津一中四月考）已知函数 $f(x)=|x^2+px+q|$，对任意 $p,q\in\mathbb{R}$，总存在 $x_0\in[1,5]$，使 $f(x_0)\ge m$ 成立，则实数 $m$ 的取值范围是\underline{\hspace{2.8cm}}。
+
+\begin{tasks}(2)
+    \task $(-\infty,\dfrac{5}{2}]$
+    \task $(-\infty,2]$
+    \task $(-\infty,3]$
+    \task $(-\infty,4]$
+\end{tasks}
+
+\vspace{2\baselineskip}
+
+\noindent\textbf{7.}（2021南开中学一月考）已知函数
+$f(x)=\log_2\!\left(2x+\sqrt{4x^2+1}\right)+3$，
+当 $x\in[-2,2]$ 时，函数 $f(x)$ 的最大值与最小值之和是\underline{\hspace{2.8cm}}。
+
+\vspace{2\baselineskip}
+
+\noindent\textbf{8.} 设 $x\in\mathbb{R}$，不等式 $2x^2-a\sqrt{x^2+1}+3\ge 0$ 恒成立，则实数 $a$ 的最大值为\underline{\hspace{2.8cm}}。
+
+\vspace{2\baselineskip}
+
+\noindent\textbf{9.}（2022全国乙卷）若 $f(x)=\ln\left|a+\dfrac{1}{1-x}\right|+b$ 是奇函数，则 $a=$ \underline{\hspace{2.8cm}}。
+
+\vspace{2\baselineskip}
+
+\noindent\textbf{10.}（2023全国高中数学联赛一试A卷）若正实数 $a,b$ 满足
+$a^{\lg b}=2,\ a^{\lg a}\cdot b^{\lg b}=5$，
+则 $\left(ab\right)^{\lg ab}$ 的值为\underline{\hspace{2.8cm}}。
+
+\vspace{2\baselineskip}
+
+\noindent\textbf{11.}（2021南开中学一月考）已知函数
+$f(x)=a-\dfrac{2}{2^x-1}\ (a\in\mathbb{R})$
+为奇函数。
+
+\begin{enumerate}[label=(\Roman*)]
+    \item 求 $a$ 的值；
+    \item 解不等式 $f(\log_2 x)\ge 3$；
+    \item 若不等式 $f(x)-m>0$ 对任意 $x\in[1,2]$ 恒成立，求实数 $m$ 的取值范围。
+\end{enumerate}
+\newpage
+\section{题型专练}
+\subsection{基本不等式16题型}
+
+\noindent\textbf{题型1（基础型）：} 若$a$、$b$都是正数，则$\left(1+\dfrac{b}{a}\right)\left(1+\dfrac{4a}{b}\right)$的最小值为$\underline{\hspace{5em}}$。
+\vspace{3\baselineskip}
+
+\noindent\textbf{题型2（配凑法）：} 已知$x>2$，则$x+\dfrac{4}{x-2}$的最小值为$\underline{\hspace{5em}}$。
+\vspace{3\baselineskip}
+
+\noindent\textbf{题型3（1的代换）：} 已知$a>0$，$b>0$，$\dfrac{3}{b}+\dfrac{2}{a}=1$，则$2a+3b$的最小值为$\underline{\hspace{5em}}$。
+\vspace{3\baselineskip}
+
+\noindent\textbf{题型4（其他代换）：} 已知实数$x>0$，$y>0$，且满足$x+y=1$，则$\dfrac{2}{x}+\dfrac{x}{y}$的最小值为$\underline{\hspace{5em}}$。
+\vspace{3\baselineskip}
+
+\noindent\textbf{题型5（同除法）：} 已知$a>0$，$b>0$，且$a+2b=3ab$，则$ab$的最小值为$\underline{\hspace{5em}}$。
+\vspace{3\baselineskip}
+
+\noindent\textbf{题型6（和积互消）：} 已知$x$、$y$都是正数，且满足$x+2y+xy=30$，则$xy$的最大值为$\underline{\hspace{5em}}$。
+\vspace{3\baselineskip}
+
+\noindent\textbf{题型7（构造分母）：} 已知正实数$x$、$y$满足$4x+3y=4$，则$\dfrac{1}{2x+1}+\dfrac{1}{3y+2}$的最小值为$\underline{\hspace{5em}}$。
+\vspace{3\baselineskip}
+
+\noindent\textbf{题型8（分离分子型）：} 若$4x>y>0$，则$\dfrac{y}{4x-y}+\dfrac{x}{y}$的最小值为$\underline{\hspace{5em}}$。
+\vspace{3\baselineskip}
+
+\noindent\textbf{题型9（反解代入消元法）：} 已知正实数$a$、$b$满足$\dfrac{1}{a}+\dfrac{1}{b}=2$，则$\dfrac{3}{b+1}-a$的最大值为$\underline{\hspace{5em}}$。
+\vspace{3\baselineskip}
+
+\noindent\textbf{题型10（因式分解型）：} 非负实数$x$、$y$满足$2xy+x+6y-6=0$，则$x+2y$的最小值为$\underline{\hspace{5em}}$。
+\vspace{3\baselineskip}
+
+\noindent\textbf{题型11（均值用两次）：} 已知$a$、$b$、$c$是正数，则$\dfrac{ab+bc}{a^2+2b^2+c^2}$的最大值为$\underline{\hspace{5em}}$。
+\vspace{3\baselineskip}
+
+\noindent\textbf{题型12（三角换元）：} 已知实数$x$、$y$满足方程$x^2+y^2+2x-2y=0$，则$|x|+|y|$的最大值为$\underline{\hspace{5em}}$。
+\vspace{3\baselineskip}
+
+\noindent\textbf{题型13（消元法）：} 已知$a>0$，$b>0$，且$2a+b=ab-1$，则$a+2b$的最小值为$\underline{\hspace{5em}}$。
+\vspace{3\baselineskip}
+
+\noindent\textbf{题型14（均值裂项配凑法）：} 已知$x$、$y$、$z$不全为0，则$w=\dfrac{y^2+2xz}{x^2+y^2+z^2}$的最小值是$\underline{\hspace{5em}}$，最大值是$\underline{\hspace{5em}}$。
+\vspace{3\baselineskip}
+
+\noindent\textbf{题型15（同乘方程型）：} 已知$x$、$y$为正数，且$x+\dfrac{1}{x}+3y+\dfrac{3}{y}=10$，则$x+3y$的最大值为$\underline{\hspace{5em}}$。
+\vspace{3\baselineskip}
+
+\noindent\textbf{题型16（分母换元）：} 设正实数$x$、$y$满足$x>\dfrac{1}{2}$，$y>1$，不等式$\dfrac{4x^2}{y-1}+\dfrac{y^2}{2x-1}\geq t$恒成立，则$t$的最大值为$\underline{\hspace{5em}}$。
+
+\newpage
+\subsection{不等式进阶}
+
+\begin{enumerate}
+    \item \textbf{绝对值不等式（三角不等式）} \\
+    对任意实数 $a, b$，有：
+    \[
+    |a| + |b| \geqslant |a \pm b| \geqslant \left||a| - |b|\right|
+    \]
+    推广到 $n$ 个实数：对任意 $a_1, a_2, \dots, a_n \in \mathbf{R}$，有：
+    \[
+    |a_1| + |a_2| + \dots + |a_n| \geqslant |a_1 + a_2 + \dots + a_n|
+    \]
+    等号成立条件：当且仅当所有 $a_i$ 同号（或至少有一个为零）时，推广形式取等。
+
+    \item \textbf{柯西不等式} \\
+    \textit{二维代数形式}：对任意实数 $a, b, c, d$，有：
+    \[
+    (a^2 + b^2)(c^2 + d^2) \geqslant (ac + bd)^2
+    \]
+    等号成立当且仅当 $ad = bc$（即向量 $(a,b)$ 与 $(c,d)$ 共线）。
+
+    \textit{$n$ 维代数形式}：对任意实数 $a_1, a_2, \dots, a_n$ 和 $b_1, b_2, \dots, b_n$，有：
+    \[
+    \left( \sum_{i=1}^n a_i^2 \right)\left( \sum_{i=1}^n b_i^2 \right) \geqslant \left( \sum_{i=1}^n a_i b_i \right)^2
+    \]
+    等号成立当且仅当存在常数 $k$，使得 $a_i = k b_i$（或 $b_i = k a_i$）对所有 $i$ 成立。
+
+    \item \textbf{权方和不等式} \\
+    设 $a_i > 0,\ b_i > 0,\ m > 0$（或 $m < -1$），则：
+    \[
+    \sum_{i=1}^n \frac{a_i^{m+1}}{b_i^m} \geqslant \frac{\left( \sum_{i=1}^n a_i \right)^{m+1}}{\left( \sum_{i=1}^n b_i \right)^m}
+    \]
+    等号成立当且仅当 $\frac{a_1}{b_1} = \frac{a_2}{b_2} = \dots = \frac{a_n}{b_n}$（即 $a_i$ 与 $b_i$ 成比例）。
+    注：当 $-1 < m < 0$ 时，不等式方向反向。
+
+    \item \textbf{伯努利不等式} \\
+    \textit{整数指数形式}：设 $x > -1$，$n$ 为正整数，则：
+    \[
+    (1 + x)^n \geqslant 1 + nx
+    \]
+    等号成立当且仅当 $x = 0$ 或 $n = 1$。
+
+    \textit{实数指数形式}：设 $x > -1$，$\alpha \in \mathbf{R}$，则：
+    \[
+    \begin{cases}
+    (1 + x)^\alpha \geqslant 1 + \alpha x, & \text{当 } \alpha \geqslant 1 \text{ 或 } \alpha \leqslant 0 \text{ 时}, \\
+    (1 + x)^\alpha \leqslant 1 + \alpha x, & \text{当 } 0 \leqslant \alpha \leqslant 1 \text{ 时}.
+    \end{cases}
+    \]
+    等号成立当且仅当 $x = 0$。
+\end{enumerate}
+
+\noindent\textbf{例1.} 已知 $x,y$ 为正实数，若 $x+y=1$，则 $\dfrac{1}{x} + \dfrac{2}{y}$ 的最小值为（\hspace{1.5cm}）
+
+\vspace{0.8\baselineskip}
+
+\noindent\textbf{例2.} 已知实数 $x,y$ 满足 $x>y>0$ 且 $x+y=1$，则 $\dfrac{2}{x+3y} + \dfrac{1}{x-y}$ 的最小值是（\hspace{1.5cm}）
+
+\vspace{0.8\baselineskip}
+
+\noindent\textbf{例3.} 已知 $x \in \left(0, \dfrac{\pi}{2}\right)$，求 $\dfrac{1}{\sin x} + \dfrac{8}{\cos x}$ 的最小值（\hspace{1.5cm}）
+
+\vspace{0.8\baselineskip}
+
+\noindent\textbf{例4.} 在等差数列 $\{a_n\}$ 中，若 $a_1^2 + a_{19}^2 = 10$，则数列 $\{a_n\}$ 的前 $10$ 项和 $S_{10}$ 的最大值是（\hspace{1.5cm}）
+
+\vspace{0.8\baselineskip}
+
+\noindent\textbf{例5.} 函数 $y = \sqrt{x-5} + 2\sqrt{6-x}$ 的最大值是（\hspace{1.5cm}）
+
+\vspace{0.8\baselineskip}
+
+\noindent\textbf{例6.} 设 $x,y,z \in \mathbf{R}$，且 $x+y+z=1$。
+\begin{enumerate}
+    \item 求 $(x-1)^2 + (y+1)^2 + (z+1)^2$ 的最小值；
+    \item 若 $(x-2)^2 + (y-1)^2 + (z-a)^2 \geqslant \dfrac{1}{3}$ 成立，证明：$a \leqslant -3$ 或 $a \geqslant -1$。
+\end{enumerate}
+
+
+
+
+\newpage
+\subsection{抽象函数问题}
+
+\vspace{0.8\baselineskip}
+
+\noindent\textbf{1.}（2021\textperiodcentered 新高考全国II卷）设函数 $f(x)$ 的定义域为 $\mathbf{R}$，且 $f(x+2)$ 为偶函数，$f(2x+1)$ 为奇函数，则\underline{\hspace{2.8cm}}。
+
+\begin{tasks}(2)
+    \task $f\!\left(-\dfrac{1}{2}\right)=0$
+    \task $f(-1)=0$
+    \task $f(2)=0$
+    \task $f(4)=0$
+\end{tasks}
+
+\vspace{1\baselineskip}
+
+\noindent\textbf{2.}（新高考全国I卷）若定义在 $\mathbf{R}$ 的奇函数 $f(x)$ 在 $(-\infty,0)$ 上单调递减，且 $f(2)=0$，则满足 $xf(x-1)\ge 0$ 的 $x$ 的取值范围是\underline{\hspace{2.8cm}}。
+
+\begin{tasks}(2)
+    \task $[-1,1]\cup[3,+\infty)$
+    \task $[-3,-1]\cup[0,1]$
+    \task $[-1,0]\cup[1,+\infty)$
+    \task $[-1,0]\cup[1,3]$
+\end{tasks}
+
+\vspace{1\baselineskip}
+
+\noindent\textbf{3.}（2021\textperiodcentered 全国甲卷）设函数 $f(x)$ 的定义域为 $\mathbf{R}$，$f(x+1)$ 为奇函数，$f(x+2)$ 为偶函数，当 $x\in[1,2]$ 时，$f(x)=ax^2+b$。若 $f(0)+f(3)=6$，则 $f\!\left(\dfrac{9}{2}\right)=$\underline{\hspace{2.8cm}}。
+
+\begin{tasks}(2)
+    \task $-\dfrac{9}{4}$
+    \task $-\dfrac{3}{2}$
+    \task $\dfrac{7}{4}$
+    \task $\dfrac{5}{2}$
+\end{tasks}
+
+\vspace{1\baselineskip}
+
+\noindent\textbf{4.}（2022\textperiodcentered 新高考全国II卷）已知函数 $f(x)$ 的定义域为 $\mathbf{R}$，且 $f(x+y)+f(x-y)=f(x)f(y)$，$f(1)=1$，则 $\displaystyle\sum_{k=1}^{22} f(k)=$\underline{\hspace{2.8cm}}。
+
+\begin{tasks}(4)
+    \task $-3$
+    \task $-2$
+    \task $0$
+    \task $1$
+\end{tasks}
+
+\vspace{1\baselineskip}
+
+\noindent\textbf{5.} （多选题）已知函数 $f(x)$ 的定义域为 $\mathbf{R}$，$f(xy)=y^2f(x)+x^2f(y)$，则\underline{\hspace{2.8cm}}。
+
+\begin{tasks}(2)
+    \task $f(0)=0$
+    \task $f(1)=0$
+    \task $f(x)$ 是偶函数
+    \task $x=0$ 为 $f(x)$ 的极小值点
+\end{tasks}
+
+\vspace{1.2\baselineskip}
+
+\begin{tabular}{|>{\centering\arraybackslash}m{8cm}|>{\centering\arraybackslash}m{4cm}|}
+    \hline
+    抽象函数的性质 & 特殊函数模型 \\
+    \hline
+    ① $\displaystyle f(x+y) = f(x) + f(y) \ (x,y\in\mathbf{R})$；\newline
+    ② $\displaystyle f(x-y) = f(x) - f(y) \ (x,y\in\mathbf{R})$
+    & 正比例函数 \newline $\displaystyle f(x)=kx(k\neq0)$ \\
+    \hline
+    ① $\displaystyle f(x)f(y) = f(x+y) \ (x,y\in\mathbf{R})$；\newline
+    ② $\displaystyle \dfrac{f(x)}{f(y)} = f(x-y) \ (x,y\in\mathbf{R},f(y)\neq0)$
+    & 指数函数 \newline $\displaystyle f(x)=a^x$ \newline $(a>0,且a\neq1)$ \\
+    \hline
+    ① $\displaystyle f(xy) = f(x) + f(y) \ (x>0,y>0)$；\newline
+    ② $\displaystyle f\left(\dfrac{x}{y}\right) = f(x) - f(y) \ (x>0,y>0)$
+    & 对数函数 \newline $\displaystyle f(x)=\log_a x$ \newline $(a>0,且a\neq1)$ \\
+    \hline
+    ① $\displaystyle f(xy) = f(x)f(y) \ (x,y\in\mathbf{R})$；\newline
+    ② $\displaystyle f\left(\dfrac{x}{y}\right) = \dfrac{f(x)}{f(y)} \ (x,y\in\mathbf{R},y\neq0,f(y)\neq0)$
+    & 幂函数 \newline $\displaystyle f(x)=x^n$ \\
+    \hline
+\end{tabular}
+
+
+\newpage
+\subsection{函数零点综合问题}
+
+\noindent\textbf{例1.}（2022和平一模）已知函数
+\[
+f(x)=
+\begin{cases}
+\sin \dfrac{\pi x}{2}, & 0\leqslant x\leqslant 2, \\[4pt]
+-\sqrt{-x^2+6x-8}, & 2<x\leqslant 4.
+\end{cases}
+\]
+若函数 $g(x)=f(x)-kx-1$ 恰有三个零点，则实数 $k$ 的取值范围为
+\begin{tasks}(2)
+    \task $\left[-\dfrac{3}{4},-\dfrac{1}{4}\right]$
+    \task $\left(-\dfrac{3}{4},-\dfrac{1}{4}\right]$
+    \task $\left(-\dfrac{4}{3},-\dfrac{1}{4}\right)$
+    \task $\left(-\dfrac{4}{3},-\dfrac{1}{4}\right]$
+\end{tasks}
+
+\vspace{6\baselineskip}
+
+% 例2
+\noindent\textbf{例2.} 对于任意的实数 $x\in[0,2]$，总存在三个不同的实数 $y$，使得
+\[
+\left(\sqrt{x^4+4}+4\right)y^2 - a(x+2)y^2 - (x+2)\mathrm{e}^y = 0
+\]
+成立，其中 $\mathrm{e}$ 为自然对数的底数，则实数 $a$ 的取值范围是
+\begin{tasks}(2)
+    \task $\left(-\infty,2-\dfrac{\mathrm{e}^2}{4}\right)$
+    \task $\left(2-\dfrac{\mathrm{e}^2}{4},\dfrac{6+\sqrt{5}}{2}\right)$
+    \task $\left[\dfrac{6+\sqrt{5}}{2},+\infty\right)$
+    \task $\left(2-\dfrac{\mathrm{e}^2}{4},+\infty\right)$
+\end{tasks}
+
+\vspace{6\baselineskip}
+
+% 例3（2022·南开期末）
+\noindent\textbf{例3.}（2022·南开期末）函数 $f(x)=|2x-3|-8\sin \pi x\ (x\in\mathbf{R})$ 的所有零点之和为
+\begin{tasks}(4)
+    \task $10$
+    \task $11$
+    \task $12$
+    \task $13$
+\end{tasks}
+
+\vspace{6\baselineskip}
+
+% 例4
+\noindent\textbf{例4.} 已知函数
+\[
+f(x)=
+\begin{cases}
+|\ln(-x)|, & x<0, \\
+x^2-6x+8, & x\geqslant 0,
+\end{cases}
+\]
+则函数 $f(x)$ 的各个零点之和为 \underline{\hspace{2cm}}；若方程 $f\left(x+\dfrac{1}{x}\right)=m$ 恰有四个实根，则实数 $m$ 的取值范围为 \underline{\hspace{4cm}}。
+
+\newpage
+
+% 例5
+\noindent\textbf{例5.} 设 $a\in\mathbf{R}$，函数
+\[
+f(x)=
+\begin{cases}
+\cos(2\pi x-2\pi a), & x<a \\
+x^2-2(a+1)x+a^2+5, & x\geqslant a
+\end{cases}
+\]
+若函数 $f(x)$ 在区间 $(0,+\infty)$ 内恰有 $6$ 个零点，则 $a$ 的取值范围是 \underline{\hspace{3cm}}。
+
+\vspace{6\baselineskip}
+
+% 例6（第15题）
+\noindent\textbf{例6.}设 $a\in\mathbf{R}$，对任意实数 $x$，记 $f(x)=\min\left\{|x|-2,x^2-ax+3a-5\right\}$。若 $f(x)$ 至少有 $3$ 个零点，则实数 $a$ 的取值范围为 \underline{\hspace{3cm}}。
+
+\vspace{6\baselineskip}
+
+% 例7（第15题）
+\noindent\textbf{例7.}设 $a\in\mathbf{R}$，函数 $f(x)=ax^2-2x-|x^2-ax+1|$。若 $f(x)$ 恰有两个零点，则 $a$ 的取值范围为 \underline{\hspace{4cm}}。
+
+\vspace{6\baselineskip}
+
+% 例8
+\noindent\textbf{例8.} 若函数 $f(x)=2\sqrt{x^2}-ax-|ax-2|+1$ 有唯一零点，则 $a$ 的取值范围为 \underline{\hspace{3cm}}。
+
+\newpage
+
+
+\section{综合训练}
+
+\vspace{0.8\baselineskip}
+
+
+\noindent\textbf{1.} 已知集合 $A=\{x\mid 0\le\log_2 x\le 2\}$，$B=\{x\mid 2^x\le 4\}$，则 $A\cap B=$
+
+\begin{tasks}(2)
+    \task $(0,1)$
+    \task $(1,2)$
+    \task $(0,2)$
+    \task $(2,4)$
+\end{tasks}
+
+\vspace{1\baselineskip}
+
+\noindent\textbf{2.} “$x^2-3x+2\le 0$”是“$0\le x\le 4$”的
+
+\begin{tasks}(2)
+    \task 充分不必要条件
+    \task 必要不充分条件
+    \task 充要条件
+    \task 既不充分也不必要条件
+\end{tasks}
+
+\vspace{1\baselineskip}
+
+\noindent\textbf{3.} 下列命题中，真命题的是
+
+\begin{tasks}(1)
+    \task 若 $a\le b$，则 $\dfrac{1}{a}\ge\dfrac{1}{b}$
+    \task 若 $a\ge b$，则 $a^2\ge ab\ge b^2$
+    \task 若 $a\ge b\ge c\ge 0$，则 $\dfrac{a}{b}\ge\dfrac{a+c}{b+c}$
+    \task 若 $0\le a\le b\le c$，则 $\log_c a\le\log_c b$
+\end{tasks}
+
+\vspace{1\baselineskip}
+
+\noindent\textbf{4.} 已知集合 $A=\left\{z\mid z=i^n+\dfrac{1}{i^n},\ n\in\mathbf{N}^{*}\right\}$，则 $A$ 的元素个数为
+
+\begin{tasks}(4)
+    \task $1$
+    \task $2$
+    \task $3$
+    \task $4$
+\end{tasks}
+
+\vspace{1\baselineskip}
+
+\noindent \textbf{5.}（天津高考题）已知函数
+$\displaystyle 
+f(x)=
+\begin{cases}
+2-|x|, & x\leq 2,\\
+(x-2)^2, & x>2,
+\end{cases}
+$
+函数 $g(x)=3-f(2-x)$，则函数 $y=f(x)-g(x)$ 的零点个数为
+
+\begin{tasks}(2)
+    \task $2$
+    \task $3$
+    \task $4$
+    \task $5$
+\end{tasks}
+\vspace{1\baselineskip}
+
+\noindent\textbf{6.}（2023\textperiodcentered 天津一中一月考）已知函数
+$f(x)=x\left(1+\dfrac{m}{1-e^x}\right)$
+是偶函数，则 $m$ 的值是
+
+\begin{tasks}(4)
+    \task $-2$
+    \task $-1$
+    \task $1$
+    \task $2$
+\end{tasks}
+
+\vspace{1\baselineskip}
+
+\noindent\textbf{7.}（2024\textperiodcentered 和平二模）已知函数 $f(x)$ 定义域为 $\mathbf{R}$，且函数 $f(x)$ 与 $f(x+1)$ 均为偶函数，当 $x\in[0,1]$ 时，$f(x)$ 是减函数，设
+$a=f\!\left(\dfrac{3}{8}\right)$，$b=f\!\left(\dfrac{9}{2}\right)$，$c=f\!\left(\log_{16}\dfrac{1}{2}\right)$，则 $a,b,c$ 的大小关系为
+
+\begin{tasks}(2)
+    \task $a>b>c$
+    \task $a>c>b$
+    \task $c>a>b$
+    \task $b>a>c$
+\end{tasks}
+
+\vspace{1\baselineskip}
+
+\noindent\textbf{8.} 已知函数 $g(x)$、$h(x)$ 分别是定义在 $\mathbf{R}$ 上的偶函数和奇函数，且
+$\displaystyle 
+g(x)+h(x)=e^x+\sin x-x,
+$
+若函数
+$\displaystyle 
+f(x)=3^{|x-2020|}-\lambda g(x-2020)-2\lambda^2
+$
+有唯一零点，则实数 $\lambda$ 的值为
+
+\begin{tasks}(2)
+    \task $-1$ 或 $\dfrac{1}{2}$
+    \task $1$ 或 $-\dfrac{1}{2}$
+    \task $-1$ 或 $2$
+    \task $-2$ 或 $1$
+\end{tasks}
+
+\vspace{1\baselineskip}
+
+\noindent\textbf{9.} 已知 $f(x)$ 是定义在 $[0,+\infty)$ 上单调递增且图像连续不断的函数，且有
+$\displaystyle f(x+y)=\dfrac{f(x)+f(y)}{1+f(x)f(y)},$
+设 $x_1\ge x_2\ge 1$，则下列说法正确的是
+
+\vspace{0.5\baselineskip}
+
+\begin{tasks}(2)
+    \task $\dfrac{f(x_1)+f(x_2)}{2}\ge f\!\left(\dfrac{x_1+x_2}{2}\right)\ge 1$
+    \task $1\ge\dfrac{f(x_1)+f(x_2)}{2}\ge f\!\left(\dfrac{x_1+x_2}{2}\right)$
+    \task $f\!\left(\dfrac{x_1+x_2}{2}\right)\ge\dfrac{f(x_1)+f(x_2)}{2}\ge 1$
+    \task $1\ge f\!\left(\dfrac{x_1+x_2}{2}\right)\ge\dfrac{f(x_1)+f(x_2)}{2}$
+\end{tasks}
+
+\vspace{1.2\baselineskip}
+
+\noindent\textbf{10.} 已知方程 $\cos^2 x+4\sin x-a=0$ 在 $x\in[0,\pi]$ 时有解，则实数 $a$ 的取值范围为\underline{\hspace{2.8cm}}。
+
+\vspace{2\baselineskip}
+
+\noindent\textbf{11.} 已知 $f(x)$ 是定义在 $\mathbf{R}$ 上的奇函数，且对任意 $x_1,x_2\in(-\infty,0)$ 且 $x_1\ne x_2$，都有
+$\displaystyle 
+\dfrac{f(x_1)-f(x_2)}{x_1-x_2}\le 0,
+$
+若 $f(1)=0$，则不等式 $x f(x)\le 0$ 的解集为\underline{\hspace{2.8cm}}。
+
+\vspace{2\baselineskip}
+
+\noindent\textbf{12.}（2021\textperiodcentered 南开中学一月考）已知函数
+$\displaystyle 
+f(x)=
+\begin{cases}
+2^{x+1}+2m, & x\in[0,+\infty),\\
+2x^2-mx, & x\in(-\infty,0),
+\end{cases}
+$
+的最小值为 $2m$，则实数 $m$ 的值为\underline{\hspace{2.8cm}}。
+
+\vspace{2\baselineskip}
+
+\noindent\textbf{13.} 若 $x\ge 1$，则 $\dfrac{x^2-x+16}{x-1}$ 的最小值为\underline{\hspace{2.8cm}}。
+
+\vspace{2\baselineskip}
+
+\noindent\textbf{14.} 设 $k\in\mathbf{R}$，函数
+$\displaystyle f(x)=
+\begin{cases}
+kx^2-x+1, & x\le 0,\\
+e^x-kx, & x\ge 0,
+\end{cases}
+$
+若 $f(x)$ 恰有两个零点，则 $k$ 的取值范围是\underline{\hspace{2.8cm}}。
+
+\vspace{2\baselineskip}
+
+\noindent\textbf{15.} 牛顿迭代法又称牛顿-拉夫逊方法，它是牛顿在 17 世纪提出的一种在实数集上近似求解方程根的方法。具体步骤如下：设 $r$ 是函数 $y=f(x)$ 的一个零点，任意选取 $x_0$ 作为 $r$ 的初始近似值，过点 $(x_0,f(x_0))$ 作曲线 $y=f(x)$ 的切线 $l_1$，设 $l_1$ 与 $x$ 轴交点的横坐标为 $x_1$，并称 $x_1$ 为 $r$ 的 1 次近似值；过点 $(x_1,f(x_1))$ 作曲线 $y=f(x)$ 的切线 $l_2$，设 $l_2$ 与 $x$ 轴交点的横坐标为 $x_2$，称 $x_2$ 为 $r$ 的 2 次近似值；过点 $(x_n,f(x_n))\ (n\in\mathbf{N}^*)$ 作曲线 $y=f(x)$ 的切线 $l_{n+1}$，记 $l_{n+1}$ 与 $x$ 轴交点的横坐标为 $x_{n+1}$，并称 $x_{n+1}$ 为 $r$ 的 $n+1$ 次近似值。设 $f(x)=x^3+2x-1\ (x\ge 0)$ 的零点为 $r$，取 $x_0=0$，则 $r$ 的 2 次近似值为\underline{\hspace{2.8cm}}；设
+$\displaystyle 
+a_n=\dfrac{3x_n^3+2x_n}{2x_n^3+1}\ (n\in\mathbf{N}^*),
+$
+数列 $\{a_n\}$ 的前 $n$ 项积为 $T_n$。若任意的 $n\in\mathbf{N}^*$，$T_n<\lambda$ 恒成立，则整数 $\lambda$ 的最小值为\underline{\hspace{2.8cm}}。
+
+\end{document}
+
+
+
+
+
+
+
+

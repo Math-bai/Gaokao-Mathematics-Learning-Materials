@@ -1,0 +1,1514 @@
+\documentclass[aspectratio=169,UTF8]{ctexbeamer}
+
+\usetheme{Madrid}
+\usecolortheme{seahorse}
+\usefonttheme{professionalfonts}
+
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{makecell}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\usetikzlibrary{arrows.meta,calc,angles,quotes}
+\pgfplotsset{compat=1.17}
+
+\setCJKmainfont{SimSun}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{caption}[numbered]
+
+\definecolor{mainblue}{RGB}{25,89,160}
+\definecolor{softblue}{RGB}{231,240,250}
+\definecolor{warmorange}{RGB}{222,128,45}
+\setbeamercolor{structure}{fg=mainblue}
+\setbeamercolor{block title}{fg=white,bg=mainblue}
+\setbeamercolor{block body}{bg=softblue}
+\setbeamercolor{alerted text}{fg=warmorange}
+
+\newcommand{\key}[1]{\alert{\textbf{#1}}}
+\newcommand{\dd}{\mathrm{d}}
+
+\title{解析几何知识要点}
+\subtitle{基于《解析几何复习学案》第一部分整理}
+\author{小白高考数学}
+\date{}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}{本节课学习路径}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.52\textwidth}
+    \begin{enumerate}
+      \item 直线：斜率、方程、距离与对称
+      \item 圆：方程、位置关系、切线
+      \item 椭圆：定义、参数、性质
+      \item 双曲线：定义、渐近线、离心率
+      \item 抛物线：定义、焦半径、焦点弦
+    \end{enumerate}
+    \column{0.42\textwidth}
+    \begin{block}{课堂主线}
+      用\key{方程}描述图形，\\
+      用\key{判别式/距离}判断位置，\\
+      用\key{参数关系}抓住几何性质。
+    \end{block}
+  \end{columns}
+\end{frame}
+
+\section{直线}
+
+\begin{frame}{直线：斜率与倾斜角}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.48\textwidth}
+    \begin{block}{斜率}
+      若直线倾斜角为 $\alpha$，则
+      \[
+        k=\tan\alpha \quad (\alpha\ne 90^\circ).
+      \]
+      经过两点 $P_1(x_1,y_1)$、$P_2(x_2,y_2)$：
+      \[
+        k=\frac{y_2-y_1}{x_2-x_1}\quad (x_1\ne x_2).
+      \]
+    \end{block}
+    \column{0.48\textwidth}
+    \begin{table}
+      \centering
+      \small
+      \begin{tabular}{c|ccccccc}
+        \toprule
+        $\alpha$ & $0^\circ$ & $30^\circ$ & $45^\circ$ & $60^\circ$ & $120^\circ$ & $135^\circ$ & $150^\circ$\\
+        \midrule
+        $k$ & $0$ & $\frac{\sqrt3}{3}$ & $1$ & $\sqrt3$ & $-\sqrt3$ & $-1$ & $-\frac{\sqrt3}{3}$\\
+        \bottomrule
+      \end{tabular}
+    \end{table}
+    \begin{alertblock}{易错点}
+      倾斜角为 $90^\circ$ 时，斜率不存在。
+    \end{alertblock}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{直线：平行、垂直与方向向量}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.52\textwidth}
+    \begin{block}{用斜率判断}
+      设两条直线斜率分别为 $k_1,k_2$。
+      \[
+        l_1\parallel l_2 \iff k_1=k_2
+      \]
+      \[
+        l_1\perp l_2 \iff k_1k_2=-1
+      \]
+      前提：相关斜率存在。
+    \end{block}
+    \column{0.42\textwidth}
+    \begin{block}{用向量理解}
+      若方向向量为 $(x,y)$，则
+      \[
+        k=\frac{y}{x}.
+      \]
+      平行看方向向量是否共线；垂直看方向向量点积是否为 $0$。
+    \end{block}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{直线方程从哪里来？}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.48\textwidth}
+    \begin{block}{核心思想}
+      一条直线可以由以下信息确定：
+      \begin{enumerate}
+        \item 一个点 + 一个方向；
+        \item 两个不同点；
+        \item 两个非零截距；
+        \item 一个法向量 + 一个点。
+      \end{enumerate}
+    \end{block}
+    \column{0.48\textwidth}
+    \begin{center}
+      \begin{tikzpicture}[>=Stealth,scale=0.82]
+        \draw[->] (-0.4,0)--(5,0) node[right]{$x$};
+        \draw[->] (0,-0.4)--(0,3.3) node[above]{$y$};
+        \coordinate (P) at (1,0.9);
+        \coordinate (Q) at (4,2.4);
+        \draw[thick,mainblue] (0.4,0.6)--(4.6,2.7);
+        \fill (P) circle (2pt) node[below right]{$P(x_0,y_0)$};
+        \draw[->,warmorange,thick] (P)--($(P)+(1.6,0.8)$) node[midway,above]{$\vec v$};
+        \node[align=left] at (3.1,0.6) {点给位置\\方向给斜率};
+      \end{tikzpicture}
+    \end{center}
+    \begin{alertblock}{新授课提醒}
+      不要先背形式，先问：这条直线由什么几何信息确定？
+    \end{alertblock}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{点斜式：一个点和一个斜率}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.47\textwidth}
+    \begin{block}{推导}
+      已知直线过 $P_0(x_0,y_0)$，斜率为 $k$。任取直线上另一点 $P(x,y)$，由斜率定义：
+      \[
+        k=\frac{y-y_0}{x-x_0}.
+      \]
+      整理得
+      \[
+        \boxed{y-y_0=k(x-x_0)}.
+      \]
+    \end{block}
+    \column{0.49\textwidth}
+    \begin{center}
+      \begin{tikzpicture}[>=Stealth,scale=0.82]
+        \draw[->] (-0.2,0)--(5,0) node[right]{$x$};
+        \draw[->] (0,-0.2)--(0,3.4) node[above]{$y$};
+        \coordinate (A) at (1.1,1);
+        \coordinate (B) at (4,2.45);
+        \draw[thick,mainblue] (0.4,0.65)--(4.6,2.75);
+        \draw[dashed] (A)--(4,1)--(B);
+        \fill (A) circle (2pt) node[below left]{$P_0$};
+        \fill (B) circle (2pt) node[above]{$P$};
+        \node at (2.65,0.72) {$x-x_0$};
+        \node[right] at (4,1.7) {$y-y_0$};
+      \end{tikzpicture}
+    \end{center}
+    \begin{alertblock}{适用条件}
+      不适合斜率不存在的竖直直线；竖直直线应写成 $x=x_0$。
+    \end{alertblock}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{斜截式：点斜式的特殊情形}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.5\textwidth}
+    \begin{block}{从点斜式得到}
+      若直线在 $y$ 轴上的截距为 $b$，则它经过点 $(0,b)$。代入点斜式：
+      \[
+        y-b=k(x-0),
+      \]
+      即
+      \[
+        \boxed{y=kx+b}.
+      \]
+    \end{block}
+    \begin{block}{几何意义}
+      $k$ 控制“倾斜程度”，$b$ 控制与 $y$ 轴的交点。
+    \end{block}
+    \column{0.45\textwidth}
+    \begin{center}
+      \begin{tikzpicture}[>=Stealth,scale=0.85]
+        \draw[->] (-0.3,0)--(4.5,0) node[right]{$x$};
+        \draw[->] (0,-0.3)--(0,3.4) node[above]{$y$};
+        \draw[thick,mainblue] (-0.2,0.8)--(4,2.9);
+        \fill (0,0.9) circle (2pt) node[left]{$b$};
+        \draw[dashed] (1,1.4)--(3,1.4)--(3,2.4);
+        \node at (2,1.15) {$\Delta x$};
+        \node[right] at (3,1.9) {$\Delta y$};
+        \node at (2.6,0.55) {$k=\dfrac{\Delta y}{\Delta x}$};
+      \end{tikzpicture}
+    \end{center}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{两点式：两点确定一条直线}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.52\textwidth}
+    \begin{block}{推导}
+      直线过 $P_1(x_1,y_1)$、$P_2(x_2,y_2)$。任取点 $P(x,y)$ 在同一直线上，则
+      \[
+        k_{P_1P}=k_{P_1P_2}.
+      \]
+      因此
+      \[
+        \frac{y-y_1}{x-x_1}
+        =\frac{y_2-y_1}{x_2-x_1}.
+      \]
+      变形为
+      \[
+        \boxed{\frac{y-y_1}{y_2-y_1}
+        =\frac{x-x_1}{x_2-x_1}}.
+      \]
+    \end{block}
+    \column{0.42\textwidth}
+    \begin{alertblock}{适用条件}
+      上式要求 $x_1\ne x_2$ 且 $y_1\ne y_2$。若两点横坐标相同，直线为 $x=x_1$；若纵坐标相同，直线为 $y=y_1$。
+    \end{alertblock}
+    \begin{block}{课堂小问}
+      为什么“两点式”本质上还是在比较两个斜率？
+    \end{block}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{截距式：从两个坐标轴交点出发}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.48\textwidth}
+    \begin{block}{推导}
+      设直线与 $x$ 轴、$y$ 轴分别交于
+      \[
+        A(a,0),\qquad B(0,b),
+      \]
+      且 $a\ne0,\ b\ne0$。
+      用两点式：
+      \[
+        \frac{y-0}{b-0}=\frac{x-a}{0-a}.
+      \]
+      整理得
+      \[
+        \boxed{\frac{x}{a}+\frac{y}{b}=1}.
+      \]
+    \end{block}
+    \column{0.48\textwidth}
+    \begin{center}
+      \begin{tikzpicture}[>=Stealth,scale=0.88]
+        \draw[->] (-0.4,0)--(5,0) node[right]{$x$};
+        \draw[->] (0,-0.4)--(0,3.5) node[above]{$y$};
+        \coordinate (A) at (4,0);
+        \coordinate (B) at (0,2.7);
+        \draw[thick,mainblue] (A)--(B);
+        \fill (A) circle (2pt) node[below]{$A(a,0)$};
+        \fill (B) circle (2pt) node[left]{$B(0,b)$};
+        \draw[dashed,warmorange] (A)--(0,0)--(B);
+        \node at (2,-0.35) {$x$ 轴截距 $a$};
+        \node[rotate=90] at (-0.35,1.35) {$y$ 轴截距 $b$};
+      \end{tikzpicture}
+    \end{center}
+    \begin{alertblock}{易错点}
+      截距可以为负，但不能为 $0$；过原点的直线不能直接用截距式。
+    \end{alertblock}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{一般式：用法向量统一所有直线}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.51\textwidth}
+    \begin{block}{从法向量推导}
+      若直线的一个法向量为 $\vec n=(A,B)$，且过点 $P_0(x_0,y_0)$，则直线上任一点 $P(x,y)$ 满足
+      \[
+        \vec n\cdot \overrightarrow{P_0P}=0.
+      \]
+      即
+      \[
+        A(x-x_0)+B(y-y_0)=0.
+      \]
+      整理得
+      \[
+        \boxed{Ax+By+C=0}.
+      \]
+    \end{block}
+    \column{0.45\textwidth}
+    \begin{center}
+      \begin{tikzpicture}[>=Stealth,scale=0.9]
+        \draw[->] (-0.2,0)--(4.7,0) node[right]{$x$};
+        \draw[->] (0,-0.2)--(0,3.2) node[above]{$y$};
+        \coordinate (P) at (2.2,1.6);
+        \draw[thick,mainblue] (0.7,0.8)--(4.2,2.55);
+        \draw[->,warmorange,thick] (P)--($(P)+(-0.8,1.6)$) node[above]{$(A,B)$};
+        \fill (P) circle (2pt) node[below right]{$P_0$};
+        \node at (3.1,0.65) {法向量与直线垂直};
+      \end{tikzpicture}
+    \end{center}
+    \begin{block}{为什么重要}
+      距离公式、平行直线距离、两直线联立，都最适合用一般式。
+    \end{block}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{参数方程：把直线看成点的运动}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.52\textwidth}
+    \begin{block}{推导}
+      直线过点 $P_0(x_0,y_0)$，方向向量为 $\vec v=(m,n)$。动点 $P(x,y)$ 在直线上，意味着
+      \[
+        \overrightarrow{P_0P}=t\vec v.
+      \]
+      所以
+      \[
+        \boxed{\begin{cases}
+          x=x_0+mt,\\
+          y=y_0+nt
+        \end{cases}\quad (t\in\mathbb R)}.
+      \]
+      若用倾斜角 $\alpha$ 表示单位方向向量，则
+      \[
+        x=x_0+t\cos\alpha,\quad y=y_0+t\sin\alpha.
+      \]
+    \end{block}
+    \column{0.42\textwidth}
+    \begin{block}{理解参数 $t$}
+      $t$ 不是多余变量，而是“沿着方向走了多少”的记录。它特别适合描述动点、距离和轨迹。
+    \end{block}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{直线：常用方程形式}
+  \small
+  \begin{tabular}{>{\centering\arraybackslash}m{2.4cm}|m{4.3cm}|m{5.4cm}}
+    \toprule
+    形式 & 方程 & 使用场景 \\
+    \midrule
+    点斜式 & $y-y_0=k(x-x_0)$ & 已知一点和斜率 \\
+    斜截式 & $y=kx+b$ & 已知斜率和 $y$ 轴截距 \\
+    两点式 & $\dfrac{y-y_1}{y_2-y_1}=\dfrac{x-x_1}{x_2-x_1}$ & 已知两点，且不与坐标轴平行 \\
+    截距式 & $\dfrac{x}{a}+\dfrac{y}{b}=1$ & 已知两个非零截距 \\
+    一般式 & $Ax+By+C=0$ & 最通用，适合距离与联立 \\
+    参数式 & $\begin{cases}x=x_0+t\cos\alpha\\ y=y_0+t\sin\alpha\end{cases}$ & 强调方向和动点 \\
+    \bottomrule
+  \end{tabular}
+\end{frame}
+
+\begin{frame}{直线：交点与距离}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.48\textwidth}
+    \begin{block}{交点}
+      两直线
+      \[
+        A_1x+B_1y+C_1=0,\quad A_2x+B_2y+C_2=0
+      \]
+      的交点就是方程组的解。
+      \begin{itemize}
+        \item 一组解：相交
+        \item 无数组解：重合
+        \item 无解：平行
+      \end{itemize}
+    \end{block}
+    \column{0.48\textwidth}
+    \begin{block}{距离公式}
+      点 $P(x_0,y_0)$ 到直线 $Ax+By+C=0$：
+      \[
+        d=\frac{|Ax_0+By_0+C|}{\sqrt{A^2+B^2}}.
+      \]
+      平行直线 $Ax+By+C_1=0$ 与 $Ax+By+C_2=0$：
+      \[
+        d=\frac{|C_1-C_2|}{\sqrt{A^2+B^2}}.
+      \]
+    \end{block}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{点到直线距离：为什么是这个公式？}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.48\textwidth}
+    \begin{block}{从法向量看距离}
+      设直线 $l:Ax+By+C=0$，点 $P(x_0,y_0)$。直线的法向量为
+      \[
+        \vec n=(A,B),\qquad |\vec n|=\sqrt{A^2+B^2}.
+      \]
+      若 $Q$ 是 $P$ 到直线的垂足，则
+      \[
+        \overrightarrow{QP}=t\vec n.
+      \]
+      所以距离就是
+      \[
+        d=|t|\cdot |\vec n|.
+      \]
+    \end{block}
+    \column{0.48\textwidth}
+    \begin{center}
+      \begin{tikzpicture}[>=Stealth,scale=0.9]
+        \draw[->] (-0.2,0)--(5,0) node[right]{$x$};
+        \draw[->] (0,-0.2)--(0,3.6) node[above]{$y$};
+        \draw[thick,mainblue] (0.6,0.9)--(4.6,2.1) node[right]{$l$};
+        \coordinate (Q) at (2.55,1.485);
+        \coordinate (P) at (2.05,3.15);
+        \draw[warmorange,thick] (Q)--(P);
+        \draw[->,warmorange,thick] (Q)--($(Q)+(-0.35,1.16)$) node[left]{$\vec n$};
+        \fill (Q) circle (2pt) node[below]{$Q$};
+        \fill (P) circle (2pt) node[above]{$P(x_0,y_0)$};
+        \node[right] at (2.25,2.25) {$d$};
+      \end{tikzpicture}
+    \end{center}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{点到直线距离：代数推导}
+  \begin{block}{把垂足写出来}
+    因为 $\overrightarrow{QP}=t(A,B)$，所以
+    \[
+      Q=(x_0-tA,\ y_0-tB).
+    \]
+    又 $Q$ 在直线 $Ax+By+C=0$ 上，代入得
+    \[
+      A(x_0-tA)+B(y_0-tB)+C=0.
+    \]
+    整理：
+    \[
+      t=\frac{Ax_0+By_0+C}{A^2+B^2}.
+    \]
+  \end{block}
+  \begin{alertblock}{距离公式}
+    \[
+      d=|t|\sqrt{A^2+B^2}
+      =\boxed{\frac{|Ax_0+By_0+C|}{\sqrt{A^2+B^2}}}.
+    \]
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{两条平行直线距离：点到直线的直接应用}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.52\textwidth}
+    \begin{block}{推导}
+      两条平行直线写成同一法向量形式：
+      \[
+        l_1:Ax+By+C_1=0,\quad
+        l_2:Ax+By+C_2=0.
+      \]
+      在 $l_1$ 上任取一点 $P(x_0,y_0)$，则
+      \[
+        Ax_0+By_0+C_1=0.
+      \]
+      代入点到 $l_2$ 的距离公式：
+      \[
+        d=\frac{|Ax_0+By_0+C_2|}{\sqrt{A^2+B^2}}
+        =\boxed{\frac{|C_2-C_1|}{\sqrt{A^2+B^2}}}.
+      \]
+    \end{block}
+    \column{0.42\textwidth}
+    \begin{center}
+      \begin{tikzpicture}[>=Stealth,scale=0.88]
+        \draw[thick,mainblue] (0.2,1.0)--(4.6,2.1) node[right]{$l_1$};
+        \draw[thick,mainblue] (0.2,0.25)--(4.6,1.35) node[right]{$l_2$};
+        \coordinate (P) at (2.2,1.5);
+        \coordinate (Q) at (2.38,0.78);
+        \draw[warmorange,thick] (P)--(Q);
+        \fill (P) circle (2pt) node[above]{$P$};
+        \fill (Q) circle (2pt) node[below]{$Q$};
+        \node[right] at (2.25,1.1) {$d$};
+      \end{tikzpicture}
+    \end{center}
+    \begin{alertblock}{使用前提}
+      两条直线的一般式必须先化成 $A,B$ 相同的形式。
+    \end{alertblock}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{微专题：对称问题的基本套路}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.5\textwidth}
+    \begin{block}{点关于点对称}
+      点 $P(x_0,y_0)$ 关于 $M(a,b)$ 的对称点：
+      \[
+        P'(2a-x_0,\;2b-y_0).
+      \]
+      本质：\key{中点坐标公式}。
+    \end{block}
+    \column{0.46\textwidth}
+    \begin{block}{点关于直线对称}
+      设 $P'(x',y')$ 为 $P(x,y)$ 关于 $l:Ax+By+C=0$ 的对称点。
+      \begin{enumerate}
+        \item $PP'\perp l$；
+        \item $PP'$ 的中点在 $l$ 上；
+        \item 联立求 $x',y'$。
+      \end{enumerate}
+    \end{block}
+  \end{columns}
+\end{frame}
+
+\section{圆}
+
+\begin{frame}{圆的方程：从“距离相等”开始}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.5\textwidth}
+    \begin{block}{几何定义}
+      圆是到定点 $A(a,b)$ 的距离等于定长 $r$ 的点的集合。
+      \[
+        C=\{P(x,y)\mid |PA|=r\}.
+      \]
+      用两点距离公式：
+      \[
+        |PA|=\sqrt{(x-a)^2+(y-b)^2}.
+      \]
+      所以
+      \[
+        \boxed{(x-a)^2+(y-b)^2=r^2}.
+      \]
+    \end{block}
+    \column{0.45\textwidth}
+    \begin{center}
+      \begin{tikzpicture}[>=Stealth,scale=0.9]
+        \draw[->] (-0.4,0)--(4.8,0) node[right]{$x$};
+        \draw[->] (0,-0.4)--(0,3.8) node[above]{$y$};
+        \coordinate (A) at (2.4,1.8);
+        \draw[thick,mainblue] (A) circle (1.2);
+        \coordinate (P) at (3.45,2.38);
+        \draw[warmorange,thick] (A)--(P) node[midway,above]{$r$};
+        \fill (A) circle (2pt) node[below left]{$A(a,b)$};
+        \fill (P) circle (2pt) node[right]{$P(x,y)$};
+      \end{tikzpicture}
+    \end{center}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{圆的一般方程：配方看本质}
+  \small
+  \begin{block}{从一般式配方}
+    对
+    \[
+      x^2+y^2+Dx+Ey+F=0
+    \]
+    分别对 $x,y$ 配方：
+    \[
+      \left(x+\frac D2\right)^2+\left(y+\frac E2\right)^2
+      =\frac{D^2+E^2-4F}{4}.
+    \]
+  \end{block}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.48\textwidth}
+    \begin{block}{能表示圆}
+      \[
+        D^2+E^2-4F>0.
+      \]
+      圆心：$\left(-\dfrac D2,-\dfrac E2\right)$，\quad
+      半径：$\dfrac12\sqrt{D^2+E^2-4F}$。
+    \end{block}
+    \column{0.48\textwidth}
+    \begin{alertblock}{三种情况}
+      \[
+        \begin{array}{c|c}
+          D^2+E^2-4F>0 & \text{圆}\\
+          D^2+E^2-4F=0 & \text{一个点}\\
+          D^2+E^2-4F<0 & \text{无图形}
+        \end{array}
+      \]
+    \end{alertblock}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{点与圆的位置关系：比较距离和半径}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.48\textwidth}
+    \begin{block}{几何判断}
+      点 $M(x_0,y_0)$ 与圆心 $A(a,b)$ 的距离：
+      \[
+        |MA|=\sqrt{(x_0-a)^2+(y_0-b)^2}.
+      \]
+      与半径 $r$ 比较：
+      \[
+        |MA|<r,\quad |MA|=r,\quad |MA|>r.
+      \]
+    \end{block}
+    \column{0.48\textwidth}
+    \begin{center}
+      \begin{tikzpicture}[scale=0.9]
+        \coordinate (A) at (2,1.7);
+        \draw[thick,mainblue] (A) circle (1.25);
+        \fill (A) circle (2pt) node[below]{$A$};
+        \fill (1.55,1.9) circle (2pt) node[left]{$M_1$};
+        \fill (3.25,1.7) circle (2pt) node[right]{$M_2$};
+        \fill (3.8,2.8) circle (2pt) node[right]{$M_3$};
+        \draw[dashed] (A)--(3.25,1.7) node[midway,below]{$r$};
+      \end{tikzpicture}
+    \end{center}
+    \begin{alertblock}{代数判断}
+      把点坐标代入圆的标准式，左边小于、等于、大于 $r^2$，分别表示圆内、圆上、圆外。
+    \end{alertblock}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{直线与圆：为什么看圆心到直线距离？}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.48\textwidth}
+    \begin{block}{几何解释}
+      直线 $l$ 上离圆心 $O$ 最近的点是垂足 $H$。因此
+      \[
+        d=|OH|
+      \]
+      是圆心到直线的最短距离。
+      \[
+        \begin{array}{c|c}
+          d<r & \text{割线，有两个交点}\\
+          d=r & \text{切线，有一个交点}\\
+          d>r & \text{相离，无交点}
+        \end{array}
+      \]
+    \end{block}
+    \column{0.48\textwidth}
+    \begin{center}
+      \begin{tikzpicture}[scale=0.8]
+        \coordinate (O) at (2.2,1.8);
+        \draw[thick,mainblue] (O) circle (1.1);
+        \draw[warmorange,thick] (0.3,0.9)--(4.5,0.9) node[right]{$l$};
+        \draw[dashed] (O)--(2.2,0.9) node[midway,right]{$d$};
+        \draw (O)--(3.1,1.2) node[midway,above]{$r$};
+        \fill (O) circle (2pt) node[above]{$O$};
+        \fill (2.2,0.9) circle (2pt) node[below]{$H$};
+      \end{tikzpicture}
+    \end{center}
+    \begin{block}{代数解释}
+      联立直线与圆，会得到一元二次方程；交点个数由判别式 $\Delta$ 决定。
+    \end{block}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{圆的切线公式：半径垂直切线}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.52\textwidth}
+    \begin{block}{以 $x^2+y^2=r^2$ 为例}
+      点 $P(x_0,y_0)$ 在圆上。切线过 $P$，其法向量就是半径向量
+      \[
+        \overrightarrow{OP}=(x_0,y_0).
+      \]
+      设切线上任一点为 $X(x,y)$，则
+      \[
+        \overrightarrow{OP}\cdot \overrightarrow{PX}=0.
+      \]
+      即
+      \[
+        x_0(x-x_0)+y_0(y-y_0)=0.
+      \]
+      又 $x_0^2+y_0^2=r^2$，得
+      \[
+        \boxed{x_0x+y_0y=r^2}.
+      \]
+    \end{block}
+    \column{0.42\textwidth}
+    \begin{center}
+      \begin{tikzpicture}[>=Stealth,scale=0.86]
+        \coordinate (O) at (2,1.6);
+        \coordinate (P) at (3.05,2.25);
+        \draw[thick,mainblue] (O) circle (1.25);
+        \draw[warmorange,thick] (1.9,3.25)--(4.05,0.25) node[right]{切线};
+        \draw[thick] (O)--(P) node[midway,below]{$r$};
+        \fill (O) circle (2pt) node[left]{$O$};
+        \fill (P) circle (2pt) node[above right]{$P$};
+        \node at (3.65,2.4) {$OP\perp l$};
+      \end{tikzpicture}
+    \end{center}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{圆：标准方程与一般方程}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.48\textwidth}
+    \begin{block}{标准方程}
+      圆心 $A(a,b)$，半径 $r$：
+      \[
+        (x-a)^2+(y-b)^2=r^2.
+      \]
+      圆心在原点：
+      \[
+        x^2+y^2=r^2.
+      \]
+    \end{block}
+    \column{0.48\textwidth}
+    \begin{block}{一般方程}
+      \[
+        x^2+y^2+Dx+Ey+F=0
+      \]
+      表示圆的条件：
+      \[
+        D^2+E^2-4F>0.
+      \]
+      圆心与半径：
+      \[
+        \left(-\frac D2,-\frac E2\right),\quad
+        \frac12\sqrt{D^2+E^2-4F}.
+      \]
+    \end{block}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{圆：点与圆、直线与圆}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.5\textwidth}
+    \begin{block}{点与圆}
+      对圆 $(x-a)^2+(y-b)^2=r^2$，点 $M(x_0,y_0)$：
+      \[
+        |MA| \begin{cases}
+          <r & \text{圆内}\\
+          =r & \text{圆上}\\
+          >r & \text{圆外}
+        \end{cases}
+      \]
+    \end{block}
+    \column{0.46\textwidth}
+    \begin{block}{直线与圆}
+      圆心到直线距离为 $d$。
+      \[
+        \begin{array}{c|c|c}
+          d<r & d=r & d>r\\ \hline
+          \text{相交} & \text{相切} & \text{相离}
+        \end{array}
+      \]
+      也可联立方程看判别式 $\Delta$。
+    \end{block}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{圆：切线与圆系}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.48\textwidth}
+    \begin{block}{圆上一点的切线}
+      圆 $x^2+y^2=r^2$ 上点 $P(x_0,y_0)$ 处切线：
+      \[
+        x_0x+y_0y=r^2.
+      \]
+      圆 $(x-a)^2+(y-b)^2=r^2$ 上点 $P(x_0,y_0)$ 处切线：
+      \[
+        (x_0-a)(x-a)+(y_0-b)(y-b)=r^2.
+      \]
+    \end{block}
+    \column{0.48\textwidth}
+    \begin{block}{过交点的圆系}
+      过直线 $l:Ax+By+C=0$ 与圆 $S=0$ 交点的圆系：
+      \[
+        S+\lambda(Ax+By+C)=0.
+      \]
+      过两圆 $S_1=0,S_2=0$ 交点的圆系：
+      \[
+        S_1+\lambda S_2=0\quad(\lambda\ne -1).
+      \]
+    \end{block}
+  \end{columns}
+\end{frame}
+
+\section{椭圆}
+
+\begin{frame}{椭圆的定义：距离和保持不变}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.5\textwidth}
+    \begin{block}{几何定义}
+      给定两个焦点 $F_1,F_2$，若动点 $M$ 满足
+      \[
+        |MF_1|+|MF_2|=2a,
+      \]
+      且 $2a>|F_1F_2|$，则 $M$ 的轨迹是椭圆。
+    \end{block}
+    \begin{alertblock}{为什么要 $2a>|F_1F_2|$？}
+      三角形两边之和必须大于第三边。若等于，则轨迹退化成线段。
+    \end{alertblock}
+    \column{0.46\textwidth}
+    \begin{center}
+      \begin{tikzpicture}[>=Stealth,scale=0.9]
+        \draw[->] (-2.8,0)--(2.8,0) node[right]{$x$};
+        \draw[->] (0,-1.7)--(0,1.7) node[above]{$y$};
+        \draw[thick,mainblue] (0,0) ellipse (2 and 1.1);
+        \fill (-1.25,0) circle (2pt) node[below]{$F_1$};
+        \fill (1.25,0) circle (2pt) node[below]{$F_2$};
+        \coordinate (M) at (0.8,1.0);
+        \fill (M) circle (2pt) node[above]{$M$};
+        \draw[warmorange,thick] (-1.25,0)--(M)--(1.25,0);
+      \end{tikzpicture}
+    \end{center}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{椭圆标准方程：推导的关键步骤}
+  \footnotesize
+  \begin{block}{建立坐标系}
+    令焦点在 $x$ 轴上：$F_1(-c,0)$，$F_2(c,0)$，$M(x,y)$。定义给出
+    \[
+      \sqrt{(x+c)^2+y^2}+\sqrt{(x-c)^2+y^2}=2a.
+    \]
+  \end{block}
+  \begin{block}{化简思路}
+    移项、平方、再平方，最终可化为
+    \[
+      (a^2-c^2)x^2+a^2y^2=a^2(a^2-c^2).
+    \]
+    令 $b^2=a^2-c^2$，得
+    \[
+      \boxed{\frac{x^2}{a^2}+\frac{y^2}{b^2}=1\quad(a>b>0)}.
+    \]
+  \end{block}
+  \begin{alertblock}{记住推导的骨架}
+    定义是距离和；标准方程里出现 $b^2=a^2-c^2$，来自两次平方后的整理。
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{椭圆的特征三角形}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.48\textwidth}
+    \begin{block}{三个参数的意义}
+      对
+      \[
+        \frac{x^2}{a^2}+\frac{y^2}{b^2}=1
+      \]
+      \begin{itemize}
+        \item $a$：长半轴；
+        \item $b$：短半轴；
+        \item $c$：半焦距。
+      \end{itemize}
+      它们满足
+      \[
+        a^2=b^2+c^2.
+      \]
+    \end{block}
+    \column{0.48\textwidth}
+    \begin{center}
+      \begin{tikzpicture}[>=Stealth,scale=1]
+        \draw[->] (-2.6,0)--(2.6,0) node[right]{$x$};
+        \draw[->] (0,-1.5)--(0,1.6) node[above]{$y$};
+        \draw[thick,mainblue] (0,0) ellipse (2 and 1);
+        \fill (0,0) circle (1.5pt) node[below left]{$O$};
+        \fill (1.25,0) circle (1.5pt) node[below]{$F_2$};
+        \fill (0,1) circle (1.5pt) node[above]{$B$};
+        \draw[warmorange,thick] (0,0)--(0,1) node[midway,left]{$b$};
+        \draw[warmorange,thick] (0,0)--(1.25,0) node[midway,below]{$c$};
+        \draw[warmorange,thick] (1.25,0)--(0,1) node[midway,above right]{$a$};
+      \end{tikzpicture}
+    \end{center}
+    \begin{alertblock}{图形直觉}
+      椭圆越扁，$c$ 越接近 $a$，离心率 $e=c/a$ 越接近 $1$。
+    \end{alertblock}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{直线与椭圆：为什么可以看判别式？}
+  \begin{block}{代数与几何的对应}
+    直线与椭圆的公共点，同时满足两个方程。以
+    \[
+      y=kx+m,\qquad \frac{x^2}{a^2}+\frac{y^2}{b^2}=1
+    \]
+    为例，代入并整理，会得到关于 $x$ 的一元二次方程。
+  \end{block}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.47\textwidth}
+    \begin{block}{判别式}
+      \[
+        \Delta>0 \Rightarrow \text{两个不同实根}
+      \]
+      \[
+        \Delta=0 \Rightarrow \text{两个实根重合}
+      \]
+      \[
+        \Delta<0 \Rightarrow \text{没有实根}
+      \]
+    \end{block}
+    \column{0.47\textwidth}
+    \begin{alertblock}{几何翻译}
+      \[
+        \begin{array}{c|c}
+          \Delta>0 & \text{相交}\\
+          \Delta=0 & \text{相切}\\
+          \Delta<0 & \text{相离}
+        \end{array}
+      \]
+      根的个数就是公共点个数。
+    \end{alertblock}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{椭圆弦长公式：由两点距离而来}
+  \small
+  \begin{block}{设直线 $y=kx+m$ 交椭圆于 $P_1(x_1,y_1)$、$P_2(x_2,y_2)$}
+    因为两点都在同一直线上，
+    \[
+      y_1-y_2=k(x_1-x_2).
+    \]
+    所以
+    \[
+      |P_1P_2|
+      =\sqrt{(x_1-x_2)^2+(y_1-y_2)^2}
+      =|x_1-x_2|\sqrt{1+k^2}.
+    \]
+  \end{block}
+  \begin{block}{如何求 $|x_1-x_2|$？}
+    消元得到二次方程后，用韦达定理：
+    \[
+      |x_1-x_2|
+      =\sqrt{(x_1+x_2)^2-4x_1x_2}.
+    \]
+    或者直接用二次方程根差：
+    \[
+      |x_1-x_2|=\frac{\sqrt{\Delta}}{|A|}
+    \]
+    其中 $A$ 是消元后二次方程的二次项系数。
+  \end{block}
+\end{frame}
+
+\begin{frame}{椭圆：定义与标准方程}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.52\textwidth}
+    \begin{block}{定义}
+      平面内到两个定点 $F_1,F_2$ 的距离之和为常数 $2a$ 的点的轨迹：
+      \[
+        |MF_1|+|MF_2|=2a,\quad 2a>|F_1F_2|.
+      \]
+    \end{block}
+    \begin{block}{核心关系}
+      \[
+        c^2=a^2-b^2,\quad e=\frac ca,\quad 0<e<1.
+      \]
+    \end{block}
+    \column{0.42\textwidth}
+    \begin{block}{两种标准方程}
+      焦点在 $x$ 轴：
+      \[
+        \frac{x^2}{a^2}+\frac{y^2}{b^2}=1
+      \]
+      焦点在 $y$ 轴：
+      \[
+        \frac{y^2}{a^2}+\frac{x^2}{b^2}=1
+      \]
+      其中 $a>b>0$。
+    \end{block}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{椭圆：几何性质一览}
+  \small
+  \begin{tabular}{c|c|c}
+    \toprule
+    & 焦点在 $x$ 轴 & 焦点在 $y$ 轴 \\
+    \midrule
+    方程 & $\dfrac{x^2}{a^2}+\dfrac{y^2}{b^2}=1$ & $\dfrac{y^2}{a^2}+\dfrac{x^2}{b^2}=1$ \\
+    焦点 & $(\pm c,0)$ & $(0,\pm c)$ \\
+    顶点 & $(\pm a,0),(0,\pm b)$ & $(0,\pm a),(\pm b,0)$ \\
+    轴长 & 长轴 $2a$，短轴 $2b$ & 长轴 $2a$，短轴 $2b$ \\
+    离心率 & \multicolumn{2}{c}{$e=\dfrac ca\in(0,1)$} \\
+    通径长 & \multicolumn{2}{c}{$\dfrac{2b^2}{a}$} \\
+    \bottomrule
+  \end{tabular}
+  \vspace{0.6em}
+  \begin{block}{参数设点}
+    若 $\dfrac{x^2}{a^2}+\dfrac{y^2}{b^2}=1$，常设
+    \[
+      x=a\cos\theta,\qquad y=b\sin\theta.
+    \]
+  \end{block}
+\end{frame}
+
+\begin{frame}{椭圆：直线与椭圆、焦点三角形}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.48\textwidth}
+    \begin{block}{直线与椭圆}
+      联立
+      \[
+        \begin{cases}
+          y=kx+m,\\
+          \dfrac{x^2}{a^2}+\dfrac{y^2}{b^2}=1
+        \end{cases}
+      \]
+      消元得到一元二次方程：
+      \[
+        \Delta>0,\ =0,\ <0
+      \]
+      分别对应相交、相切、相离。
+    \end{block}
+    \column{0.48\textwidth}
+    \begin{block}{焦点三角形常用结论}
+      焦点在 $x$ 轴，$M(x_M,y_M)$ 在椭圆上：
+      \[
+        S_{\triangle F_1MF_2}=c|y_M|
+      \]
+      且
+      \[
+        S_{\triangle F_1MF_2}
+        =b^2\tan\frac{\angle F_1MF_2}{2}.
+      \]
+    \end{block}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{椭圆：离心率的教学抓手}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.48\textwidth}
+    \begin{block}{公式转化}
+      \[
+        e=\frac ca=\sqrt{1-\frac{b^2}{a^2}}
+      \]
+      \[
+        \frac ba=\sqrt{1-e^2}.
+      \]
+      $e$ 越大，椭圆越扁；$e$ 越小，越接近圆。
+    \end{block}
+    \column{0.48\textwidth}
+    \begin{center}
+      \begin{tikzpicture}[>=Stealth,scale=1.0]
+        \draw[->] (-2.7,0) -- (2.7,0) node[right] {$x$};
+        \draw[->] (0,-1.6) -- (0,1.6) node[above] {$y$};
+        \draw[thick,mainblue] (0,0) ellipse (2 and 1);
+        \fill (-1.2,0) circle (1.5pt) node[below] {$F_1$};
+        \fill (1.2,0) circle (1.5pt) node[below] {$F_2$};
+        \fill (0,1) circle (1.5pt) node[above right] {$B$};
+        \draw[warmorange,thick] (0,0)--(0,1) node[midway,left] {$b$};
+        \draw[warmorange,thick] (0,0)--(1.2,0) node[midway,below] {$c$};
+        \draw[warmorange,thick] (1.2,0)--(0,1) node[midway,above right] {$a$};
+      \end{tikzpicture}
+    \end{center}
+    \begin{alertblock}{记忆}
+      椭圆特征三角形：$a^2=b^2+c^2$。
+    \end{alertblock}
+  \end{columns}
+\end{frame}
+
+\section{双曲线}
+
+\begin{frame}{双曲线的定义：距离差保持不变}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.5\textwidth}
+    \begin{block}{几何定义}
+      给定两个焦点 $F_1,F_2$，若动点 $M$ 满足
+      \[
+        \left||MF_1|-|MF_2|\right|=2a,
+      \]
+      且
+      \[
+        0<2a<|F_1F_2|,
+      \]
+      则 $M$ 的轨迹是双曲线。
+    \end{block}
+    \begin{alertblock}{和椭圆对比}
+      椭圆固定“距离和”，双曲线固定“距离差的绝对值”。
+    \end{alertblock}
+    \column{0.46\textwidth}
+    \begin{center}
+      \begin{tikzpicture}[>=Stealth,scale=0.78]
+        \draw[->] (-3.2,0)--(3.2,0) node[right]{$x$};
+        \draw[->] (0,-2.0)--(0,2.0) node[above]{$y$};
+        \draw[thick,mainblue,domain=-1.2:1.2,smooth,variable=\t]
+          plot ({1.25/cos(\t r)},{0.8*tan(\t r)});
+        \draw[thick,mainblue,domain=-1.2:1.2,smooth,variable=\t]
+          plot ({-1.25/cos(\t r)},{0.8*tan(\t r)});
+        \fill (-1.75,0) circle (2pt) node[below]{$F_1$};
+        \fill (1.75,0) circle (2pt) node[below]{$F_2$};
+        \coordinate (M) at (2.1,1.05);
+        \fill (M) circle (2pt) node[right]{$M$};
+        \draw[warmorange,thick] (-1.75,0)--(M)--(1.75,0);
+      \end{tikzpicture}
+    \end{center}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{双曲线标准方程：推导与参数关系}
+  \footnotesize
+  \begin{block}{建立坐标系}
+    令 $F_1(-c,0)$，$F_2(c,0)$，$M(x,y)$。定义给出
+    \[
+      \left|\sqrt{(x+c)^2+y^2}-\sqrt{(x-c)^2+y^2}\right|=2a.
+    \]
+  \end{block}
+  \begin{block}{化简结果}
+    与椭圆类似，经过移项、平方、再平方，最终得到
+    \[
+      (c^2-a^2)x^2-a^2y^2=a^2(c^2-a^2).
+    \]
+    令 $b^2=c^2-a^2$，得
+    \[
+      \boxed{\frac{x^2}{a^2}-\frac{y^2}{b^2}=1}.
+    \]
+  \end{block}
+  \begin{alertblock}{关键差异}
+    椭圆：$a^2=b^2+c^2$；双曲线：$c^2=a^2+b^2$。
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{渐近线：从方程看远处的形状}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.48\textwidth}
+    \begin{block}{由标准方程观察}
+      对
+      \[
+        \frac{x^2}{a^2}-\frac{y^2}{b^2}=1
+      \]
+      当点离原点很远时，右侧的 $1$ 相对很小，可近似看成
+      \[
+        \frac{x^2}{a^2}-\frac{y^2}{b^2}\approx 0.
+      \]
+      因此
+      \[
+        \frac{x}{a}\approx \pm \frac{y}{b},
+      \]
+      渐近线为
+      \[
+        \boxed{y=\pm\frac ba x}.
+      \]
+    \end{block}
+    \column{0.48\textwidth}
+    \begin{center}
+      \begin{tikzpicture}[>=Stealth,scale=0.82]
+        \draw[->] (-3,0)--(3,0) node[right]{$x$};
+        \draw[->] (0,-2)--(0,2) node[above]{$y$};
+        \draw[dashed,warmorange] (-3,-1.8)--(3,1.8);
+        \draw[dashed,warmorange] (-3,1.8)--(3,-1.8);
+        \draw[thick,mainblue,domain=-1.0:1.0,smooth,variable=\t]
+          plot ({1.2/cos(\t r)},{0.72*tan(\t r)});
+        \draw[thick,mainblue,domain=-1.0:1.0,smooth,variable=\t]
+          plot ({-1.2/cos(\t r)},{0.72*tan(\t r)});
+      \end{tikzpicture}
+    \end{center}
+    \begin{alertblock}{教学抓手}
+      渐近线是双曲线“远处越来越接近但不相交”的直线。
+    \end{alertblock}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{双曲线离心率：开口大小的量化}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.48\textwidth}
+    \begin{block}{公式}
+      \[
+        e=\frac ca,\qquad c^2=a^2+b^2.
+      \]
+      所以
+      \[
+        e=\sqrt{1+\frac{b^2}{a^2}}>1.
+      \]
+    \end{block}
+    \begin{block}{几何意义}
+      $e$ 越大，$\dfrac ba$ 越大，渐近线张口越大，双曲线开口也越大。
+    \end{block}
+    \column{0.48\textwidth}
+    \begin{alertblock}{与椭圆对比}
+      \[
+        \begin{array}{c|c|c}
+          & \text{椭圆} & \text{双曲线}\\ \hline
+          \text{关系} & a^2=b^2+c^2 & c^2=a^2+b^2\\
+          \text{离心率} & 0<e<1 & e>1
+        \end{array}
+      \]
+    \end{alertblock}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{双曲线：定义与标准方程}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.52\textwidth}
+    \begin{block}{定义}
+      平面内到两个定点距离之差的绝对值为常数 $2a$ 的点的轨迹：
+      \[
+        \left||MF_1|-|MF_2|\right|=2a,
+      \]
+      其中 $0<2a<|F_1F_2|$。
+    \end{block}
+    \begin{block}{核心关系}
+      \[
+        c^2=a^2+b^2,\quad e=\frac ca>1.
+      \]
+    \end{block}
+    \column{0.42\textwidth}
+    \begin{block}{标准方程}
+      焦点在 $x$ 轴：
+      \[
+        \frac{x^2}{a^2}-\frac{y^2}{b^2}=1
+      \]
+      焦点在 $y$ 轴：
+      \[
+        \frac{y^2}{a^2}-\frac{x^2}{b^2}=1
+      \]
+    \end{block}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{双曲线：性质与渐近线}
+  \small
+  \begin{tabular}{c|c|c}
+    \toprule
+    & $\dfrac{x^2}{a^2}-\dfrac{y^2}{b^2}=1$ & $\dfrac{y^2}{a^2}-\dfrac{x^2}{b^2}=1$ \\
+    \midrule
+    范围 & $|x|\ge a$ & $|y|\ge a$ \\
+    焦点 & $(\pm c,0)$ & $(0,\pm c)$ \\
+    顶点 & $(\pm a,0)$ & $(0,\pm a)$ \\
+    渐近线 & $y=\pm\dfrac ba x$ & $y=\pm\dfrac ab x$ \\
+    离心率 & \multicolumn{2}{c}{$e=\dfrac ca>1$} \\
+    通径长 & \multicolumn{2}{c}{$\dfrac{2b^2}{a}$} \\
+    \bottomrule
+  \end{tabular}
+  \vspace{0.8em}
+  \begin{block}{焦点到渐近线的距离}
+    对 $\dfrac{x^2}{a^2}-\dfrac{y^2}{b^2}=1$，焦点到渐近线的距离为 $b$。
+  \end{block}
+\end{frame}
+
+\begin{frame}{双曲线：直线位置关系与焦点三角形}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.5\textwidth}
+    \begin{block}{直线与双曲线}
+      以
+      \[
+        \frac{x^2}{a^2}-\frac{y^2}{b^2}=1,\quad y=kx+m
+      \]
+      为例，消元后：
+      \[
+        (b^2-a^2k^2)x^2-2a^2mkx-a^2m^2-a^2b^2=0.
+      \]
+      若 $k=\pm\dfrac ba$，直线与渐近线平行，是特殊情况。
+    \end{block}
+    \column{0.46\textwidth}
+    \begin{block}{焦点三角形}
+      设 $\angle F_1PF_2=\theta$，则
+      \[
+        |PF_1|\cdot |PF_2|
+        =\frac{2b^2}{1-\cos\theta}
+      \]
+      \[
+        S_{\triangle PF_1F_2}
+        =\frac{b^2}{\tan\frac{\theta}{2}}.
+      \]
+    \end{block}
+  \end{columns}
+\end{frame}
+
+\section{抛物线}
+
+\begin{frame}{抛物线的定义：到点和到线距离相等}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.5\textwidth}
+    \begin{block}{几何定义}
+      给定焦点 $F$ 和准线 $l$，动点 $M$ 满足
+      \[
+        |MF|=d(M,l),
+      \]
+      则 $M$ 的轨迹是抛物线。
+    \end{block}
+    \begin{alertblock}{和椭圆、双曲线的统一视角}
+      椭圆/双曲线都与两个焦点有关；抛物线则是一个焦点和一条准线。
+    \end{alertblock}
+    \column{0.46\textwidth}
+    \begin{center}
+      \begin{tikzpicture}[>=Stealth,scale=0.82]
+        \draw[->] (-1.8,0)--(4,0) node[right]{$x$};
+        \draw[->] (0,-2.2)--(0,2.2) node[above]{$y$};
+        \draw[dashed,warmorange] (-1,-2.1)--(-1,2.1) node[above]{$l$};
+        \fill (1,0) circle (2pt) node[below]{$F$};
+        \draw[thick,mainblue,domain=-2:2,smooth,variable=\t]
+          plot ({0.5*\t*\t},{\t});
+        \coordinate (M) at (2,2);
+        \coordinate (H) at (-1,2);
+        \fill (M) circle (2pt) node[right]{$M$};
+        \fill (H) circle (2pt) node[left]{$H$};
+        \draw[warmorange,thick] (M)--(H);
+        \draw[warmorange,thick] (M)--(1,0);
+      \end{tikzpicture}
+    \end{center}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{抛物线标准方程：以 $y^2=2px$ 为例}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.54\textwidth}
+    \begin{block}{建立坐标系}
+      令顶点在原点，焦点在 $x$ 轴正半轴：
+      \[
+        F\left(\frac p2,0\right),\qquad
+        l:x=-\frac p2.
+      \]
+      设动点 $M(x,y)$。由定义：
+      \[
+        \sqrt{\left(x-\frac p2\right)^2+y^2}
+        =x+\frac p2.
+      \]
+    \end{block}
+    \column{0.42\textwidth}
+    \begin{block}{平方化简}
+      \[
+        \left(x-\frac p2\right)^2+y^2
+        =\left(x+\frac p2\right)^2
+      \]
+      展开消去：
+      \[
+        y^2=2px.
+      \]
+      所以
+      \[
+        \boxed{y^2=2px\quad(p>0)}.
+      \]
+    \end{block}
+    \begin{alertblock}{参数 $p$}
+      $p$ 是焦点到准线的距离；$p$ 越大，开口越宽。
+    \end{alertblock}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{四种标准方程：看焦点在哪一侧}
+  \small
+  \begin{tabular}{c|c|c|c}
+    \toprule
+    开口方向 & 焦点 & 准线 & 标准方程 \\
+    \midrule
+    向右 & $\left(\frac p2,0\right)$ & $x=-\frac p2$ & $y^2=2px$ \\
+    向左 & $\left(-\frac p2,0\right)$ & $x=\frac p2$ & $y^2=-2px$ \\
+    向上 & $\left(0,\frac p2\right)$ & $y=-\frac p2$ & $x^2=2py$ \\
+    向下 & $\left(0,-\frac p2\right)$ & $y=\frac p2$ & $x^2=-2py$ \\
+    \bottomrule
+  \end{tabular}
+  \vspace{1em}
+  \begin{alertblock}{判断口诀}
+    平方的是“横向变化”还是“纵向变化”？一次项所在的轴就是开口轴，一次项正负决定开口方向。
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{焦半径公式：直接来自定义}
+  \footnotesize
+  \begin{columns}[T,onlytextwidth]
+    \column{0.5\textwidth}
+    \begin{block}{以 $y^2=2px$ 为例}
+      焦点 $F\left(\frac p2,0\right)$，准线 $x=-\frac p2$。
+      若 $M(x_0,y_0)$ 在抛物线上，则由定义
+      \[
+        |MF|=d(M,l).
+      \]
+      点到准线的距离为 $x_0+\dfrac p2$。
+      因此
+      \[
+        \boxed{|MF|=x_0+\frac p2}.
+      \]
+    \end{block}
+    \column{0.46\textwidth}
+    \begin{center}
+      \begin{tikzpicture}[>=Stealth,scale=0.66]
+        \draw[->] (-1.8,0)--(4.2,0) node[right]{$x$};
+        \draw[->] (0,-2.2)--(0,2.2) node[above]{$y$};
+        \draw[dashed,warmorange] (-1,-2.1)--(-1,2.1) node[above]{$x=-\frac p2$};
+        \fill (1,0) circle (2pt) node[below]{$F$};
+        \draw[thick,mainblue,domain=-2:2,smooth,variable=\t]
+          plot ({0.5*\t*\t},{\t});
+        \coordinate (M) at (2,2);
+        \coordinate (H) at (-1,2);
+        \draw[warmorange,thick] (M)--(H) node[midway,above]{$x_0+\frac p2$};
+        \draw[warmorange,thick] (M)--(1,0) node[midway,right]{$|MF|$};
+        \fill (M) circle (2pt) node[right]{$M$};
+        \fill (H) circle (2pt) node[left]{$H$};
+      \end{tikzpicture}
+    \end{center}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{直线与抛物线：特殊情况要单独看}
+  \small
+  \begin{block}{以 $y^2=2px$ 与 $y=kx+m$ 为例}
+    代入得
+    \[
+      k^2x^2+2(mk-p)x+m^2=0.
+    \]
+    若 $k\ne0$，这是关于 $x$ 的二次方程，仍然用 $\Delta$ 判断交点个数。
+  \end{block}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.48\textwidth}
+    \begin{alertblock}{为什么要讨论 $k=0$？}
+      当 $k=0$ 时，方程变成
+      \[
+        2px=m^2,
+      \]
+      只有一个解。几何上，水平直线平行于抛物线对称轴，通常只交一次。
+    \end{alertblock}
+    \column{0.48\textwidth}
+    \begin{block}{竖直直线}
+      若直线为 $x=m$：
+      \[
+        y^2=2pm.
+      \]
+      \[
+        \begin{array}{c|c}
+          m>0 & \text{两个交点}\\
+          m=0 & \text{一个交点}\\
+          m<0 & \text{无交点}
+        \end{array}
+      \]
+    \end{block}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{抛物线：定义与四种标准方程}
+  \begin{block}{定义}
+    平面内到一个定点 $F$ 和一条定直线 $l$ 的距离相等的点的轨迹叫做抛物线。$F$ 为焦点，$l$ 为准线。
+  \end{block}
+  \small
+  \begin{tabular}{c|c|c|c}
+    \toprule
+    标准方程 & 焦点 & 准线 & 开口 \\
+    \midrule
+    $y^2=2px$ & $\left(\frac p2,0\right)$ & $x=-\frac p2$ & 向右 \\
+    $y^2=-2px$ & $\left(-\frac p2,0\right)$ & $x=\frac p2$ & 向左 \\
+    $x^2=2py$ & $\left(0,\frac p2\right)$ & $y=-\frac p2$ & 向上 \\
+    $x^2=-2py$ & $\left(0,-\frac p2\right)$ & $y=\frac p2$ & 向下 \\
+    \bottomrule
+  \end{tabular}
+  \vspace{0.6em}
+  \begin{alertblock}{标准形式}
+    一边是一个变量的平方，另一边是另一个变量的一次单项式。
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{抛物线：焦半径公式}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.5\textwidth}
+    \begin{block}{坐标形式}
+      若点 $M(x_0,y_0)$ 在抛物线上：
+      \[
+        \begin{array}{c|c}
+          y^2=2px & |MF|=x_0+\frac p2\\
+          y^2=-2px & |MF|=\frac p2-x_0\\
+          x^2=2py & |MF|=y_0+\frac p2\\
+          x^2=-2py & |MF|=\frac p2-y_0
+        \end{array}
+      \]
+    \end{block}
+    \column{0.46\textwidth}
+    \begin{block}{角度形式}
+      过 $y^2=2px$ 的焦点作倾斜角为 $\alpha$ 的直线，与抛物线交于 $A,B$：
+      \[
+        |AF|=\frac{p}{1-\cos\alpha},\qquad
+        |BF|=\frac{p}{1+\cos\alpha}.
+      \]
+    \end{block}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{抛物线：直线与抛物线}
+  \begin{block}{用判别式讨论}
+    以 $y^2=2px$ 为例，直线 $y=kx+m$ 代入得
+    \[
+      k^2x^2+2(mk-p)x+m^2=0.
+    \]
+    当 $k\ne 0$ 时：
+    \[
+      \Delta>0,\ =0,\ <0
+    \]
+    分别对应相交、相切、相离。
+  \end{block}
+  \begin{alertblock}{特别提醒}
+    当 $k=0$ 时，直线平行于抛物线对称轴或与对称轴重合，通常只有一个公共点；斜率不存在的直线 $x=m$ 要单独讨论。
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{三类圆锥曲线的统一比较}
+  \small
+  \begin{tabular}{c|c|c|c}
+    \toprule
+    曲线 & 定义关键词 & 参数关系 & 离心率 \\
+    \midrule
+    椭圆 & 距离和为常数 & $a^2=b^2+c^2$ & $0<e<1$ \\
+    双曲线 & 距离差的绝对值为常数 & $c^2=a^2+b^2$ & $e>1$ \\
+    抛物线 & 到焦点与准线距离相等 & 一个参数 $p$ 控制开口 & $e=1$ \\
+    \bottomrule
+  \end{tabular}
+  \vspace{1em}
+  \begin{block}{解题策略}
+    \begin{enumerate}
+      \item 先判定焦点所在轴，再写标准方程。
+      \item 直线参与时，优先联立并关注判别式与韦达关系。
+      \item 涉及距离、面积、角度时，寻找焦半径、通径、焦点三角形。
+    \end{enumerate}
+  \end{block}
+\end{frame}
+
+\section{课堂练习}
+
+\begin{frame}{课堂练习：快速诊断}
+  \begin{enumerate}
+    \item 已知直线 $l_1:y=2x+1$，$l_2:4x-2y+3=0$，判断两直线的位置关系。
+    \item 圆 $x^2+y^2-4x+2y-4=0$ 的圆心和半径分别是多少？
+    \item 椭圆 $\dfrac{x^2}{25}+\dfrac{y^2}{16}=1$ 的焦点坐标、离心率、通径长分别是多少？
+    \item 双曲线 $\dfrac{x^2}{9}-\dfrac{y^2}{16}=1$ 的渐近线方程是什么？
+    \item 抛物线 $y^2=8x$ 的焦点和准线分别是什么？
+  \end{enumerate}
+\end{frame}
+
+\begin{frame}{课堂收束}
+  \begin{block}{一张图记住解析几何}
+    \[
+      \text{定义} \longrightarrow \text{标准方程}
+      \longrightarrow \text{参数关系}
+      \longrightarrow \text{位置关系}
+      \longrightarrow \text{综合应用}
+    \]
+  \end{block}
+  \begin{alertblock}{课后建议}
+    把每一类曲线都整理成三行：\key{定义}、\key{方程}、\key{判定/性质}。这样做题时就不会被长题干牵着走。
+  \end{alertblock}
+\end{frame}
+
+\end{document}

@@ -1,0 +1,6 @@
+\beamer@sectionintoc {1}{直线}{3}{0}{1}
+\beamer@sectionintoc {2}{圆}{18}{0}{2}
+\beamer@sectionintoc {3}{椭圆}{26}{0}{3}
+\beamer@sectionintoc {4}{双曲线}{35}{0}{4}
+\beamer@sectionintoc {5}{抛物线}{42}{0}{5}
+\beamer@sectionintoc {6}{课堂练习}{51}{0}{6}
